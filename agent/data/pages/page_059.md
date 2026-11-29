@@ -1,0 +1,11 @@
+| CS442 | Programming Language Design | تصميم لغات البرمجة |
+| :--- | :--- | :--- |
+| **Credits** | Hours 3 | |
+| **Prerequisites** | CS211 | |
+| **Contents** | Fundamental issues in language design: General principles of language design; design goals; typing regimes; data structure models; control structure models; abstraction mechanisms. Overview of programming paradigms: Procedural paradigm; object-oriented paradigm; functional paradigm; logic paradigm. Type systems: Data types; type-checking models; semantic models of user-defined types; parametric polymorphism; subtype polymorphism; type-checking algorithms. Models of execution control: Order of evaluation of subexpressions; exceptions and exception handling; parallel composition; functions with delayed evaluation; runtime systems. Declaration, modularity, and storage management: Declaration models; parameterization mechanisms; type parameterization; mechanisms for sharing and restricting visibility of declarations; garbage collection. Programming language semantics: Informal semantics; overview of formal semantics; denotational semantics; axiomatic semantics; operational semantics. Language-based constructs for parallelism: Communication primitives for tasking models with explicit communication; communication primitives for tasking models with shared memory; programming primitives for data-parallel models; comparison of language features for parallel and distributed programming; optimistic concurrency control vs. locking and transactions; coordination languages; asynchronous remote procedure calls; other approaches. | |
+
+| CS452 | Computer Vision | الرؤية بالحاسب |
+| :--- | :--- | :--- |
+| **Credits** | Hours 3 | |
+| **Prerequisites** | CS241 | |
+| **Contents** | An introduction to the concepts and applications in computer vision. Topics include: cameras and projection models, low-level image processing methods such as filtering and edge detection; mid-level vision topics such as segmentation and clustering; shape reconstruction from stereo, as well as high-level vision tasks such as object recognition, scene recognition, face detection and human motion categorization. Applications such as scene reconstruction and | |
