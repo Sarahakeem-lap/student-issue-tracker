@@ -4,9 +4,9 @@ import uuid
 from fastapi import FastAPI
 
 from app.agent import chatbot
-from app.schemas import ChatRequest, ChatResponse
+from app.schemas import ChatRequest, ChatResponse, ExtractRequest, ExtractResponse,ClassifyRequest, ClassifyResponse
 from app.extract import extract_info, mask_sensitive
-from app.schemas import ExtractRequest, ExtractResponse
+from app.classify import classify_ticket
 
 app = FastAPI(title="Student Affairs Agent")
 
@@ -64,3 +64,7 @@ def chat(req: ChatRequest):
 @app.post("/extract", response_model=ExtractResponse)
 def extract(req: ExtractRequest):
     return extract_info(req.text)
+
+@app.post("/classify", response_model=ClassifyResponse)
+def classify(req: ClassifyRequest):
+    return classify_ticket(req.text)
