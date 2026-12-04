@@ -5,6 +5,8 @@ from fastapi import FastAPI
 
 from app.agent import chatbot
 from app.schemas import ChatRequest, ChatResponse
+from app.extract import extract_info, mask_sensitive
+from app.schemas import ExtractRequest, ExtractResponse
 
 app = FastAPI(title="Student Affairs Agent")
 
@@ -32,7 +34,7 @@ def start_conversation():
 def chat(req: ChatRequest):
     config = {"configurable": {"thread_id": req.conversation_id}}
     result = chatbot.invoke(
-        {"messages": [{"role": "user", "content": req.message}]},
+                {"messages": [{"role": "user", "content": mask_sensitive(req.message)}]},
         config=config,
     )
     messages = result["messages"]
@@ -58,3 +60,7 @@ def chat(req: ChatRequest):
         sources=sources,
         needs_staff=needs_staff,
     )
+    
+@app.post("/extract", response_model=ExtractResponse)
+def extract(req: ExtractRequest):
+    return extract_info(req.text)
