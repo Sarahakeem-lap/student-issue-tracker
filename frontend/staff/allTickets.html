@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Effairs</title>
+    <link rel="StyleSheet" href="../css/staff.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/tickets.js" defer></script>
+    <script src="../js/staff/allTickets.js" defer></script>
+</head>
+<body>
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/logo.png" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Affairs</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+            <hr class="hor-line">
+            <!--Part 2-->
+            <nav class="navbar">
+                <h4>workspace</h4>
+                <ul class="workspace">
+                    <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-gauge"></i>
+                    Dashboard</button></li>
+                    <li><button onclick="location.href='allTickets.html'"> <i class="fa-solid fa-ticket"></i>
+                    All Tickets</button></li>
+                    <li><button onclick="location.href='needsClarification.html'"> <i class="fa-solid fa-circle-question"></i>
+                    Needs Clarification</button></li>
+                    <li><button onclick="location.href='myAssignedTickets.html'"> <i class="fa-regular fa-user"></i>
+                    My Asssigned Tickets</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>management</h4>
+                <ul class="management">
+                    <li><button onclick="location.href='FinancialVerification.html'"> <i class="fa-regular fa-credit-card"></i>
+                    Financial Verification</button></li>
+                    <li><button onclick="location.href='studentRecords.html'"> <i class="fa-solid fa-users"></i>
+                    Student Records</button></li>
+                    <li><button onclick="location.href='knowledgeBase.html'"> <i class="fa-solid fa-book"></i>
+                    Knowledge Base</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>other</h4>
+                <ul class="other">
+                <li><button onclick="location.href='notifications.html'"> <i class="fa-regular fa-bell"></i>
+                Notifications</button></li>    
+                <li><button onclick="location.href='settings.html'"> <i class="fa-solid fa-gear"></i>
+                Settings</button></li>
+                </ul>
+            </nav>
+            <!--Part 3-->
+            <div class="account">
+                <span class="Avatar"> AN </span>
+                <diV class="staff-name"><strong>Ahmed Nasser</strong> <small> Affairs Officer </small> </div>
+                <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                </button> 
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> All Tickets</strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"  ><i class="fa-regular fa-bell"></i></button>
+                </div>
+                
+            </header>
+            <hr class="line">
+            
+        <!--Part 5-->
+        <div class="description">
+            <div class="ticket-details">
+                <div class="headers">
+                    <span> Ticket Management </span>
+                    <h1> All Tickets </h1>
+                    <p> Search, filter, and manage all student service requests. </p>
+                </div>
+                <button class="mainBtn" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh tickets</button>
+            </div>
+            <section class="panel">
+    <div class="filterBar">
+        <div class="filterSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="ticketSearch" placeholder="Search by ticket ID or student name...">
+        </div>
+        <select id="categoryFilter">
+            <option value="">All categories</option>
+            <option>Financial</option>
+            <option>Academic Registration</option>
+            <option>Technical Support</option>
+            <option>General Inquiry</option>
+        </select>
+        <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+            <option>Needs Clarification</option>
+        </select>
+        <input type="date" id="dateFilter">
+        <button class="secBtn" id="clearBtn"><i class="fa-solid fa-filter-circle-xmark"></i> Clear</button>
+    </div>
+
+    <div id="tableBox">
+        <div class="resultsMeta">
+            <span>Showing <strong id="shownCount">0</strong> of <strong>248</strong> tickets</span>
+            <span>Last updated just now</span>
+        </div>
+        <div class="tableWrap">
+            <table class="dataTable">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th><th>Student</th><th>Category</th><th>Subject</th>
+                        <th>Submitted</th><th>Status</th><th>Priority</th><th></th>
+                    </tr>
+                </thead>
+                <tbody id="ticketsBody"></tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <span>Page 1 of 42</span>
+            <div>
+                <button class="secBtn" disabled>Previous</button>
+                <button class="secBtn">1</button>
+                <button class="secBtn">2</button>
+                <button class="secBtn">3</button>
+                <button class="secBtn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bodyContent" id="emptyState" hidden>
+        <span><i class="fa-solid fa-magnifying-glass"></i></span>
+        <h2>No tickets found in this category.</h2>
+        <p>Try changing your filters or reset them to see all student requests.</p>
+        <button id="resetBtn">Reset all filters</button>
+    </div>
+</section>
+        </div>
+
+        </div>
+    </div>
+</body>
+</html>

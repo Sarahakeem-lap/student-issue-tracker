@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Effairs</title>
+    <link rel="StyleSheet" href="../css/staff.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/financialVerification.js" defer></script>
+</head>
+<body>
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/logo.png" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Affairs</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+            <hr class="hor-line">
+            <!--Part 2-->
+            <nav class="navbar">
+                <h4>workspace</h4>
+                <ul class="workspace">
+                    <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-gauge"></i>
+                    Dashboard</button></li>
+                    <li><button onclick="location.href='allTickets.html'"> <i class="fa-solid fa-ticket"></i>
+                    All Tickets</button></li>
+                    <li><button onclick="location.href='needsClarification.html'"> <i class="fa-solid fa-circle-question"></i>
+                    Needs Clarification</button></li>
+                    <li><button onclick="location.href='myAssignedTickets.html'"> <i class="fa-regular fa-user"></i>
+                    My Asssigned Tickets</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>management</h4>
+                <ul class="management">
+                    <li><button onclick="location.href='FinancialVerification.html'"> <i class="fa-regular fa-credit-card"></i>
+                    Financial Verification</button></li>
+                    <li><button onclick="location.href='studentRecords.html'"> <i class="fa-solid fa-users"></i>
+                    Student Records</button></li>
+                    <li><button onclick="location.href='knowledgeBase.html'"> <i class="fa-solid fa-book"></i>
+                    Knowledge Base</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>other</h4>
+                <ul class="other">
+                <li><button onclick="location.href='notifications.html'"> <i class="fa-regular fa-bell"></i>
+                Notifications</button></li>    
+                <li><button onclick="location.href='settings.html'"> <i class="fa-solid fa-gear"></i>
+                Settings</button></li>
+                </ul>
+            </nav>
+            <!--Part 3-->
+            <div class="account">
+                <span class="Avatar"> AN </span>
+                <diV class="staff-name"><strong>Ahmed Nasser</strong> <small> Affairs Officer </small> </div>
+                <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                </button> 
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> Financial Verification</strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"  ><i class="fa-regular fa-bell"></i></button>
+                </div>
+            </header>
+            <hr class="line">
+
+            <!--Part 5-->
+            <div class="description">
+                <div class="topRow">
+                    <button class="secBtn" onclick="location.href='allTickets.html'">
+                        <i class="fa-solid fa-arrow-left"></i> Back to ticket
+                    </button>
+                    <span class="secureLabel"><i class="fa-solid fa-shield-halved"></i> Secure finance workflow</span>
+                </div>
+
+                <div class="ticket-details">
+                    <div class="headers">
+                        <span> Payment Verification · #TKT-1024 </span>
+                        <h1> Review financial transaction </h1>
+                        <p> Validate the student’s payment before updating their account. </p>
+                    </div>
+                    <span class="badge in-progress" id="ticketBadge">In Progress</span>
+                </div>
+
+                <div class="financeLayout">
+                    <div class="financeMain">
+                        <section class="panel studentCard">
+                            <div class="studentSummary">
+                                <span class="Avatar">AM</span>
+                                <div>
+                                    <small>Student</small>
+                                    <h2>Ahmed Mohamed</h2>
+                                    <p>2021-10482 · Computer Engineering</p>
+                                </div>
+                            </div>
+                            <div class="quote">
+                                <span>Student complaint</span>
+                                <p>“I paid my university fees through Fawry, but my registration is still locked.”</p>
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panelHeader">
+                                <div>
+                                    <h2>Payment information</h2>
+                                    <p>Transaction details submitted by the student.</p>
+                                </div>
+                                <span class="provider">Fawry</span>
+                            </div>
+                            <div class="payGrid">
+                                <div class="infoItem"><span>Transaction ID</span><strong>TXN-123</strong></div>
+                                <div class="infoItem"><span>Payment method</span><strong>Fawry</strong></div>
+                                <div class="infoItem"><span>Payment amount</span><strong>EGP 12,450.00</strong></div>
+                                <div class="infoItem"><span>Payment date</span><strong>May 23, 2025 · 4:18 PM</strong></div>
+                            </div>
+                            <div class="receipt">
+                                <div class="receiptPaper">
+                                    <i class="fa-solid fa-receipt"></i>
+                                    <span>FAWRY RECEIPT</span>
+                                    <strong>EGP 12,450.00</strong>
+                                    <small>TXN-123</small>
+                                </div>
+                                <div class="receiptInfo">
+                                    <span>Uploaded receipt</span>
+                                    <strong>payment_receipt_1024.jpg</strong>
+                                    <small>JPG · 1.2 MB · Uploaded May 24</small>
+                                </div>
+                                <button class="secBtn"><i class="fa-regular fa-file-lines"></i> View receipt</button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="financeSide">
+                        <section class="panel verifyCard">
+                            <div class="verifyTitle">
+                                <span class="sectionIcon"><i class="fa-solid fa-file-circle-check"></i></span>
+                                <div>
+                                    <h2>Database verification</h2>
+                                    <p>Check against finance records.</p>
+                                </div>
+                            </div>
+
+                            <label class="fieldLabel">
+                                Preview verification outcome
+                                <select id="caseSelect">
+                                    <option value="valid">Valid · Unused</option>
+                                    <option value="not-found">Transaction not found</option>
+                                    <option value="used">Already used</option>
+                                </select>
+                            </label>
+
+                            <button class="secBtn fullBtn" id="verifyBtn">
+                                <i class="fa-solid fa-magnifying-glass"></i> Verify transaction
+                            </button>
+
+                            <div id="resultBox"></div>
+
+                            <button class="mainBtn fullBtn" id="confirmBtn">
+                                <i class="fa-regular fa-circle-check"></i> Confirm payment
+                            </button>
+                            <button class="dangerBtn fullBtn" id="rejectBtn" hidden>
+                                <i class="fa-regular fa-circle-xmark"></i> Reject ticket
+                            </button>
+
+                            <p class="auditNote"><i class="fa-solid fa-shield-halved"></i> All verification actions are logged for audit purposes.</p>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject dialog -->
+    <div class="modalBackdrop" id="rejectModal" hidden>
+        <div class="dialog">
+            <span class="dialogIcon"><i class="fa-solid fa-circle-exclamation"></i></span>
+            <h2>Reject this ticket?</h2>
+            <p>The student will be notified that the submitted transaction could not be verified. This action will be recorded.</p>
+            <label class="fieldLabel">
+                Reason for rejection
+                <textarea id="rejectReason"></textarea>
+            </label>
+            <div class="dialogActions">
+                <button class="secBtn" id="cancelReject">Cancel</button>
+                <button class="dangerBtn" id="okReject">Reject ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden></div>
+</body>
+</html>
