@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI Student Portal </title>
+    <link rel="StyleSheet" href="../css/student.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/student.js" defer></script>
+</head>
+
+<body data-page="myTickets">
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/AI Student.jpeg" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Portal</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+        <hr class="hor-line">
+        <!--Part 2-->
+        <nav class="navbar">
+            <h4>STUDENT PORTAL</h4>
+            <ul class="Student-portal">
+                <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-house"></i> 
+                Home</button></li>
+                <li><button onclick="location.href='aiAssistant.html'"> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI Assistant</button></li>
+                <li><button onclick="location.href='createTicket.html'"> <i class="fa-solid fa-plus"></i> 
+                Create a Ticket</button></li>
+                <li><button onclick="location.href='myTickets.html'"> <i class="fa-solid fa-ticket"></i> 
+                My Tickets</button></li>
+                <li><button onclick="location.href='trackTicket.html'"> <i class="fa-solid fa-magnifying-glass"></i> 
+                Track a Ticket</button></li>
+                <li><button onclick="location.href='notifications.html'"> <i class="fa-regular fa-bell"></i> 
+                Notifications</button></li>
+                <li><button onclick="location.href='help.html'"> <i class="fa-regular fa-circle-question"></i>
+                Help and Support</button></li>
+            </ul> 
+            </nav>
+            <!--Part 3-->
+            <div class="support">
+                <strong>Need more help?</strong>
+                <p>Contact our support team for assistance with any issues or inquiries.</p>
+                <button class="mainBtn" onclick="location.href='contactSupport.html'">Contact Support > </button>
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> Dashboard </strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"><i class="fa-regular fa-bell"></i></button>
+                    <div class="account">
+                        <span class="Avatar"> AN </span>
+                        <diV class="staff-name"><strong>Ahmed Khalid</strong> <small> ID 202104587 </small> </div>
+                        <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        </button> 
+                    </div>
+                </div>
+                
+            </header>
+            <hr class="line">
+
+            <div class="description">
+    <div class="ticket-details">
+        <div class="headers">
+            <span> Monday, May 26 </span>
+            <h1> Welcome back, Ahmed! </h1>
+            <p> How can we help you today? </p>
+        </div>
+    </div>
+
+<!--Part 5-->
+<div class="description">
+    <div class="headRow">
+        <div class="headers">
+            <span> Ticket Management </span>
+            <h1> My Tickets </h1>
+            <p> View and manage all your submitted requests. </p>
+        </div>
+        <button class="primaryBtn" onclick="location.href='createTicket.html'"><i class="fa-solid fa-plus"></i> Create New Ticket</button>
+    </div>
+
+    <div class="statsStrip">
+        <span><strong>12</strong> Total</span>
+        <span><strong>3</strong> Open</span>
+        <span><strong>2</strong> In Progress</span>
+        <span><strong>7</strong> Resolved</span>
+    </div>
+
+    <div class="card filterCard">
+        <div class="filterSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="tSearch" placeholder="Search by ticket ID or subject…">
+        </div>
+        <select id="tStatus">
+            <option value="">All statuses</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+        </select>
+        <select id="tCategory">
+            <option value="">All categories</option>
+            <option>Financial</option>
+            <option>Academic Registration</option>
+            <option>Technical Support</option>
+            <option>General Inquiry</option>
+        </select>
+        <button class="textLink danger" id="tClear"><i class="fa-solid fa-xmark"></i> Clear</button>
+    </div>
+
+    <div class="listMeta">
+        <span><strong id="tCount">0</strong> tickets found</span>
+        <span>Last updated a few seconds ago</span>
+    </div>
+
+    <div class="card" id="tTable">
+        <div class="tableWrap">
+            <table class="dataTable">
+                <thead>
+                    <tr><th>Ticket</th><th>Subject &amp; Category</th><th>Submitted</th><th>Last Updated</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="tBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card emptyState" id="tEmpty" hidden>
+        <span class="emptyIcon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <h3>No tickets match your search</h3>
+        <p>Try adjusting your search or filters to find what you’re looking for.</p>
+        <button class="outlineBtn" id="tReset">Clear Filters</button>
+    </div>
+</div>
+
+
+
+
+
+</div>
+        </div>
+    </div>
+</body>
+</html>

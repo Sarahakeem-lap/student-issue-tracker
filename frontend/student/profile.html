@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI Student Portal </title>
+    <link rel="StyleSheet" href="../css/student.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/" defer></script>
+</head>
+
+<body data-page="profile">
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/AI Student.jpeg" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Portal</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+        <hr class="hor-line">
+        <!--Part 2-->
+        <nav class="navbar">
+            <h4>STUDENT PORTAL</h4>
+            <ul class="Student-portal">
+                <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-house"></i> 
+                Home</button></li>
+                <li><button onclick="location.href='aiAssistant.html'"> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI Assistant</button></li>
+                <li><button onclick="location.href='createTicket.html'"> <i class="fa-solid fa-plus"></i> 
+                Create a Ticket</button></li>
+                <li><button onclick="location.href='myTickets.html'"> <i class="fa-solid fa-ticket"></i> 
+                My Tickets</button></li>
+                <li><button onclick="location.href='trackTicket.html'"> <i class="fa-solid fa-magnifying-glass"></i> 
+                Track a Ticket</button></li>
+                <li><button onclick="location.href='notifications.html'"> <i class="fa-regular fa-bell"></i> 
+                Notifications</button></li>
+                <li><button onclick="location.href='help.html'"> <i class="fa-regular fa-circle-question"></i>
+                Help and Support</button></li>
+            </ul>
+            </nav>
+            <!--Part 3-->
+            <div class="support">
+                <strong>Need more help?</strong>
+                <p>Contact our support team for assistance with any issues or inquiries.</p>
+                <button class="mainBtn" onclick="location.href='contactSupport.html'">Contact Support > </button>
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> Dashboard </strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"><i class="fa-regular fa-bell"></i></button>
+                    <div class="account">
+                        <span class="Avatar"> AN </span>
+                        <diV class="staff-name"><strong>Ahmed Khalid</strong> <small> ID 202104587 </small> </div>
+                        <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        </button> 
+                    </div>
+                </div>
+                
+            </header>
+            <hr class="line">
+
+            <div class="description">
+    <div class="ticket-details">
+        <div class="headers">
+            <span> Monday, May 26 </span>
+            <h1> Welcome back, Ahmed! </h1>
+            <p> How can we help you today? </p>
+        </div>
+    </div>
+
+<!--Part 5-->
+<div class="description">
+    <div class="headers">
+        <span> Account </span>
+        <h1> My Profile </h1>
+        <p> View your student information and manage notification preferences. </p>
+    </div>
+
+    <div class="card profileHero">
+        <span class="largeAvatar">AK</span>
+        <div>
+            <h2>Ahmed Khalid</h2>
+            <p>Computer Science Student</p>
+            <small><i class="fa-solid fa-shield-halved"></i> Verified student account</small>
+        </div>
+    </div>
+
+    <div class="profileGrid">
+        <section class="card pad">
+            <div class="cardTitle rowTitle">
+                <div><h2>Student information</h2><p>Official details provided by the university</p></div>
+                <small class="readonly">READ ONLY</small>
+            </div>
+            <div class="profileInfo">
+                <div><span><i class="fa-regular fa-user"></i> Full name</span><strong>Ahmed Khalid</strong></div>
+                <div><span><i class="fa-solid fa-id-card"></i> Student ID</span><strong>202104587</strong></div>
+                <div><span><i class="fa-regular fa-envelope"></i> University email</span><strong>ahmed.k@university.edu</strong></div>
+                <div><span><i class="fa-regular fa-building"></i> Faculty</span><strong>Faculty of Computing</strong></div>
+                <div><span><i class="fa-solid fa-book"></i> Department</span><strong>Computer Science</strong></div>
+            </div>
+        </section>
+
+        <section class="card pad">
+            <div class="cardTitle"><h2>Notification preferences</h2><p>Choose how you receive ticket updates</p></div>
+            <div class="prefRow">
+                <div><strong>Email notifications</strong><span>Receive important ticket updates by email</span></div>
+                <button class="toggle on" id="tgEmail" aria-label="Toggle email notifications"><i></i></button>
+            </div>
+            <div class="prefRow">
+                <div><strong>Status and response updates</strong><span>Get notified when staff updates your ticket</span></div>
+                <button class="toggle on" id="tgUpdates" aria-label="Toggle status updates"><i></i></button>
+            </div>
+            <div class="prefNote">
+                <i class="fa-solid fa-shield-halved"></i>
+                <p>Essential service messages related to your account cannot be turned off.</p>
+            </div>
+        </section>
+    </div>
+</div>
+</div>
+        </div>
+    </div>
+</body>
+</html>
