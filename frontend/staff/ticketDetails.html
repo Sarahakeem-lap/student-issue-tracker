@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Effairs</title>
+    <link rel="StyleSheet" href="../css/staff.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/tickets.js" defer></script>
+    <script src="../js/ticketDetails.js" defer></script>
+</head>
+<body>
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/logo.png" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Affairs</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+            <hr class="hor-line">
+            <!--Part 2-->
+            <nav class="navbar">
+                <h4>workspace</h4>
+                <ul class="workspace">
+                    <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-gauge"></i>
+                    Dashboard</button></li>
+                    <li><button onclick="location.href='allTickets.html'"> <i class="fa-solid fa-ticket"></i>
+                    All Tickets</button></li>
+                    <li><button onclick="location.href='needsClarification.html'"> <i class="fa-solid fa-circle-question"></i>
+                    Needs Clarification</button></li>
+                    <li><button onclick="location.href='myAssignedTickets.html'"> <i class="fa-regular fa-user"></i>
+                    My Asssigned Tickets</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>management</h4>
+                <ul class="management">
+                    <li><button onclick="location.href='FinancialVerification.html'"> <i class="fa-regular fa-credit-card"></i>
+                    Financial Verification</button></li>
+                    <li><button onclick="location.href='studentRecords.html'"> <i class="fa-solid fa-users"></i>
+                    Student Records</button></li>
+                    <li><button onclick="location.href='knowledgeBase.html'"> <i class="fa-solid fa-book"></i>
+                    Knowledge Base</button></li>
+                </ul>
+            <hr class="hor-line">
+                <h4>other</h4>
+                <ul class="other">
+                <li><button onclick="location.href='notifications.html'"> <i class="fa-regular fa-bell"></i>
+                Notifications</button></li>    
+                <li><button onclick="location.href='settings.html'"> <i class="fa-solid fa-gear"></i>
+                Settings</button></li>
+                </ul>
+            </nav>
+            <!--Part 3-->
+            <div class="account">
+                <span class="Avatar"> AN </span>
+                <diV class="staff-name"><strong>Ahmed Nasser</strong> <small> Affairs Officer </small> </div>
+                <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                </button> 
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> Ticket Details </strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"  ><i class="fa-regular fa-bell"></i></button>
+                </div>
+            </header>
+            <hr class="line">
+
+            <!--Part 5-->
+            <div class="description">
+                <div class="topRow">
+                    <button class="secBtn" onclick="location.href='allTickets.html'">
+                        <i class="fa-solid fa-arrow-left"></i> Back to all tickets
+                    </button>
+                    <div class="topActions">
+                        <button class="secBtn" id="verifyLink" hidden>
+                            <i class="fa-regular fa-credit-card"></i> Verify payment
+                        </button>
+                        <button class="mainBtn" id="clarifyBtn">
+                            <i class="fa-solid fa-circle-question"></i> Request clarification
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ticket-details">
+                    <div class="headers">
+                        <div class="titleBadges">
+                            <span class="ticketNumber" id="tNumber"></span>
+                            <span class="badge" id="tStatus"></span>
+                            <span class="priority" id="tPriority"></span>
+                        </div>
+                        <h1 id="tSubject"></h1>
+                        <p id="tDate"></p>
+                    </div>
+                </div>
+
+                <div class="financeLayout">
+                    <div class="financeMain">
+                        <section class="panel">
+                            <div class="panelHeader">
+                                <div class="iconTitle">
+                                    <span class="sectionIcon"><i class="fa-regular fa-user"></i></span>
+                                    <h2>Student information</h2>
+                                </div>
+                            </div>
+                            <div class="payGrid twoCols">
+                                <div class="infoItem"><span>Student name</span><strong id="sName"></strong></div>
+                                <div class="infoItem"><span>Student ID</span><strong id="sId"></strong></div>
+                                <div class="infoItem"><span>Email address</span><strong id="sEmail"></strong></div>
+                                <div class="infoItem"><span>Department</span><strong id="sDept"></strong></div>
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panelHeader">
+                                <div class="iconTitle">
+                                    <span class="sectionIcon"><i class="fa-regular fa-file-lines"></i></span>
+                                    <h2>Complaint details</h2>
+                                </div>
+                                <span class="categoryChip" id="cChip"></span>
+                            </div>
+                            <div class="quote spaced">
+                                <span>Student message</span>
+                                <p id="cMessage"></p>
+                            </div>
+                            <div class="attachment">
+                                <span class="fileIcon"><i class="fa-regular fa-file-pdf"></i></span>
+                                <div>
+                                    <strong>Fawry_payment_receipt.pdf</strong>
+                                    <small>PDF · 842 KB</small>
+                                </div>
+                                <button class="secBtn">View document</button>
+                            </div>
+                        </section>
+
+                        <section class="panel aiCard">
+                            <div class="aiHeading">
+                                <div class="iconTitle">
+                                    <span class="aiIcon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                    <div>
+                                        <h2>AI classification</h2>
+                                        <p>Student Affairs AI analysis</p>
+                                    </div>
+                                </div>
+                                <span class="confidence"><i class="fa-regular fa-circle-check"></i> 96% confidence</span>
+                            </div>
+                            <div id="aiBody"></div>
+                            <button class="secBtn" id="rerunBtn"><i class="fa-solid fa-rotate"></i> Run classification again</button>
+                        </section>
+
+                        <section class="panel">
+                            <div class="panelHeader">
+                                <div class="iconTitle">
+                                    <span class="sectionIcon"><i class="fa-regular fa-clock"></i></span>
+                                    <h2>Ticket activity</h2>
+                                </div>
+                            </div>
+                            <div class="timeline">
+                                <div class="tlItem"><span class="tlDot"></span><div><strong>Ticket created</strong><p>Student submitted a service request.</p><small>May 24 · 10:42 AM</small></div></div>
+                                <div class="tlItem"><span class="tlDot ai"></span><div><strong>AI classification completed</strong><p>Classified with 96% confidence.</p><small>May 24 · 10:43 AM</small></div></div>
+                                <div class="tlItem"><span class="tlDot status"></span><div><strong>Assigned to Ahmed Nasser</strong><p>Ticket moved from Open to In Progress.</p><small>May 24 · 11:08 AM</small></div></div>
+                                <div class="tlItem"><span class="tlDot comment"></span><div><strong>Staff comment added</strong><p>Request sent for review.</p><small>May 24 · 11:14 AM</small></div></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="financeSide">
+                        <section class="panel verifyCard">
+                            <h2 class="sideTitle">Update status</h2>
+                            <p class="sideSub">Keep the student informed about progress.</p>
+                            <label class="fieldLabel">
+                                Status
+                                <select id="statusSelect">
+                                    <option>Open</option>
+                                    <option>In Progress</option>
+                                    <option>Resolved</option>
+                                    <option>Rejected</option>
+                                </select>
+                            </label>
+                            <label class="fieldLabel">
+                                <span id="commentLabel">Internal comment</span>
+                                <textarea id="commentBox" placeholder="Add a note for your team..."></textarea>
+                            </label>
+                            <span class="validationError" id="commentError" hidden>
+                                <i class="fa-solid fa-circle-exclamation"></i> A resolution comment is required.
+                            </span>
+                            <button class="mainBtn fullBtn" id="saveBtn"><i class="fa-solid fa-check"></i> Update ticket</button>
+                        </section>
+
+                        <section class="panel verifyCard">
+                            <span class="sideSub">Assigned staff</span>
+                            <div class="assigned">
+                                <span class="Avatar">AN</span>
+                                <div>
+                                    <strong>Ahmed Nasser</strong>
+                                    <small>Student Affairs Officer</small>
+                                </div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden></div>
+</body>
+</html>
