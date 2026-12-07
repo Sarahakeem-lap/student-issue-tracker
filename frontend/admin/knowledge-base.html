@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="knowledgeBase">Knowledge Base</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://kit.fontawesome.com/21c519a5b3.js" crossorigin="anonymous"></script>
+  <script src ="../js/admin/admin.js"  defer ></script>
+
+</head>
+<body>
+    <div class="app-shell">
+
+      <aside class="sidebar">
+
+      <div class="brand">
+         <div class="brand-mark">DMU</div>
+         <div>
+          <strong data-i18n="Damanhour">Damanhour</strong>
+          <span data-i18n="studentAffairs">Student Affairs</span>
+         </div>
+         <button type="button" class="mobile-close" aria-label="Close menu">
+           <i class="icon fa-solid fa-xmark" aria-hidden="true"></i>
+         </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+
+        <span class="nav-label" data-i18n="adminWorkspace">ADMIN WORKSPACE</span>
+
+        <a href="dashboard.html" class="nav-item">
+          <i class="icon fa-solid fa-table-cells-large" aria-hidden="true"></i>
+          <span data-i18n="dashboard">Dashboard</span>
+        </a>
+
+
+        <a href="knowledge-base.html" class="nav-item selected" aria-current="page">
+          <i class="icon fa-solid fa-book" aria-hidden="true"></i>
+          <span data-i18n="knowledgeBase">Knowledge Base</span>
+        </a>
+
+        <a href="staff-management.html" class="nav-item">
+          <i class="icon fa-solid fa-users" aria-hidden="true"></i>
+          <span data-i18n="staffManagement">Staff Management</span>
+        </a>
+
+
+        <a href="reports.html" class="nav-item">
+          <i class="icon fa-solid fa-chart-line" aria-hidden="true"></i>
+          <span data-i18n="performanceReports">Performance Reports</span>
+        </a>
+
+
+        <a href="settings.html" class="nav-item">
+          <i class="icon fa-solid fa-gear" aria-hidden="true"></i>
+          <span data-i18n="settings">Settings</span>
+        </a>
+
+      </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="support-card">
+          <i class="icon fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <div>
+            <strong data-i18n="adminAccess">Admin access</strong>
+            <span data-i18n="allSystemsOperational">All systems operational</span>
+          </div>
+        </div>
+
+        <button type="button" class="nav-item logout">
+          <i class="icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span data-i18n="logout">Logout</span>
+        </button>
+
+    </div>
+    </aside>
+
+     <div class="workspace">
+
+      <header class="topbar">
+
+        <div class="topbar-title">
+          <button type="button" class="menu-button" aria-label="Open menu">
+            <i class="icon fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <span class="eyebrow"  data-i18n="adminPortal">ADMIN PORTAL</span>
+            <strong  data-i18n="knowledgeBaseManagement">Knowledge Base Management</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button type="button" class="notification-button" aria-label="Notifications">
+            <i class="icon fa-regular fa-bell" aria-hidden="true"></i>
+            <span></span>
+          </button>
+
+          <div class="profile">
+            <div class="avatar">NN</div>
+            <div>
+              <strong>Nada Nabil</strong>
+              <span data-i18n="systemAdministrator">System Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="page-intro">
+          <div>
+            <span class="page-eyebrow" data-i18n="contentManagement">CONTENT MANAGEMENT</span>
+            <h1 data-i18n="knowledgeBaseManagement">Knowledge Base Management</h1>
+            <p data-i18n="knowledgeBaseIntro">Keep college regulations and student affairs information accurate and accessible.</p>
+          </div>
+
+          <a href="article-form.html" class="button button-primary">
+            <i class="icon icon-18 fa-solid fa-plus" aria-hidden="true"></i>
+            <span data-i18n="addArticle">Add Article</span>
+          </a>
+        </div>
+
+        <section class="table-card">
+
+          <div class="table-toolbar">
+            <div>
+              <h2 data-i18n="allArticles">All articles</h2>
+              <p data-i18n="publishedArticlesCount">4 published articles</p>
+            </div>
+
+
+            <label class="search-box">
+              <i class="icon icon-18 fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input aria-label="Search articles" data-i18n-placeholder="searchByTitle"  placeholder="Search by title...">
+            </label>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="articleTitle">Article Title</th>
+                  <th data-i18n="lastUpdated">Last Updated</th>
+                  <th class="align-right"  data-i18n="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+
+
+              <tr>
+                  <td>
+                    <div class="title-cell">
+                      <span class="file-icon">
+                        <i class="icon icon-18 fa-regular fa-file-lines" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <strong data-i18n="studentCodeOfConduct">Student Code of Conduct</strong>
+                        <span data-i18n="studentCodeOfConductDescription">Guidelines outlining expected student behavior, academic integrity, and campus community standards.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="date-cell"  data-i18n="articleDate1">May 24, 2025</span>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <a href="article-form.html" title="Edit article">
+                        <i class="icon icon-17 fa-solid fa-pen" aria-hidden="true"></i>
+                        <span data-i18n="edit">Edit</span>
+                      </a>
+                      <button type="button" class="delete-action" title="Delete article">
+                        <i class="icon icon-17 fa-regular fa-trash-can" aria-hidden="true"></i>
+                        <span data-i18n="delete">Delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+
+
+                <tr>
+                  <td>
+                    <div class="title-cell">
+                      <span class="file-icon">
+                        <i class="icon icon-18 fa-regular fa-file-lines" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <strong data-i18n="tuitionPaymentRegulations">Tuition Payment Regulations</strong>
+                        <span data-i18n="tuitionPaymentRegulationsDescription">Important information about payment schedules, methods, and financial policies.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="date-cell"  data-i18n="articleDate2">May 18, 2025</span>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <a href="article-form.html" title="Edit article">
+                        <i class="icon icon-17 fa-solid fa-pen" aria-hidden="true"></i>
+                        <span data-i18n="edit">Edit</span>
+                      </a>
+                      <button type="button" class="delete-action" title="Delete article">
+                        <i class="icon icon-17 fa-regular fa-trash-can" aria-hidden="true"></i>
+                        <span data-i18n="delete">Delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+
+
+                <tr>
+                  <td>
+                    <div class="title-cell">
+                      <span class="file-icon">
+                        <i class="icon icon-18 fa-regular fa-file-lines" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <strong data-i18n="academicAppealProcess">Academic Appeal Process</strong>
+                        <span data-i18n="academicAppealProcessDescription">A step-by-step guide to submitting and following up on an academic appeal.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="date-cell"  data-i18n="articleDate3">Apr 29, 2025</span>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <a href="article-form.html" title="Edit article">
+                        <i class="icon icon-17 fa-solid fa-pen" aria-hidden="true"></i>
+                        <span data-i18n="edit">Edit</span>
+                      </a>
+                      <button type="button" class="delete-action" title="Delete article">
+                        <i class="icon icon-17 fa-regular fa-trash-can" aria-hidden="true"></i>
+                        <span data-i18n="delete">Delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+
+
+                <tr>
+                  <td>
+                    <div class="title-cell">
+                      <span class="file-icon">
+                        <i class="icon icon-18 fa-regular fa-file-lines" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <strong  data-i18n="studentIDReplacement">Student ID Replacement</strong>
+                        <span data-i18n="studentIDReplacementDescription">Requirements and steps for replacing a lost or damaged student ID card.</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="date-cell"  data-i18n="articleDate4">Apr 12, 2025</span>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <a href="article-form.html" title="Edit article">
+                        <i class="icon icon-17 fa-solid fa-pen" aria-hidden="true"></i>
+                        <span data-i18n="edit">Edit</span>
+                      </a>
+                      <button type="button" class="delete-action" title="Delete article">
+                        <i class="icon icon-17 fa-regular fa-trash-can" aria-hidden="true"></i>
+                        <span data-i18n="delete">Delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer" data-i18n="showingArticlesCount">Showing 4 of 4 articles</div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
