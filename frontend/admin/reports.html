@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="performanceReports">Performance Reports</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://kit.fontawesome.com/21c519a5b3.js" crossorigin="anonymous"></script>
+  <script src ="../js/admin/admin.js"  defer ></script>
+</head>
+<body>
+    <div class="app-shell">
+
+      <aside class="sidebar">
+
+      <div class="brand">
+         <div class="brand-mark">DMU</div>
+         <div>
+          <strong data-i18n="Damanhour">Damanhour</strong>
+          <span data-i18n="studentAffairs">Student Affairs</span>
+         </div>
+         <button type="button" class="mobile-close" aria-label="Close menu">
+           <i class="icon fa-solid fa-xmark" aria-hidden="true"></i>
+         </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+
+        <span class="nav-label"  data-i18n="adminWorkspace">ADMIN WORKSPACE</span>
+
+        <a href="dashboard.html" class="nav-item">
+          <i class="icon fa-solid fa-table-cells-large" aria-hidden="true"></i>
+          <span data-i18n="dashboard">Dashboard</span>
+        </a>
+
+
+        <a href="knowledge-base.html" class="nav-item">
+          <i class="icon fa-solid fa-book" aria-hidden="true"></i>
+          <span data-i18n="knowledgeBase">Knowledge Base</span>
+        </a>
+
+        <a href="staff-management.html" class="nav-item">
+          <i class="icon fa-solid fa-users" aria-hidden="true"></i>
+          <span data-i18n="staffManagement">Staff Management</span>
+        </a>
+
+
+        <a href="reports.html" class="nav-item selected" aria-current="page">
+          <i class="icon fa-solid fa-chart-line" aria-hidden="true"></i>
+          <span data-i18n="performanceReports">Performance Reports</span>
+        </a>
+
+
+        <a href="settings.html" class="nav-item">
+          <i class="icon fa-solid fa-gear" aria-hidden="true"></i>
+          <span data-i18n="settings">Settings</span>
+        </a>
+
+      </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="support-card">
+          <i class="icon fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <div>
+            <strong data-i18n="adminAccess">Admin access</strong>
+            <span data-i18n="allSystemsOperational">All systems operational</span>
+          </div>
+        </div>
+
+        <button type="button" class="nav-item logout">
+          <i class="icon fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span data-i18n="logout">Logout</span>
+        </button>
+
+    </div>
+    </aside>
+
+     <div class="workspace">
+
+      <header class="topbar">
+
+        <div class="topbar-title">
+          <button type="button" class="menu-button" aria-label="Open menu">
+            <i class="icon fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div>
+            <span class="eyebrow"  data-i18n="adminPortal">ADMIN PORTAL</span>
+            <strong data-i18n="performanceReports">Performance Reports</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button type="button" class="notification-button" aria-label="Notifications">
+            <i class="icon fa-regular fa-bell" aria-hidden="true"></i>
+            <span></span>
+          </button>
+
+          <div class="profile">
+            <div class="avatar">NN</div>
+            <div>
+              <strong>Nada Nabil</strong>
+              <span data-i18n="systemAdministrator">System Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+
+
+        <div class="page-intro">
+          <div>
+            <span class="page-eyebrow" data-i18n="monthlyReporting">MONTHLY REPORTING</span>
+            <h1 data-i18n="performanceReports">Performance Reports</h1>
+            <p data-i18n="reportsIntro">Generate a monthly summary of ticket counts and export the data for your records.</p>
+          </div>
+        </div>
+
+
+        <section class="report-controls">
+          <div>
+            <label class="field month-field">
+              <span data-i18n="reportingMonth">Reporting month</span>
+              <input type="month" value="2025-05">
+            </label>
+            <button type="button" class="button button-primary">
+              <span data-i18n="generateReport">Generate Report</span>
+            </button>
+          </div>
+          <span class="sample-tag" data-i18n="sampleData">SAMPLE DATA</span>
+        </section>
+
+
+        <div class="report-header">
+          <div>
+            <h2  data-i18n="ticketReportMay2025">Ticket report — May 2025</h2>
+            <p data-i18n="generatedFromSampleData">Generated from sample ticket data for visual demonstration.</p>
+          </div>
+          <button type="button" class="button button-outline">
+            <i class="icon icon-18 fa-solid fa-download" aria-hidden="true"></i>
+            <span data-i18n="exportCSV">Export CSV</span>
+          </button>
+        </div>
+
+
+
+        <section class="summary-grid report-summary">
+
+
+          <article class="summary-card">
+            <div class="summary-icon open"><span></span></div>
+            <div>
+              <span data-i18n="openTickets">Open tickets</span>
+              <strong data-i18n="openTicketsNumber">42</strong>
+              <small data-i18n="openTicketsPercentage">25% of total tickets</small>
+            </div>
+          </article>
+
+
+
+          <article class="summary-card">
+            <div class="summary-icon progress"><span></span></div>
+            <div>
+              <span data-i18n="inProgressTickets">In Progress tickets</span>
+              <strong data-i18n="inProgressTicketsNumber">31</strong>
+              <small data-i18n="inProgressTicketsPercentage">18% of total tickets</small>
+            </div>
+          </article>
+
+
+
+          <article class="summary-card">
+            <div class="summary-icon resolved"><span></span></div>
+            <div>
+              <span data-i18n="resolvedTickets">Resolved tickets</span>
+              <strong data-i18n="resolvedTicketsNumber">86</strong>
+              <small data-i18n="resolvedTicketsPercentage">50% of total tickets</small>
+            </div>
+          </article>
+
+
+
+          <article class="summary-card">
+            <div class="summary-icon rejected"><span></span></div>
+            <div>
+              <span data-i18n="rejectedTickets">Rejected tickets</span>
+              <strong data-i18n="rejectedTicketsNumber">12</strong>
+              <small data-i18n="rejectedTicketsPercentage">7% of total tickets</small>
+            </div>
+          </article>
+        </section>
+
+
+
+
+        <section class="chart-card">
+
+
+          <div class="chart-header">
+            <div>
+              <h2  data-i18n="ticketsByStatus">Tickets by status</h2>
+              <p data-i18n="monthlyStatusDistribution">Monthly status distribution</p>
+            </div>
+            <div class="total-box">
+              <span data-i18n="totalTickets">Total tickets</span>
+              <strong data-i18n="totalTicketsNumber">171</strong>
+            </div>
+          </div>
+
+
+
+          <div class="chart-area">
+
+            <div class="bar-chart">
+
+              <div class="grid-line">
+                <span data-i18n="chartNumber100">100</span>
+                <i></i>
+              </div>
+
+              <div class="grid-line">
+                <span data-i18n="chartNumber75">75</span>
+                <i></i>
+              </div>
+
+              <div class="grid-line">
+                <span data-i18n="chartNumber50">50</span>
+                <i></i>
+              </div>
+
+              <div class="grid-line">
+                <span data-i18n="chartNumber25">25</span>
+                <i></i>
+              </div>
+
+              <div class="grid-line">
+                <span data-i18n="chartNumber0">0</span>
+                <i></i>
+              </div>
+
+
+
+              <div class="bars">
+
+                <div class="bar-column">
+                  <div class="bar open" style="height: 42%">
+                    <span data-i18n="openBarNumber">42</span>
+                  </div>
+                  <strong data-i18n="open">Open</strong>
+                </div>
+
+                <div class="bar-column">
+                  <div class="bar progress" style="height: 31%">
+                    <span data-i18n="inProgressBarNumber">31</span>
+                  </div>
+                  <strong data-i18n="inProgressBarNumber">In Progress</strong>
+                </div>
+
+                <div class="bar-column">
+                  <div class="bar resolved" style="height: 86%">
+                    <span data-i18n="resolvedBarNumber">86</span>
+                  </div>
+                  <strong data-i18n="resolved">Resolved</strong>
+                </div>
+
+                <div class="bar-column">
+                  <div class="bar rejected" style="height: 12%">
+                    <span data-i18n="rejectedBarNumber">12</span>
+                  </div>
+                  <strong data-i18n="rejected">Rejected</strong>
+                </div>
+
+              </div>
+            </div>
+
+
+
+            <div class="chart-legend">
+              <span>
+                <i class="open"></i>
+                <span data-i18n="open">Open</span>
+              </span>
+              <span>
+                <i class="progress"></i>
+                <span data-i18n="inProgress">In Progress</span>
+              </span>
+              <span>
+                <i class="resolved"></i>
+                <span data-i18n="resolved">Resolved</span>
+              </span>
+              <span>
+                <i class="rejected"></i>
+                <span data-i18n="rejected">Rejected</span>
+              </span>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
