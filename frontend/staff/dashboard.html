@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="../js/staff/tickets.js" defer ></script> 
     <script src="../js/staff/dashboard.js" defer></script>
+    <script src="../js/staff/lang.js" defer></script>
 </head>
 
 <body>
@@ -19,7 +20,7 @@
         <aside class="sideBar">
             <!--Part 1-->
             <div class="identity">
-                <img src="../images/logo.png" alt="Student-Effairs-Logo">
+                <img src="../images/Student Affairs.png" alt="Student-Effairs-Logo">
                 <div class="staff-name"><strong>Student Affairs</strong>
                 <small>ai staff portal</small></div>
                 <button id="hide" class="icon-btn" aria-label="Logout">
@@ -60,13 +61,6 @@
                 </ul>
             </nav>
             <!--Part 3-->
-            <div class="account">
-                <span class="Avatar"> AN </span>
-                <diV class="staff-name"><strong>Ahmed Nasser</strong> <small> Affairs Officer </small> </div>
-                <button id="logoutBtn" class="icon-btn" aria-label="Logout">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                </button> 
-            </div>
         </aside>
         <!--Part 4-->
         <div class="home">
@@ -82,6 +76,13 @@
                     </div>
                     <button class="btn" id="langBtn">EN</button>
                     <button class="btn" id="notifications" onclick="location.href='notifications.html'"  ><i class="fa-regular fa-bell"></i></button>
+                    <div class="account">
+                        <span class="Avatar"> AN </span>
+                        <diV class="staff-name"><strong>Ahmed Nasser</strong> <small> Affairs Officer </small> </div>
+                        <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        </button> 
+                    </div>
                 </div>
                 
             </header>
@@ -90,7 +91,7 @@
             <div class="description">
     <div class="ticket-details">
         <div class="headers">
-            <span> Monday, May 26 </span>
+            <span id="todayDate"> Monday, May 26 </span>
             <h1> Good morning, Ahmed </h1>
             <p> Here’s an overview of student requests and service tickets. </p>
         </div>
@@ -145,5 +146,9 @@
 </div>
         </div>
     </div>
+    <script>
+    document.getElementById("recentBody").innerHTML =
+          tickets.slice(0, 5).map(t => ticketRow(t, true)).join("");
+    </script>    
 </body>
 </html>

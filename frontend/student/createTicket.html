@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Create Ticket </title>
+    <link rel="StyleSheet" href="../css/student.css"></link>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/student/student.js" defer></script>
+</head>
+
+<body data-page="create">
+    <div class="page">
+        <aside class="sideBar">
+            <!--Part 1-->
+            <div class="identity">
+                <img src="../images/AI Student.jpeg" alt="Student-Effairs-Logo">
+                <div class="staff-name"><strong>Student Portal</strong>
+                <small>ai staff portal</small></div>
+                <button id="hide" class="icon-btn" aria-label="Logout">
+                <i class="fa-solid fa-chevron-down"></i>
+                </button> 
+            </div>
+        <hr class="hor-line">
+        <!--Part 2-->
+        <nav class="navbar">
+            <h4>STUDENT PORTAL</h4>
+            <ul class="Student-portal">
+                <li><button onclick="location.href='Dashboard.html'"> <i class="fa-solid fa-house"></i> 
+                Home</button></li>
+                <li><button onclick="location.href='aiAssistant.html'"> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI Assistant</button></li>
+                <li><button onclick="location.href='createTicket.html'"> <i class="fa-solid fa-plus"></i> 
+                Create a Ticket</button></li>
+                <li><button onclick="location.href='myTicket.html'"> <i class="fa-solid fa-ticket"></i> 
+                My Tickets</button></li>
+                <li><button onclick="location.href='trackTicket.html'"> <i class="fa-solid fa-magnifying-glass"></i> 
+                Track a Ticket</button></li>
+                <li><button onclick="location.href='notification.html'"> <i class="fa-regular fa-bell"></i> 
+                Notifications</button></li>
+                <li><button onclick="location.href='help.html'"> <i class="fa-regular fa-circle-question"></i>
+                Help and Support</button></li>
+            </ul>
+            </nav>
+            <!--Part 3-->
+            <div class="support">
+                <strong>Need more help?</strong>
+                <p>Contact our support team for assistance with any issues or inquiries.</p>
+                <button class="mainBtn" onclick="location.href='contactSupport.html'">Contact Support > </button>
+            </div>
+        </aside>
+        <!--Part 4-->
+        <div class="home">
+            <header class="nav-bar">
+                <div class="texts">
+                    <small> Affairs staff portal </small>
+                    <strong> Dashboard </strong>
+                </div>
+                <div class="bar">
+                    <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" placeholder="Search tickets or students...">
+                    </div>
+                    <button class="btn" id="langBtn">EN</button>
+                    <button class="btn" id="notifications" onclick="location.href='notification.html'"><i class="fa-regular fa-bell"></i></button>
+                    <div class="account">
+                        <span class="Avatar"> AN </span>
+                        <diV class="staff-name"><strong>Ahmed Khalid</strong> <small> ID 202104587 </small> </div>
+                        <button id="logoutBtn" class="icon-btn" aria-label="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        </button> 
+                    </div>
+                </div>
+                
+            </header>
+            <hr class="line">
+
+<!--Part 5-->
+<div class="description">
+    <div class="headers">
+        <span> New request </span>
+        <h1> Create a New Ticket </h1>
+        <p> Tell us about your issue and the student affairs team will help you. </p>
+    </div>
+
+    <div class="formLayout" id="formWrap">
+        <form class="card formCard" id="ticketForm" novalidate>
+            <div class="formTitle">
+                <b>1</b>
+                <div><h2>Tell us about your request</h2><p>Provide clear details so we can route your ticket correctly.</p></div>
+            </div>
+
+            <div class="formGrid">
+                <label class="field">
+                    <span>Ticket Subject <em>*</em></span>
+                    <input type="text" id="subject" placeholder="e.g. Unable to register for a required course">
+                    <small class="errText" id="subjectErr" hidden>Enter a short subject for your ticket.</small>
+                </label>
+                <label class="field">
+                    <span>Category <em>*</em></span>
+                    <select id="category">
+                        <option value="">Select a category</option>
+                        <option>Financial</option>
+                        <option>Academic Registration</option>
+                        <option>Technical Support</option>
+                        <option>General Inquiry</option>
+                    </select>
+                    <small class="errText" id="categoryErr" hidden>Select the category that best matches your issue.</small>
+                </label>
+            </div>
+
+            <label class="field">
+                <span>Problem Description <em>*</em></span>
+                <textarea id="description" maxlength="1000" placeholder="Describe what happened, what you expected, and any steps you have already tried…"></textarea>
+                <small class="errText" id="descErr" hidden>Tell us more about the problem.</small>
+                <small class="helper" id="charCount">0/1000 characters</small>
+            </label>
+
+            <label class="field">
+                <span>Student ID</span>
+                <input type="text" value="202104587" placeholder="Enter your student ID">
+                <small class="helper">This helps us verify your student record when needed.</small>
+            </label>
+
+            <div class="formTitle second">
+                <b>2</b>
+                <div><h2>Add supporting files</h2><p>Optional — attach screenshots or documents that help explain the issue.</p></div>
+            </div>
+
+            <button type="button" class="uploadZone" id="uploadZone">
+                <span class="uploadIcon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                <strong>Drag and drop a file here, or <u>browse files</u></strong>
+                <small>JPG, PNG or PDF • Maximum file size 5MB</small>
+            </button>
+            <div class="fileRow" id="fileRow" hidden>
+                <span class="fileType"><i class="fa-regular fa-file-lines"></i></span>
+                <div>
+                    <strong>registration-error.png</strong>
+                    <small>1.2 MB • Upload complete</small>
+                    <div class="progress"><span></span></div>
+                </div>
+                <button type="button" id="removeFile" aria-label="Remove attachment"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="formActions">
+                <button type="button" class="outlineBtn" onclick="location.href='dashboardd.html'">Cancel</button>
+                <button type="submit" class="primaryBtn"><i class="fa-solid fa-paper-plane"></i> Submit Ticket</button>
+            </div>
+        </form>
+
+        <aside class="formAside">
+            <div class="helpCard">
+                <span class="helpIcon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <h3>Not sure what to submit?</h3>
+                <p>Our AI assistant can help clarify your issue before you create a ticket.</p>
+                <button onclick="location.href='alAssistant.html'">Ask the AI Assistant ›</button>
+            </div>
+            <div class="tipsCard">
+                <h3>Tips for a faster response</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Use a clear, specific subject</li>
+                    <li><i class="fa-solid fa-check"></i> Include relevant dates or course codes</li>
+                    <li><i class="fa-solid fa-check"></i> Attach screenshots when useful</li>
+                    <li><i class="fa-solid fa-check"></i> Submit one issue per ticket</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <div class="card successBox" id="successBox" hidden>
+        <span class="successRing"><i class="fa-solid fa-check"></i></span>
+        <small class="miniLabel">REQUEST RECEIVED</small>
+        <h1>Your ticket has been submitted successfully.</h1>
+        <p>We ’ve sent a confirmation to your university email. You’ll be notified when the student affairs team responds.</p>
+        <div class="generatedId">
+            <span>Your ticket reference</span>
+            <strong>TKT-1027</strong>
+            <small>Keep this number for future tracking</small>
+        </div>
+        <div class="successActions">
+            <button class="primaryBtn" onclick="location.href='myTicket.html'">View My Tickets</button>
+            <button class="outlineBtn" onclick="location.href='dashboardd.html'">Back to Dashboard</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+</div>
+        </div>
+    </div>
+</body>
+</html>
