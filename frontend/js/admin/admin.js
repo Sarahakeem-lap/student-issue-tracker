@@ -432,6 +432,33 @@ function removeStorage(key) {
     }
 }
 
+// ==========================================================
+// KNOWLEDGE BASE API
+// ==========================================================
+
+const API_BASE_URL = 'http://localhost:3000/api';
+
+async function apiRequest(endpoint, options = {}) {
+  const token = localStorage.getItem('accessToken');
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(data?.message || 'Something went wrong.');
+  }
+
+  return data;
+}
+
 
 
 /* Part C: seed data (the original prototype's starting data) */
@@ -710,18 +737,19 @@ const CLEAR_SEARCH_BUTTON = `
 // ==========================================================
 
 function articleRowHtml(article) {
-  const articleKeys = {
-    1: ['studentCodeOfConduct', 'studentCodeOfConductDescription', 'articleDate1'],
-    2: ['tuitionPaymentRegulations', 'tuitionPaymentRegulationsDescription', 'articleDate2'],
-    3: ['academicAppealProcess', 'academicAppealProcessDescription', 'articleDate3'],
-    4: ['studentIDReplacement', 'studentIDReplacementDescription', 'articleDate4']
-  };
+  const title = article.title;
+  const content = article.content;
 
-  const keys = articleKeys[article.id];
-
-  const title = keys ? t(keys[0]) : article.title;
-  const content = keys ? t(keys[1]) : article.content;
-  const updated = keys ? t(keys[2]) : article.updated;
+  const updated = article.updatedAt
+    ? new Date(article.updatedAt).toLocaleDateString(
+        getCurrentLanguage() === 'ar' ? 'ar-EG' : 'en-US',
+        {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        }
+      )
+    : '';
 
   return `
     <tr data-id="${article.id}">
@@ -754,7 +782,7 @@ function articleRowHtml(article) {
     </tr>`;
 }
 
-function initKnowledgeBase() {
+async function initKnowledgeBase() {
   const card = $('.table-card');
   if (!card) return;
 
@@ -764,7 +792,14 @@ function initKnowledgeBase() {
   const tableBody = $('tbody', card);
   const footer = $('.table-footer', card);
 
-  let articles = getArticles();
+  let articles = [];
+
+  try {
+    articles = await apiRequest('/knowledge-base');
+  } catch (error) {
+    console.error('Failed to load articles:', error);
+    showToast(error.message);
+  }
 
   function render() {
     const query = searchInput.value.toLowerCase();
@@ -824,13 +859,23 @@ function initKnowledgeBase() {
       title: 'Delete this article?',
       text: '\u201C' + article.title + '\u201D will be permanently removed from the knowledge base. This action cannot be undone.',
       action: 'Delete article',
-      onConfirm: function () {
-        articles = articles.filter(function (item) {
-          return item.id !== id;
-        });
-        saveArticles(articles);
-        render();
-        showToast('Article deleted successfully.');
+      onConfirm: async function () {
+        try {
+          await apiRequest(`/knowledge-base/${id}`, {
+            method: 'DELETE'
+          });
+
+          articles = articles.filter(function (item) {
+            return item.id !== id;
+          });
+
+          render();
+          showToast('Article deleted successfully.');
+
+        } catch (error) {
+          console.error('Failed to delete article:', error);
+          showToast(error.message);
+        }
       }
     });
   });
@@ -844,7 +889,7 @@ function initKnowledgeBase() {
 // ARTICLE FORM (article-form.html)
 // ==========================================================
 
-function initArticleForm() {
+async function initArticleForm() {
   const form = $('form.form-card');
   if (!form) return;
 
@@ -853,41 +898,72 @@ function initArticleForm() {
   const contentInput = $('textarea', form);
 
   // Edit mode when the address carries ?id= of a saved article; otherwise Add mode.
-  const id = getQueryId();
-  const editing = id === null ? null : getArticles().find(function (item) {
-    return item.id === id;
-  }) || null;
+  // Edit mode when the address carries ?id= of a saved article.
+const id = getQueryId();
+let editing = null;
 
-  if (editing) {
+if (id !== null) {
+  try {
+    const articles = await apiRequest('/knowledge-base');
+
+    editing = articles.find(function (item) {
+      return item.id === id;
+    }) || null;
+
+    if (!editing) {
+      showToast('Article not found.');
+      return;
+    }
+
     heading.textContent = 'Edit Article';
     titleInput.value = editing.title;
     contentInput.value = editing.content;
+
+  } catch (error) {
+    console.error('Failed to load article:', error);
+    showToast(error.message);
+    return;
   }
+}
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
+  form.addEventListener('submit', async function (event) {
+  event.preventDefault();
 
-    // Like the original: an empty title or content is ignored without a message.
-    if (!titleInput.value.trim() || !contentInput.value.trim()) return;
+  if (!titleInput.value.trim() || !contentInput.value.trim()) return;
 
-    const articles = getArticles();
-    const saved = {
-      id: editing ? editing.id : Date.now(),
-      title: titleInput.value,
-      content: contentInput.value,
-      updated: 'Just now'
-    };
+  const articleData = {
+    title: titleInput.value.trim(),
+    content: contentInput.value.trim()
+  };
 
-    const updatedList = editing
-      ? articles.map(function (item) {
-          return item.id === saved.id ? saved : item;
-        })
-      : [saved].concat(articles);
+  try {
+    if (editing) {
+      // Update an existing article
+      await apiRequest(`/knowledge-base/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(articleData)
+      });
+    } else {
+      // Create a new article
+      await apiRequest('/knowledge-base', {
+        method: 'POST',
+        body: JSON.stringify(articleData)
+      });
+    }
 
-    saveArticles(updatedList);
-    queueToast(editing ? 'Article updated successfully.' : 'Article published successfully.');
+    queueToast(
+      editing
+        ? 'Article updated successfully.'
+        : 'Article published successfully.'
+    );
+
     window.location.href = 'knowledge-base.html';
-  });
+
+  } catch (error) {
+    console.error('Failed to save article:', error);
+    showToast(error.message);
+  }
+});
 }
 
 
