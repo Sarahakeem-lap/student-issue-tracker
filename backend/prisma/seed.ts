@@ -1,20 +1,45 @@
-import { PrismaClient, Role } from '@prisma/client';
+import {
+  PrismaClient,
+  Role,
+  TicketStatus,
+  TransactionStatus,
+} from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  for (const name of ['Financial', 'Academic', 'General']) {
-    await prisma.ticketCategory.upsert({
+  // 1) Categories (الأسماء زي الـ user stories بالظبط)
+  // لو الأسماء القديمة موجودة من seed قديم، نعمل لها rename بدل ما نضيف جديد
+  await prisma.ticketCategory.updateMany({
+    where: { name: 'Academic' },
+    data: { name: 'Academic Registration' },
+  });
+  await prisma.ticketCategory.updateMany({
+    where: { name: 'General' },
+    data: { name: 'General Inquiry' },
+  });
+
+  const categoryNames = [
+    'Financial',
+    'Academic Registration',
+    'Technical Support',
+    'General Inquiry',
+  ];
+  const cat: Record<string, number> = {};
+  for (const name of categoryNames) {
+    const c = await prisma.ticketCategory.upsert({
       where: { name },
       update: {},
       create: { name },
     });
+    cat[name] = c.id;
   }
 
-  // Fake test student, until real auth exists. Not a real national ID.
+  // 2) Fake test users, until real auth exists. Not real national IDs.
   const passwordHash = await bcrypt.hash('Test@12345', 10);
-  await prisma.user.upsert({
+
+  const student = await prisma.user.upsert({
     where: { email: 'student@test.local' },
     update: {},
     create: {
@@ -27,6 +52,104 @@ async function main() {
       },
     },
   });
+
+  await prisma.user.upsert({
+    where: { email: 'staff@test.local' },
+    update: {},
+    create: {
+      name: 'Test Staff',
+      email: 'staff@test.local',
+      passwordHash,
+      role: Role.STAFF,
+      staffProfile: { create: { department: 'Student Affairs' } },
+    },
+  });
+
+  // 3) Mock of the external Financial DB (US-08)
+  // TXN-999 مقصود إنها مش موجودة هنا (سيناريو forged)
+  const transactions = [
+    { transactionId: 'TXN-123', status: TransactionStatus.UNUSED },
+    { transactionId: 'TXN-456', status: TransactionStatus.USED },
+  ];
+  for (const t of transactions) {
+    await prisma.financialTransaction.upsert({
+      where: { transactionId: t.transactionId },
+      update: {},
+      create: t,
+    });
+  }
+
+  // 4) Demo tickets: 3 payment cases + 2 normal
+  const tickets = [
+    {
+      code: 'TKT-0001',
+      category: 'Financial',
+      status: TicketStatus.IN_PROGRESS,
+      txn: 'TXN-123', // valid + unused
+      title: 'Fees paid but locked',
+      description: 'I paid fees via Fawry but enrollment still shows locked',
+    },
+    {
+      code: 'TKT-0002',
+      category: 'Financial',
+      status: TicketStatus.IN_PROGRESS,
+      txn: 'TXN-999', // not found
+      title: 'Payment not reflected',
+      description: 'I paid the fees yesterday and nothing changed on my account',
+    },
+    {
+      code: 'TKT-0003',
+      category: 'Financial',
+      status: TicketStatus.IN_PROGRESS,
+      txn: 'TXN-456', // already used
+      title: 'Receipt problem',
+      description: 'My receipt was uploaded but the payment is not confirmed',
+    },
+    {
+      code: 'TKT-0004',
+      category: 'Academic Registration',
+      status: TicketStatus.OPEN,
+      title: 'Course missing',
+      description: 'Course CS301 is not appearing in my registration form',
+    },
+    {
+      code: 'TKT-0005',
+      category: 'General Inquiry',
+      status: TicketStatus.OPEN,
+      needsClarification: true,
+      title: 'Help',
+      description: 'Help me please, I need some help',
+    },
+  ];
+
+  for (const t of tickets) {
+    await prisma.ticket.upsert({
+      where: { trackingCode: t.code },
+      update: {},
+      create: {
+        trackingCode: t.code,
+        title: t.title,
+        description: t.description,
+        status: t.status,
+        needsClarification: t.needsClarification ?? false,
+        studentId: student.id,
+        categoryId: cat[t.category],
+        ...(t.txn && {
+          attachments: {
+            create: {
+              fileName: `${t.txn}.jpg`,
+              filePath: `uploads/${t.txn}.jpg`,
+              fileType: 'image/jpeg',
+              fileSize: 1024,
+              paymentReceipt: { create: { transactionId: t.txn } },
+            },
+          },
+        }),
+      },
+    });
+  }
+
+  console.log('Seed done ✅');
 }
 
 main()
