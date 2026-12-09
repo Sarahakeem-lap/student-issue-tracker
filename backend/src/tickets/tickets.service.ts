@@ -4,11 +4,19 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import { CommentType, Prisma, TicketStatus } from '@prisma/client';
+import { CommentType, Prisma, Role, TicketStatus } from '@prisma/client';
 import { randomInt } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
+import { UpdateTicketStatusDto } from './dto/update-ticket-status.dto.js';
 
+//allowed transitions (from the Ticket State Diagram)
+const ALLOWED_TRANSITIONS: Record<TicketStatus, TicketStatus[]> = {
+  OPEN: [TicketStatus.IN_PROGRESS],
+  IN_PROGRESS: [TicketStatus.RESOLVED, TicketStatus.REJECTED],
+  RESOLVED: [],
+  REJECTED: [],
+};
 @Injectable()
 export class TicketsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -25,7 +33,7 @@ export class TicketsService {
     if (!profile) throw new NotFoundException('Student not found');
 
     const category = await this.prisma.ticketCategory.findUnique({
-      where: { name: dto.category ?? 'General' },
+      where: { name: dto.category ?? 'General Inquiry' },
     });
     if (!category) throw new BadRequestException('Unknown category');
 
@@ -56,7 +64,29 @@ export class TicketsService {
     }
     throw new InternalServerErrorException('Could not generate a ticket code');
   }
+    async findAll(category?: string) {
+    const tickets = await this.prisma.ticket.findMany({
+      where: category ? { category: { name: category } } : undefined,
+      select: {
+        id: true,
+        trackingCode: true,
+        title: true,
+        status: true,
+        needsClarification: true,
+        createdAt: true,
+        category: { select: { name: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
 
+    return {
+      tickets,
+      message:
+        tickets.length === 0 && category
+          ? 'No tickets found in this category'
+          : null,
+    };
+  }
   async track(code: string) {
     const ticket = await this.prisma.ticket.findUnique({
       where: { trackingCode: code.trim().toUpperCase() },
@@ -80,5 +110,50 @@ export class TicketsService {
     });
     if (!ticket) throw new NotFoundException('الكود غير صحيح');
     return ticket;
+  }
+    async updateStatus(id: number, dto: UpdateTicketStatusDto) {
+    const ticket = await this.prisma.ticket.findUnique({ where: { id } });
+    if (!ticket) throw new NotFoundException('Ticket not found');
+
+    const staff = await this.prisma.user.findUnique({ where: { id: dto.staffId } });
+    if (!staff || (staff.role !== Role.STAFF && staff.role !== Role.ADMIN)) {
+      throw new BadRequestException('Only staff can update a ticket');
+    }
+
+    if (!ALLOWED_TRANSITIONS[ticket.status].includes(dto.status)) {
+      throw new BadRequestException(
+        `Cannot change status from ${ticket.status} to ${dto.status}`,
+      );
+    }
+
+    const comment = dto.comment?.trim();
+    if (dto.status === TicketStatus.RESOLVED && !comment) {
+      throw new BadRequestException('A resolution comment is required');
+    }
+
+    return this.prisma.ticket.update({
+      where: { id },
+      data: {
+        status: dto.status,
+        staffId: dto.staffId,
+        history: {
+          create: {
+            oldStatus: ticket.status,
+            newStatus: dto.status,
+            changedById: dto.staffId,
+          },
+        },
+        ...(comment && {
+          comments: {
+            create: {
+              content: comment,
+              commentType: CommentType.RESOLUTION,
+              authorId: dto.staffId,
+            },
+          },
+        }),
+      },
+      select: { id: true, trackingCode: true, status: true, updatedAt: true },
+    });
   }
 }
