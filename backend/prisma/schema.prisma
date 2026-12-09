@@ -12,6 +12,7 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 // ---------- Enums ----------
 enum Role {
   ADMIN
@@ -50,8 +51,8 @@ model User {
   studentProfile StudentProfile?
   staffProfile   StaffProfile?
 
-  ticketsCreated  Ticket[]            @relation("StudentTickets")
-  ticketsAssigned Ticket[]            @relation("StaffTickets")
+  ticketsCreated  Ticket[]              @relation("StudentTickets")
+  ticketsAssigned Ticket[]              @relation("StaffTickets")
   comments        TicketComment[]
   historyChanges  TicketHistory[]
   notifications   EmailNotification[]
@@ -83,13 +84,14 @@ model TicketCategory {
 }
 
 model Ticket {
-  id           Int          @id @default(autoincrement())
-  trackingCode String       @unique
-  title        String
-  description  String
-  status       TicketStatus @default(OPEN)
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  id                 Int          @id @default(autoincrement())
+  trackingCode       String       @unique
+  title              String
+  description        String
+  status             TicketStatus @default(OPEN)
+  needsClarification Boolean      @default(false)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
 
   student    User           @relation("StudentTickets", fields: [studentId], references: [id])
   studentId  Int
@@ -106,6 +108,7 @@ model Ticket {
   @@index([studentId])
   @@index([staffId])
   @@index([status])
+  @@index([categoryId])
 }
 
 model TicketHistory {
@@ -149,12 +152,15 @@ model Attachment {
 
 model PaymentReceipt {
   id            Int    @id @default(autoincrement())
-  transactionId String @unique
+  transactionId String // شيلنا @unique
 
   attachment   Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
   attachmentId Int        @unique
 
-  verifications PaymentVerification[]
+  verifications        PaymentVerification[]
+  financialTransaction FinancialTransaction? // <-- جديد
+
+  @@index([transactionId])
 }
 
 model PaymentVerification {
@@ -168,14 +174,30 @@ model PaymentVerification {
   staffId   Int
 }
 
+enum TransactionStatus {
+  UNUSED
+  USED
+}
+
+//Financial   
+model FinancialTransaction {
+  id            Int               @id @default(autoincrement())
+  transactionId String            @unique
+  status        TransactionStatus @default(UNUSED)
+  usedAt        DateTime?
+
+  usedByReceipt   PaymentReceipt? @relation(fields: [usedByReceiptId], references: [id])
+  usedByReceiptId Int?            @unique
+}
+
 // ---------- Notifications ----------
 model EmailNotification {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   emailAddress String
   message      String
-  status       String   @default("PENDING")
+  status       String    @default("PENDING")
   sentAt       DateTime?
-  createdAt    DateTime @default(now())
+  createdAt    DateTime  @default(now())
 
   user     User    @relation(fields: [userId], references: [id])
   userId   Int

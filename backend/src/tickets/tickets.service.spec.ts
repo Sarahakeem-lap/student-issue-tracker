@@ -1,7 +1,8 @@
-import { NotFoundException } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { NotFoundException,BadRequestException } from '@nestjs/common';
+import { Prisma, TicketStatus } from '@prisma/client';
 import { describe, expect, it, vi } from 'vitest';
 import { TicketsService } from './tickets.service.js';
+
 
 const dto = {
   nationalId: '29801011812345',
@@ -13,7 +14,8 @@ function makePrisma() {
   return {
     studentProfile: { findUnique: vi.fn() },
     ticketCategory: { findUnique: vi.fn() },
-    ticket: { create: vi.fn(), findUnique: vi.fn() },
+    ticket: { create: vi.fn(), findUnique: vi.fn(), findMany: vi.fn(), update: vi.fn() },
+    user: { findUnique: vi.fn() },
   };
 }
 
@@ -39,7 +41,7 @@ describe('TicketsService.create', () => {
 
     await service.create(dto);
 
-    expect(prisma.ticketCategory.findUnique).toHaveBeenCalledWith({ where: { name: 'General' } });
+    expect(prisma.ticketCategory.findUnique).toHaveBeenCalledWith({ where: { name: 'General Inquiry' } });
     const data = prisma.ticket.create.mock.calls[0][0].data;
     expect(data.studentId).toBe(7);
     expect(data.trackingCode).toMatch(/^TKT-\d{6}$/);
@@ -83,5 +85,122 @@ describe('TicketsService.track', () => {
     expect(prisma.ticket.findUnique.mock.calls[0][0].where).toEqual({
       trackingCode: 'TKT-123456',
     });
+  });
+});
+describe('TicketsService.findAll', () => {
+  const rows = [
+    { id: 1, status: 'OPEN', category: { name: 'Financial' } },
+    { id: 2, status: 'IN_PROGRESS', category: { name: 'Academic Registration' } },
+  ];
+
+  it('returns all tickets with their status and category', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findMany.mockResolvedValue(rows);
+
+    const result = await service.findAll();
+
+    expect(result.tickets).toHaveLength(2);
+    expect(result.tickets[0]).toHaveProperty('status');
+    expect(result.tickets[0]).toHaveProperty('category');
+    expect(prisma.ticket.findMany.mock.calls[0][0].where).toBeUndefined();
+  });
+
+  it('filters by category name', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findMany.mockResolvedValue([rows[0]]);
+
+    const result = await service.findAll('Financial');
+
+    expect(prisma.ticket.findMany.mock.calls[0][0].where).toEqual({
+      category: { name: 'Financial' },
+    });
+    expect(result.tickets).toHaveLength(1);
+    expect(result.message).toBeNull();
+  });
+
+  it('returns a message when the category has no tickets', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findMany.mockResolvedValue([]);
+
+    const result = await service.findAll('Technical Support');
+
+    expect(result.tickets).toEqual([]);
+    expect(result.message).toBe('No tickets found in this category');
+  });
+});
+describe('TicketsService.updateStatus', () => {
+  function setup(current: TicketStatus) {
+    const ctx = makeService();
+    ctx.prisma.ticket.findUnique.mockResolvedValue({ id: 1, status: current });
+    ctx.prisma.user.findUnique.mockResolvedValue({ id: 2, role: 'STAFF' });
+    ctx.prisma.ticket.update.mockResolvedValue({ id: 1 });
+    return ctx;
+  }
+
+  it('changes OPEN to IN_PROGRESS and records it in the history', async () => {
+    const { prisma, service } = setup(TicketStatus.OPEN);
+
+    await service.updateStatus(1, { staffId: 2, status: TicketStatus.IN_PROGRESS });
+
+    const data = prisma.ticket.update.mock.calls[0][0].data;
+    expect(data.status).toBe('IN_PROGRESS');
+    expect(data.history.create).toMatchObject({
+      oldStatus: 'OPEN',
+      newStatus: 'IN_PROGRESS',
+      changedById: 2,
+    });
+  });
+
+  it('resolves a ticket and saves the resolution comment', async () => {
+    const { prisma, service } = setup(TicketStatus.IN_PROGRESS);
+
+    await service.updateStatus(1, {
+      staffId: 2,
+      status: TicketStatus.RESOLVED,
+      comment: 'Course added to schedule',
+    });
+
+    const data = prisma.ticket.update.mock.calls[0][0].data;
+    expect(data.status).toBe('RESOLVED');
+    expect(data.comments.create).toMatchObject({
+      content: 'Course added to schedule',
+      commentType: 'RESOLUTION',
+      authorId: 2,
+    });
+  });
+
+  it('rejects RESOLVED without a comment', async () => {
+    const { prisma, service } = setup(TicketStatus.IN_PROGRESS);
+
+    await expect(
+      service.updateStatus(1, { staffId: 2, status: TicketStatus.RESOLVED }),
+    ).rejects.toThrow('A resolution comment is required');
+    expect(prisma.ticket.update).not.toHaveBeenCalled();
+  });
+
+  it('treats a whitespace-only comment as missing', async () => {
+    const { service } = setup(TicketStatus.IN_PROGRESS);
+
+    await expect(
+      service.updateStatus(1, { staffId: 2, status: TicketStatus.RESOLVED, comment: '   ' }),
+    ).rejects.toThrow('A resolution comment is required');
+  });
+
+  it('blocks a transition the state diagram does not allow', async () => {
+    const { prisma, service } = setup(TicketStatus.OPEN);
+
+    await expect(
+      service.updateStatus(1, { staffId: 2, status: TicketStatus.RESOLVED, comment: 'x' }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.ticket.update).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 for an unknown ticket', async () => {
+    const { prisma, service } = setup(TicketStatus.OPEN);
+    prisma.ticket.findUnique.mockResolvedValue(null);
+
+    await expect(
+      service.updateStatus(99, { staffId: 2, status: TicketStatus.IN_PROGRESS }),
+    ).rejects.toBeInstanceOf(NotFoundException);
   });
 });

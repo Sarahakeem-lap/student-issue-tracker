@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-export type CategoryName = 'Financial' | 'Academic' | 'Technical' | 'General';
+export type CategoryName = 'Financial' | 'Academic Registration' | 'Technical Support' | 'General Inquiry';
 
 @Injectable()
 export class ClassifierService {
@@ -17,13 +17,13 @@ export class ClassifierService {
       if (!res.ok) throw new Error(`agent responded ${res.status}`);
       const data = await res.json();
 
-      const allowed: CategoryName[] = ['Financial', 'Academic', 'Technical', 'General'];
-      return allowed.includes(data.category) ? data.category : 'General';
+      const allowed: CategoryName[] = ['Financial', 'Academic Registration', 'Technical Support', 'General Inquiry'];
+      return allowed.includes(data.category) ? data.category : 'General Inquiry';
 
     } catch (e) {
       // the ticket must still be created if the agent is down
       this.log.warn(`classification failed: ${(e as Error).message}`);
-      return 'General';
+      return 'General Inquiry';
     }
   }
 }
