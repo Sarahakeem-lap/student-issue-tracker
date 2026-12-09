@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="login">Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/21c519a5b3.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/auth.js" defer></script>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <!-- Left Side: Welcome Section -->
+    <section class="login-info">
+
+      <div class="brand">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h2 data-i18n="brandName">Student Affairs</h2>
+      </div>
+
+      <div class="welcome-content">
+        <h1 data-i18n="welcomeTitle">Welcome to Student Affairs</h1>
+
+        <p data-i18n="welcomeDescription">
+          Your university services, all in one place.
+          Manage your academic affairs easily and efficiently.
+        </p>
+      </div>
+
+      <div class="decoration-circle"></div>
+
+    </section>
+
+
+    <!-- Right Side: Login Section -->
+    <section class="login-form-section">
+
+      <div class="login-card">
+
+        <div class="language-switcher">
+          <button type="button" id="languageButton">
+            العربية
+          </button>
+        </div>
+
+        <div class="login-header">
+          <h1 data-i18n="loginTitle">Welcome Back</h1>
+          <p data-i18n="loginSubtitle">Sign in to your account</p>
+        </div>
+
+        <form id="loginForm">
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" data-i18n="emailLabel">Email Address</label>
+
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope icon"></i>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                data-i18n-placeholder="emailPlaceholder"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password" data-i18n="passwordLabel">Password</label>
+
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock icon"></i>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                data-i18n-placeholder="passwordPlaceholder"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              >
+            </div>
+          </div>
+
+
+          <button type="submit" id="loginButton" data-i18n="loginButton">
+            Login
+          </button>
+
+          <p id="loginError" class="error-message" role="alert"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
