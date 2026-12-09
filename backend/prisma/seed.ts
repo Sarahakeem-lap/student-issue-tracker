@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  for (const name of ['Financial', 'Academic', 'General']) {
+  for (const name of ['Financial', 'Academic','Technical', 'General']) {
     await prisma.ticketCategory.upsert({
       where: { name },
       update: {},
