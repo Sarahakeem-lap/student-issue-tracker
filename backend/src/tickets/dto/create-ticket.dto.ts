@@ -13,6 +13,7 @@ export class CreateTicketDto {
   description!: string;
 
   @IsOptional()
-  @IsIn(['Financial', 'Academic', 'General Inquiry'])
-  category?: 'Financial' | 'Academic' | 'General';
+
+  @IsIn(['Financial', 'Academic Registration', 'Technical Support', 'General Inquiry'])
+  category?: 'Financial' | 'Academic Registration' | 'Technical Support' | 'General Inquiry';
 }

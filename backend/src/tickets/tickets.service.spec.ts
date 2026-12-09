@@ -20,7 +20,8 @@ function makePrisma() {
 }
 
 function makeService(prisma = makePrisma()) {
-  return { prisma, service: new TicketsService(prisma as any) };
+  const classifier = { classify: vi.fn().mockResolvedValue('General Inquiry') };
+  return { prisma, classifier, service: new TicketsService(prisma as any, classifier as any) };
 }
 
 describe('TicketsService.create', () => {

@@ -8,6 +8,7 @@ import { CommentType, Prisma, Role, TicketStatus } from '@prisma/client';
 import { randomInt } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
+import { ClassifierService } from './classifier.service.js';
 import { UpdateTicketStatusDto } from './dto/update-ticket-status.dto.js';
 
 //allowed transitions (from the Ticket State Diagram)
@@ -19,7 +20,9 @@ const ALLOWED_TRANSITIONS: Record<TicketStatus, TicketStatus[]> = {
 };
 @Injectable()
 export class TicketsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService,
+    private readonly classifier: ClassifierService,
+  ) {}
 
   // Random, not sequential, so codes can't be guessed by counting.
   private generateCode(): string {
@@ -32,8 +35,12 @@ export class TicketsService {
     });
     if (!profile) throw new NotFoundException('Student not found');
 
+        const categoryName =
+      dto.category ??
+      (await this.classifier.classify(`${dto.title}\n${dto.description}`));
+
     const category = await this.prisma.ticketCategory.findUnique({
-      where: { name: dto.category ?? 'General Inquiry' },
+      where: { name: categoryName },
     });
     if (!category) throw new BadRequestException('Unknown category');
 
