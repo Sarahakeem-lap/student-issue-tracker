@@ -1,10 +1,12 @@
 import re
 import uuid
-
-from fastapi import FastAPI
+import hmac
+import os
+from fastapi import FastAPI,Depends, Header, HTTPException
+from app.knowledge import remove_article, upsert_article
 
 from app.agent import chatbot
-from app.schemas import ChatRequest, ChatResponse, ExtractRequest, ExtractResponse,ClassifyRequest, ClassifyResponse
+from app.schemas import ChatRequest, ChatResponse, ExtractRequest, ExtractResponse,ClassifyRequest, ClassifyResponse, ArticleSource, IngestRequest, IngestResponse
 from app.extract import extract_info, mask_sensitive
 from app.classify import classify_ticket
 
@@ -54,10 +56,19 @@ def chat(req: ChatRequest):
         if m.type == "tool" and m.name == "search_regulations"
         for p in re.findall(r"\[صفحة (\d+)\]", _text(m.content))
     })
+    articles = []
+    seen = set()
+    for m in turn:
+        if m.type == "tool" and m.name == "search_regulations":
+            for aid, title in re.findall(r"\[قاعدة (\d+): ([^\]]*)\]", _text(m.content)):
+                if aid not in seen:
+                    seen.add(aid)
+                    articles.append(ArticleSource(id=int(aid), title=title))
 
     return ChatResponse(
         answer=_text(messages[-1].content),
         sources=sources,
+        articles=articles,
         needs_staff=needs_staff,
     )
     
@@ -68,3 +79,20 @@ def extract(req: ExtractRequest):
 @app.post("/classify", response_model=ClassifyResponse)
 def classify(req: ClassifyRequest):
     return classify_ticket(req.text)
+
+def require_key(x_agent_key: str | None = Header(default=None)):
+    expected = os.getenv("AGENT_API_KEY")
+    if expected and not hmac.compare_digest(x_agent_key or "", expected):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+@app.post("/ingest", response_model=IngestResponse, dependencies=[Depends(require_key)])
+def ingest(req: IngestRequest):
+    n = upsert_article(req.article_id, req.title, req.content)
+    return IngestResponse(article_id=req.article_id, chunks=n)
+
+
+@app.delete("/ingest/{article_id}", dependencies=[Depends(require_key)])
+def delete_ingest(article_id: int):
+    remove_article(article_id)
+    return {"article_id": article_id, "deleted": True}
