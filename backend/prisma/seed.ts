@@ -52,7 +52,7 @@ async function main() {
       },
     },
   });
-
+  // Create test staff
   await prisma.user.upsert({
     where: { email: 'staff@test.local' },
     update: {},
@@ -62,6 +62,18 @@ async function main() {
       passwordHash,
       role: Role.STAFF,
       staffProfile: { create: { department: 'Student Affairs' } },
+    },
+  });
+
+  // Create test admin
+  await prisma.user.upsert({
+    where: { email: 'admin@test.local' },
+    update: {},
+    create: {
+      name: 'Test Admin',
+      email: 'admin@test.local',
+      passwordHash,
+      role: Role.ADMIN,
     },
   });
 
@@ -95,7 +107,8 @@ async function main() {
       status: TicketStatus.IN_PROGRESS,
       txn: 'TXN-999', // not found
       title: 'Payment not reflected',
-      description: 'I paid the fees yesterday and nothing changed on my account',
+      description:
+        'I paid the fees yesterday and nothing changed on my account',
     },
     {
       code: 'TKT-0003',
