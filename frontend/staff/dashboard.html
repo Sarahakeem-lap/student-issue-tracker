@@ -10,9 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/api.js" defer></script>
     <script src="../js/staff/tickets.js" defer ></script> 
     <script src="../js/staff/dashboard.js" defer></script>
     <script src="../js/staff/lang.js" defer></script>
+    
 </head>
 
 <body>
@@ -100,26 +102,26 @@
         </button>
     </div>
 
-    <section class="stats">
+       <section class="stats">
         <article class="statCard">
             <span class="statIcon navy"><i class="fa-solid fa-ticket"></i></span>
-            <div class="statCopy"><span>Total Tickets</span><strong>248</strong><small>+12 this week</small></div>
+            <div class="statCopy"><span>Total Tickets</span><strong id="statTotal">-</strong><small id="statTotalNote"></small></div>
         </article>
         <article class="statCard">
             <span class="statIcon gray"><i class="fa-solid fa-inbox"></i></span>
-            <div class="statCopy"><span>Open Tickets</span><strong>42</strong><small>16.9% of total</small></div>
+            <div class="statCopy"><span>Open Tickets</span><strong id="statOpen">-</strong><small id="statOpenNote"></small></div>
         </article>
         <article class="statCard">
             <span class="statIcon amber"><i class="fa-regular fa-clock"></i></span>
-            <div class="statCopy"><span>In Progress</span><strong>28</strong><small>8 assigned to you</small></div>
+            <div class="statCopy"><span>In Progress</span><strong id="statProgress">-</strong><small id="statProgressNote"></small></div>
         </article>
         <article class="statCard">
             <span class="statIcon green"><i class="fa-regular fa-circle-check"></i></span>
-            <div class="statCopy"><span>Resolved</span><strong>165</strong><small>+8.4% this month</small></div>
+            <div class="statCopy"><span>Resolved</span><strong id="statResolved">-</strong><small id="statResolvedNote"></small></div>
         </article>
         <article class="statCard">
             <span class="statIcon orange"><i class="fa-solid fa-circle-question"></i></span>
-            <div class="statCopy"><span>Needs Clarification</span><strong>13</strong><small>Requires follow-up</small></div>
+            <div class="statCopy"><span>Needs Clarification</span><strong id="statClarify">-</strong><small>Requires follow-up</small></div>
         </article>
     </section>
 
@@ -145,10 +147,6 @@
     </section>
 </div>
         </div>
-    </div>
-    <script>
-    document.getElementById("recentBody").innerHTML =
-          tickets.slice(0, 5).map(t => ticketRow(t, true)).join("");
-    </script>    
+    </div>  
 </body>
 </html>

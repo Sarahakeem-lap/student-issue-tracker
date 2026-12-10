@@ -82,6 +82,9 @@ export class TicketsService {
         needsClarification: true,
         createdAt: true,
         category: { select: { name: true } },
+        student: {
+          select: { name: true, studentProfile: { select: { studentCode: true } } },
+        },
       },
       orderBy: { createdAt: 'desc' },
     });
@@ -154,7 +157,10 @@ export class TicketsService {
           comments: {
             create: {
               content: comment,
-              commentType: CommentType.RESOLUTION,
+              commentType:
+                dto.status === TicketStatus.RESOLVED
+                  ? CommentType.RESOLUTION
+                  : CommentType.INTERNAL,
               authorId: dto.staffId,
             },
           },
@@ -162,5 +168,54 @@ export class TicketsService {
       },
       select: { id: true, trackingCode: true, status: true, updatedAt: true },
     });
+  }
+    async findOne(id: number) {
+    const ticket = await this.prisma.ticket.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        trackingCode: true,
+        title: true,
+        description: true,
+        status: true,
+        needsClarification: true,
+        createdAt: true,
+        updatedAt: true,
+        category: { select: { name: true } },
+                student: {
+          select: { name: true, email: true, studentProfile: { select: { studentCode: true } } },
+        },
+        history: {
+          select: { oldStatus: true, newStatus: true, changedAt: true },
+          orderBy: { changedAt: 'asc' },
+        },
+        comments: {
+          select: { content: true, commentType: true, createdAt: true },
+          orderBy: { createdAt: 'asc' },
+        },
+         attachments: {
+          select: {
+            id: true,
+            fileName: true,
+            fileType: true,
+            fileSize: true,
+            uploadedAt: true,
+            paymentReceipt: {
+              select: {
+                id: true,
+                transactionId: true,
+                verifications: {
+                  select: { verificationResult: true, checkedAt: true },
+                  orderBy: { checkedAt: 'desc' },
+                  take: 1,
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+    if (!ticket) throw new NotFoundException('Ticket not found');
+    return ticket;
   }
 }

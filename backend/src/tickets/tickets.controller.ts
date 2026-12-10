@@ -17,6 +17,10 @@ export class TicketsController {
   track(@Param('code') code: string) {
     return this.tickets.track(code);
   }
+    @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.tickets.findOne(id);
+  }
   @Get()
   findAll(@Query() query: FilterTicketsDto) {
     return this.tickets.findAll(query.category);
