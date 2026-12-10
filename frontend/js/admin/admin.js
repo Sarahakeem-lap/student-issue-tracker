@@ -30,6 +30,7 @@ function setVisible(element, visible) {
 /* Part B: storage */
 
 const STORAGE_KEYS = {
+  reportMonth: 'admin.reportMonth',
   toast: 'admin.pendingToast',
   language: 'admin.language',
   notifications: 'admin.notifications'
@@ -459,20 +460,6 @@ async function apiRequest(endpoint, options = {}) {
 
   return data;
 }
-
-
-
-/* Part C: seed data (the original prototype's starting data) */
-
-const reportData = [
-  { status: 'Open', count: 42 },
-  { status: 'In Progress', count: 31 },
-  { status: 'Resolved', count: 86 },
-  { status: 'Rejected', count: 12 }
-];
-
-
-
 /* Part D: data access */
 
 
@@ -1208,7 +1195,7 @@ function monthLabel(month) {
   });
 }
 
-function initReports() {
+async function initReports() {
   const monthInput = $('.month-field input');
   const generateButton = $('.report-controls .button-primary');
   const exportButton = $('.report-header .button-outline');
@@ -1216,62 +1203,224 @@ function initReports() {
   const reportTitle = $('.report-header h2');
   const summary = $('.report-summary');
   const chart = $('.chart-card');
+
   if (!monthInput || !generateButton || !exportButton) return;
+  const savedMonth = readStorage(STORAGE_KEYS.reportMonth, null);
+
+  if (savedMonth) {
+    monthInput.value = savedMonth;
+  }
+
+  monthInput.addEventListener('change', function () {
+    writeStorage(STORAGE_KEYS.reportMonth, monthInput.value);
+  });
 
   const generateLabel = $('span', generateButton);
-  const total = reportData.reduce(function (sum, item) {
-    return sum + item.count;
-  }, 0);
 
-  let generatedMonth = '2025-05';
+  const statusConfig = [
+    {
+      key: 'OPEN',
+      css: 'open',
+      numberKey: 'openTicketsNumber',
+      percentageKey: 'openTicketsPercentage',
+      barNumberKey: 'openBarNumber',
+    },
+    {
+      key: 'IN_PROGRESS',
+      css: 'progress',
+      numberKey: 'inProgressTicketsNumber',
+      percentageKey: 'inProgressTicketsPercentage',
+      barNumberKey: 'inProgressBarNumber',
+    },
+    {
+      key: 'RESOLVED',
+      css: 'resolved',
+      numberKey: 'resolvedTicketsNumber',
+      percentageKey: 'resolvedTicketsPercentage',
+      barNumberKey: 'resolvedBarNumber',
+    },
+    {
+      key: 'REJECTED',
+      css: 'rejected',
+      numberKey: 'rejectedTicketsNumber',
+      percentageKey: 'rejectedTicketsPercentage',
+      barNumberKey: 'rejectedBarNumber',
+    },
+  ];
+
+  let generatedMonth = monthInput.value;
+  let reportData = null;
   let loading = false;
 
-  generateButton.addEventListener('click', function () {
-    if (loading) return;
-    loading = true;
+  const numberFormatter = new Intl.NumberFormat(
+    document.documentElement.lang === 'ar' ? 'ar-EG' : 'en-US',
+  );
 
+  async function loadReport(month) {
+    if (loading) return;
+
+    loading = true;
     generateButton.disabled = true;
-    generateLabel.textContent = 'Generating\u2026';
+    generateLabel.textContent = 'Generating…';
+
+    let loadingPanel = $('.loading-panel');
+
+    if (!loadingPanel) {
+      reportHeader.insertAdjacentHTML(
+        'afterend',
+        `
+        <div class="loading-panel">
+          <div class="spinner"></div>
+          <strong>Preparing your report</strong>
+          <span>Loading ticket data from the database…</span>
+        </div>
+        `,
+      );
+
+      loadingPanel = $('.loading-panel');
+    }
+
     setVisible(summary, false);
     setVisible(chart, false);
-    reportHeader.insertAdjacentHTML('afterend', `
-      <div class="loading-panel">
-        <div class="spinner"></div>
-        <strong>Preparing your report</strong>
-        <span>Calculating ticket counts for the selected month\u2026</span>
-      </div>`);
 
-    window.setTimeout(function () {
-      generatedMonth = monthInput.value;
-      reportTitle.textContent = 'Ticket report \u2014 ' + monthLabel(generatedMonth);
+    try {
+      const data = await apiRequest(
+        `/reports/performance?month=${encodeURIComponent(month)}`,
+      );
 
-      const panel = $('.loading-panel');
-      if (panel) panel.remove();
+      reportData = statusConfig.map(function (status) {
+        return {
+          status: status.key,
+          count: data.statuses[status.key] || 0,
+          percentage: data.percentages[status.key] || 0,
+        };
+      });
+
+      generatedMonth = data.month;
+
+      reportTitle.textContent =
+        'Ticket Report — ' + monthLabel(generatedMonth);
+
+      const subtitle = $('p', reportHeader);
+
+      if (subtitle) {
+        subtitle.textContent = 'Generated from live ticket data.';
+      }
+
+      setVisible($('.sample-tag'), false);
+
+      const summaryCards = $$('.summary-card');
+
+      reportData.forEach(function (item, index) {
+        const card = summaryCards[index];
+
+        if (!card) return;
+
+        const numberElement = $('strong', card);
+        const percentageElement = $('small', card);
+
+        if (numberElement) {
+          numberElement.textContent = numberFormatter.format(item.count);
+        }
+
+        if (percentageElement) {
+          percentageElement.textContent =
+            item.percentage + '% of total tickets';
+        }
+      });
+
+      const totalElement = $('.total-box strong');
+
+      if (totalElement) {
+        totalElement.textContent = numberFormatter.format(data.total);
+      }
+
+      const maxCount = Math.max(
+        ...reportData.map(function (item) {
+          return item.count;
+        }),
+        1,
+      );
+
+      reportData.forEach(function (item, index) {
+        const status = statusConfig[index];
+        const bar = $('.bar.' + status.css);
+
+        if (!bar) return;
+
+        const barNumber = $('span', bar);
+
+        if (barNumber) {
+          barNumber.textContent = numberFormatter.format(item.count);
+        }
+
+        const height =
+          item.count === 0 ? 0 : Math.max(4, (item.count / maxCount) * 86);
+
+        bar.style.height = height + '%';
+      });
+
+      if (loadingPanel) {
+        loadingPanel.remove();
+      }
+
       setVisible(summary, true);
       setVisible(chart, true);
 
+      showToast('Performance report generated.');
+    } catch (error) {
+      if (loadingPanel) {
+        loadingPanel.remove();
+      }
+
+      setVisible(summary, true);
+      setVisible(chart, true);
+
+      showToast(error.message || 'Failed to load performance report.');
+    } finally {
       generateButton.disabled = false;
       generateLabel.textContent = 'Generate Report';
       loading = false;
-      showToast('Performance report generated.');
-    }, 650);
+    }
+  }
+
+  generateButton.addEventListener('click', function () {
+    loadReport(monthInput.value);
   });
 
   exportButton.addEventListener('click', function () {
+    if (!reportData) {
+      showToast('Generate a report first.');
+      return;
+    }
+
     const rows = reportData.map(function (item) {
       return item.status + ',' + item.count;
-    }).join('\n');
-    const csv = 'Status,Ticket Count\n' + rows + '\nTotal,' + total;
+    });
 
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const csv =
+      'Status,Ticket Count\n' +
+      rows.join('\n') +
+      '\nTotal,' +
+      reportData.reduce(function (sum, item) {
+        return sum + item.count;
+      }, 0);
+
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: 'text/csv' }),
+    );
+
     const link = document.createElement('a');
     link.href = url;
     link.download = 'student-affairs-report-' + generatedMonth + '.csv';
     link.click();
+
     URL.revokeObjectURL(url);
 
     showToast('CSV report downloaded successfully.');
   });
+
+  loadReport(monthInput.value);
 }
 
 // ==========================================================
