@@ -38,6 +38,14 @@ enum CommentType {
   RESOLUTION
 }
 
+enum StaffPermission {
+  VIEW_TICKETS
+  FILTER_TICKETS
+  UPDATE_TICKET_STATUS
+  RESOLVE_TICKETS
+  VERIFY_PAYMENTS
+}
+
 // ---------- Users ----------
 model User {
   id           Int      @id @default(autoincrement())
@@ -70,10 +78,11 @@ model StudentProfile {
 }
 
 model StaffProfile {
-  id         Int    @id @default(autoincrement())
-  department String
-  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId     Int    @unique
+  id          Int               @id @default(autoincrement())
+  department  String
+  permissions StaffPermission[] @default([])
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int               @unique
 }
 
 // ---------- Tickets ----------

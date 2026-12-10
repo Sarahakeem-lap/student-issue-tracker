@@ -21,9 +21,6 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 }
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
 
 function setVisible(element, visible) {
   element.style.display = visible ? '' : 'none';
@@ -33,8 +30,6 @@ function setVisible(element, visible) {
 /* Part B: storage */
 
 const STORAGE_KEYS = {
-  articles: 'admin.articles',
-  staff: 'admin.staff',
   toast: 'admin.pendingToast',
   language: 'admin.language',
   notifications: 'admin.notifications'
@@ -166,6 +161,9 @@ const TRANSLATIONS = {
     permissions3: "3 permissions",
     permissions2: "2 permissions",
     permissions4: "4 permissions",
+    permissions0: '0 permissions',
+    permissions1: '1 permission',
+    permissions5: '5 permissions',
     active: "Active",
     inactive: "Inactive",
     deactivate: "Deactivate",
@@ -333,6 +331,9 @@ const TRANSLATIONS = {
     permissions3: "٣ صلاحيات",
     permissions2: "٢ صلاحية",
     permissions4: "٤ صلاحيات",
+    permissions0: '٠ صلاحيات',
+    permissions1: '١ صلاحية',
+    permissions5: '٥ صلاحيات',
     active: "نشط",
     inactive: "غير نشط",
     deactivate: "إلغاء التفعيل",
@@ -462,67 +463,6 @@ async function apiRequest(endpoint, options = {}) {
 
 
 /* Part C: seed data (the original prototype's starting data) */
-const seedArticles = [
-  {
-    id: 1,
-    title: 'Student Code of Conduct',
-    content: 'Guidelines outlining expected student behavior, academic integrity, and campus community standards.',
-    updated: 'May 24, 2025'
-  },
-  {
-    id: 2,
-    title: 'Tuition Payment Regulations',
-    content: 'Important information about payment schedules, methods, and financial policies.',
-    updated: 'May 18, 2025'
-  },
-  {
-    id: 3,
-    title: 'Academic Appeal Process',
-    content: 'A step-by-step guide to submitting and following up on an academic appeal.',
-    updated: 'Apr 29, 2025'
-  },
-  {
-    id: 4,
-    title: 'Student ID Replacement',
-    content: 'Requirements and steps for replacing a lost or damaged student ID card.',
-    updated: 'Apr 12, 2025'
-  }
-];
-
-const seedStaff = [
-  {
-    id: 1,
-    name: 'Sarah Ahmed',
-    email: 's.ahmed@northbridge.edu',
-    department: 'Student Services',
-    active: true,
-    permissions: ['View Tickets', 'Filter Tickets', 'Update Ticket Status']
-  },
-  {
-    id: 2,
-    name: 'Omar Khalid',
-    email: 'o.khalid@northbridge.edu',
-    department: 'Finance Office',
-    active: true,
-    permissions: ['View Tickets', 'Verify Payments']
-  },
-  {
-    id: 3,
-    name: 'Maya Hassan',
-    email: 'm.hassan@northbridge.edu',
-    department: 'Academic Affairs',
-    active: false,
-    permissions: ['View Tickets', 'Resolve Tickets']
-  },
-  {
-    id: 4,
-    name: 'Daniel Kim',
-    email: 'd.kim@northbridge.edu',
-    department: 'Student Services',
-    active: true,
-    permissions: ['View Tickets', 'Filter Tickets', 'Update Ticket Status', 'Resolve Tickets']
-  }
-];
 
 const reportData = [
   { status: 'Open', count: 42 },
@@ -535,31 +475,6 @@ const reportData = [
 
 /* Part D: data access */
 
-function getArticles() {
-  let items = readStorage(STORAGE_KEYS.articles, null);
-  if (!items) {
-    items = clone(seedArticles);
-    writeStorage(STORAGE_KEYS.articles, items);
-  }
-  return items;
-}
-
-function saveArticles(items) {
-  writeStorage(STORAGE_KEYS.articles, items);
-}
-
-function getStaff() {
-  let items = readStorage(STORAGE_KEYS.staff, null);
-  if (!items) {
-    items = clone(seedStaff);
-    writeStorage(STORAGE_KEYS.staff, items);
-  }
-  return items;
-}
-
-function saveStaff(items) {
-  writeStorage(STORAGE_KEYS.staff, items);
-}
 
 function getQueryId() {
   const raw = new URLSearchParams(window.location.search).get('id');
@@ -617,11 +532,15 @@ function showPendingToast() {
 function initLogout() {
   const logout = $('.logout');
   if (!logout) return;
-  logout.addEventListener('click', function () {
-    showToast('You are securely signed in as Admin.');
+
+  logout.addEventListener('click', function (event) {
+    event.preventDefault();
+
+    localStorage.removeItem('accessToken');
+
+    window.location.href = '../login.html';
   });
 }
-
 
 // ==========================================================
 // MOBILE DRAWER
@@ -662,7 +581,6 @@ function initDrawer() {
 // ==========================================================
 // CONFIRMATION DIALOG AND EMPTY STATE
 // ==========================================================
-'use strict';
 
 /* Part A: confirmation dialog */
 
@@ -1023,7 +941,7 @@ function staffRowHtml(person) {
     </tr>`;
 }
 
-function initStaffList() {
+async function initStaffList() {
   const card = $('.table-card');
   if (!card) return;
 
@@ -1033,13 +951,38 @@ function initStaffList() {
   const tableBody = $('tbody', card);
   const footer = $('.table-footer', card);
 
-  let staff = getStaff();
+  let staff = [];
+
+  // Get staff members from the backend
+  try {
+    const response = await apiRequest('/staff-management');
+
+    staff = response.map(function (person) {
+      return {
+        id: person.id,
+        name: person.name,
+        email: person.email,
+        active: person.isActive,
+        department: person.staffProfile.department,
+        permissions: person.staffProfile.permissions
+      };
+    });
+
+  } catch (error) {
+    console.error('Failed to load staff:', error);
+    showToast(error.message);
+    return;
+  }
 
   function render() {
     const query = searchInput.value.toLowerCase();
+
     const filtered = staff.filter(function (person) {
-      return (person.name + ' ' + person.email).toLowerCase().includes(query);
+      return (person.name + ' ' + person.email)
+        .toLowerCase()
+        .includes(query);
     });
+
     const activeCount = staff.filter(function (person) {
       return person.active;
     }).length;
@@ -1047,6 +990,7 @@ function initStaffList() {
     countText.textContent = t('activeOfAccounts')
       .replace('{active}', activeCount)
       .replace('{total}', staff.length);
+
     footer.textContent = t('showingStaffAccounts')
       .replace('{shown}', filtered.length)
       .replace('{total}', staff.length);
@@ -1059,6 +1003,7 @@ function initStaffList() {
       setVisible(tableScroll, true);
     } else {
       setVisible(tableScroll, false);
+
       tableScroll.insertAdjacentHTML('afterend', emptyStateHtml(
         'fa-solid fa-users',
         'No staff accounts found',
@@ -1068,58 +1013,71 @@ function initStaffList() {
     }
   }
 
-  function setActive(id, active) {
-    staff = staff.map(function (person) {
-      return person.id === id ? Object.assign({}, person, { active: active }) : person;
-    });
-    saveStaff(staff);
-    render();
-  }
-
   searchInput.addEventListener('input', render);
 
-  card.addEventListener('click', function (event) {
-    if (event.target.closest('[data-action="clear-search"]')) {
-      searchInput.value = '';
-      render();
-      return;
-    }
+  card.addEventListener('click', async function (event) {
+  // Clear search
+  if (event.target.closest('[data-action="clear-search"]')) {
+    searchInput.value = '';
+    render();
+    return;
+  }
 
-    const button = event.target.closest('[data-action="deactivate"], [data-action="activate"]');
-    if (!button) return;
+  // Activate or deactivate staff account
+  const toggleButton = event.target.closest(
+    '[data-action="activate"], [data-action="deactivate"]'
+  );
 
-    const id = Number(button.closest('tr').dataset.id);
-    const person = staff.find(function (item) {
-      return item.id === id;
-    });
-    if (!person) return;
+  if (!toggleButton) return;
 
-    if (button.dataset.action === 'activate') {
-      // Activating happens immediately, with no confirmation (as in the original).
-      setActive(id, true);
-      showToast('Staff account activated.');
-      return;
-    }
+  const row = toggleButton.closest('tr');
+  const id = Number(row.dataset.id);
 
-    openConfirmDialog({
-      title: 'Deactivate this account?',
-      text: person.name + ' will no longer be able to access the staff workspace. You can reactivate the account later.',
-      action: 'Deactivate account',
-      onConfirm: function () {
-        setActive(id, false);
-        showToast('Staff account deactivated.');
-      }
-    });
+  const person = staff.find(function (item) {
+    return item.id === id;
   });
+
+  if (!person) return;
+
+  const newStatus = !person.active;
+
+  toggleButton.disabled = true;
+
+  try {
+    await apiRequest(`/staff-management/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        isActive: newStatus
+      })
+    });
+
+    // Update the local data after backend success
+    person.active = newStatus;
+
+    render();
+
+    showToast(
+      newStatus
+        ? 'Staff account activated successfully.'
+        : 'Staff account deactivated successfully.'
+    );
+
+  } catch (error) {
+    console.error('Failed to update staff status:', error);
+    toggleButton.disabled = false;
+    showToast(error.message);
+  }
+});
 
   render();
 }
+
 
 // ==========================================================
 // STAFF FORM (staff-form.html)
 // ==========================================================
 
-function initStaffForm() {
+async function initStaffForm() {
   const form = $('form.staff-form');
   if (!form) return;
 
@@ -1138,52 +1096,103 @@ function initStaffForm() {
     return checkbox.value;
 }
 
-  // Edit mode when the address carries ?id= of a saved account; otherwise Add mode.
+    // Edit mode: load staff data from the backend.
   const id = getQueryId();
-  const editing = id === null ? null : getStaff().find(function (item) {
-    return item.id === id;
-  }) || null;
+  let editing = null;
 
-  if (editing) {
-    heading.textContent = t('editStaffAccount');
-    submitLabel.textContent = t('saveChanges');
-    nameInput.value = editing.name;
-    emailInput.value = editing.email;
-    departmentSelect.value = editing.department;
-    statusSelect.value = editing.active ? 'active' : 'inactive';
-    checkboxes.forEach(function (checkbox) {
-      checkbox.checked = editing.permissions.includes(permissionOf(checkbox));
-    });
+  if (id !== null) {
+    try {
+      const response = await apiRequest('/staff-management');
+
+      const person = response.find(function (item) {
+        return item.id === id;
+      });
+
+      if (!person) {
+        showToast('Staff member not found.');
+        return;
+      }
+
+      editing = {
+        id: person.id,
+        name: person.name,
+        email: person.email,
+        department: person.staffProfile.department,
+        active: person.isActive,
+        permissions: person.staffProfile.permissions
+      };
+
+      heading.textContent = t('editStaffAccount');
+      submitLabel.textContent = t('saveChanges');
+
+      nameInput.value = editing.name;
+      emailInput.value = editing.email;
+      departmentSelect.value = editing.department;
+      statusSelect.value = editing.active ? 'active' : 'inactive';
+
+      checkboxes.forEach(function (checkbox) {
+        checkbox.checked = editing.permissions.includes(permissionOf(checkbox));
+      });
+
+    } catch (error) {
+      console.error('Failed to load staff member:', error);
+      showToast(error.message);
+      return;
+    }
   }
 
+
+
   // The browser has already checked the required name and email fields here.
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
+  form.addEventListener('submit', async function (event) {
+  event.preventDefault();
 
-    if (!nameInput.value.trim() || !emailInput.value.trim()) return;
+  if (!nameInput.value.trim() || !emailInput.value.trim()) return;
 
-    const staff = getStaff();
-    const saved = {
-      id: editing ? editing.id : Date.now(),
-      name: nameInput.value,
-      email: emailInput.value,
-      department: departmentSelect.value,
-      active: statusSelect.value === 'active',
-      permissions: checkboxes.filter(function (checkbox) {
-        return checkbox.checked;
-      }).map(permissionOf)
-    };
+  const staffData = {
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim(),
+    department: departmentSelect.value,
+    isActive: statusSelect.value === 'active',
+    permissions: checkboxes.filter(function (checkbox) {
+      return checkbox.checked;
+    }).map(permissionOf)
+  };
 
-    const updatedList = editing
-      ? staff.map(function (item) {
-          return item.id === saved.id ? saved : item;
-        })
-      : [saved].concat(staff);
+  try {
+    if (editing) {
+      // Update an existing staff member
+      await apiRequest(`/staff-management/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(staffData)
+      });
 
-    saveStaff(updatedList);
-    queueToast(editing ? 'Staff account updated successfully.' : 'Staff account created successfully.');
+      queueToast('Staff account updated successfully.');
+
+    } else {
+      // Create a new staff member
+      const response = await apiRequest('/staff-management', {
+        method: 'POST',
+        body: JSON.stringify(staffData)
+      });
+
+      queueToast('Staff account created successfully.');
+
+      // Show the temporary password to the Admin.
+      alert(
+        'Staff account created successfully!\n\n' +
+        'Temporary password: ' + response.temporaryPassword +
+        '\n\nPlease save this password securely.'
+      );
+    }
+
     window.location.href = 'staff-management.html';
-  });
+
+  } catch (error) {
+    console.error('Failed to save staff account:', error);
+    showToast(error.message);
+  }
+});
 }
 
 
