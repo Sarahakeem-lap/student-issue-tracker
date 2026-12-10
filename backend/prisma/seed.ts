@@ -5,6 +5,8 @@ import {
   TransactionStatus,
 } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
 const prisma = new PrismaClient();
 
@@ -66,7 +68,7 @@ async function main() {
   });
 
   // Create test admin
-  await prisma.user.upsert({
+  const admin = await prisma.user.upsert({
     where: { email: 'admin@test.local' },
     update: {},
     create: {
@@ -76,6 +78,36 @@ async function main() {
       role: Role.ADMIN,
     },
   });
+
+  // 2.1) Import original regulation pages into Knowledge Base
+  const pagesDir = path.resolve(process.cwd(), '..', 'agent', 'data', 'pages');
+
+  const pageFiles = (await fs.readdir(pagesDir))
+    .filter((file) => file.endsWith('.md'))
+    .sort();
+
+  for (const file of pageFiles) {
+    const content = await fs.readFile(path.join(pagesDir, file), 'utf-8');
+
+    const pageNumber = file.match(/\d+/)?.[0];
+    const title = `Regulation Page ${pageNumber}`;
+
+    const existingArticle = await prisma.knowledgeArticle.findFirst({
+      where: { title },
+    });
+
+    if (!existingArticle) {
+      await prisma.knowledgeArticle.create({
+        data: {
+          title,
+          content,
+          createdById: admin.id,
+        },
+      });
+
+      console.log(`Imported ${title}`);
+    }
+  }
 
   // 3) Mock of the external Financial DB (US-08)
   // TXN-999 مقصود إنها مش موجودة هنا (سيناريو forged)
