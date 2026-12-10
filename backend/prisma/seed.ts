@@ -55,7 +55,7 @@ async function main() {
     },
   });
   // Create test staff
-  await prisma.user.upsert({
+  const staff = await prisma.user.upsert({
     where: { email: 'staff@test.local' },
     update: {},
     create: {
@@ -168,7 +168,7 @@ async function main() {
   ];
 
   for (const t of tickets) {
-    await prisma.ticket.upsert({
+    const ticket = await prisma.ticket.upsert({
       where: { trackingCode: t.code },
       update: {},
       create: {
@@ -192,6 +192,24 @@ async function main() {
         }),
       },
     });
+
+    const existingHistory = await prisma.ticketHistory.findFirst({
+      where: {
+        ticketId: ticket.id,
+      },
+    });
+
+    if (!existingHistory) {
+      await prisma.ticketHistory.create({
+        data: {
+          oldStatus: t.status,
+          newStatus: t.status,
+          changedById: staff.id,
+          ticketId: ticket.id,
+          changedAt: ticket.createdAt,
+        },
+      });
+    }
   }
 
   console.log('Seed done ✅');

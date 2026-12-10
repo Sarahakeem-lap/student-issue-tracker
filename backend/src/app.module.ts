@@ -8,6 +8,7 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { KnowledgeBaseModule } from './knowledge-base/knowledge-base.module.js';
 import { StaffManagementModule } from './staff-management/staff-management.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -17,6 +18,7 @@ import { StaffManagementModule } from './staff-management/staff-management.modul
     AuthModule,
     KnowledgeBaseModule,
     StaffManagementModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
