@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/tickets.js" defer></script>
     <script src="../js/staff/financialVerification.js" defer></script>
     <script src="../js/staff/lang.js" defer></script>
 </head>
@@ -72,7 +74,8 @@
                     <input type="search" id="search-input" placeholder="Search tickets or students...">
                     </div>
                     <button class="btn" id="langBtn">EN</button>
-                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"  ><i class="fa-regular fa-bell"></i></button>
+                    <button class="btn" id="notifications" onclick="location.href='notifications.html'"  >
+                        <i class="fa-regular fa-bell"></i></button>
                      <!--Part 3-->
                     <div class="account">
                         <span class="Avatar"> AN </span>
@@ -88,35 +91,38 @@
             <!--Part 5-->
             <div class="description">
                 <div class="topRow">
-                    <button class="secBtn" onclick="location.href='allTickets.html'">
+                    <button class="secBtn" id="backBtn">
                         <i class="fa-solid fa-arrow-left"></i> Back to ticket
                     </button>
                     <span class="secureLabel"><i class="fa-solid fa-shield-halved"></i> Secure finance workflow</span>
                 </div>
 
+                
                 <div class="ticket-details">
                     <div class="headers">
-                        <span> Payment Verification · #TKT-1024 </span>
-                        <h1> Review financial transaction </h1>
-                        <p> Validate the student’s payment before updating their account. </p>
+                        <span id="eyebrow">Payment Verification</span>
+                        <h1>Review financial transaction</h1>
+                        <p>Validate the student’s payment before updating their account.</p>
                     </div>
-                    <span class="badge in-progress" id="ticketBadge">In Progress</span>
+
+                    <span class="badge" id="ticketBadge"></span>
                 </div>
+
 
                 <div class="financeLayout">
                     <div class="financeMain">
                         <section class="panel studentCard">
                             <div class="studentSummary">
-                                <span class="Avatar">AM</span>
+                                <span class="Avatar" id="studentInitials"></span>
                                 <div>
                                     <small>Student</small>
-                                    <h2>Ahmed Mohamed</h2>
-                                    <p>2021-10482 · Computer Engineering</p>
+                                    <h2 id="studentName">Loading...</h2>
+                                    <p id="studentMeta"></p>
                                 </div>
                             </div>
                             <div class="quote">
                                 <span>Student complaint</span>
-                                <p>“I paid my university fees through Fawry, but my registration is still locked.”</p>
+                                <p id="complaintText"></p>
                             </div>
                         </section>
 
@@ -126,25 +132,21 @@
                                     <h2>Payment information</h2>
                                     <p>Transaction details submitted by the student.</p>
                                 </div>
-                                <span class="provider">Fawry</span>
                             </div>
                             <div class="payGrid">
-                                <div class="infoItem"><span>Transaction ID</span><strong>TXN-123</strong></div>
-                                <div class="infoItem"><span>Payment method</span><strong>Fawry</strong></div>
-                                <div class="infoItem"><span>Payment amount</span><strong>EGP 12,450.00</strong></div>
-                                <div class="infoItem"><span>Payment date</span><strong>May 23, 2025 · 4:18 PM</strong></div>
+                                <div class="infoItem"><span>Transaction ID</span><strong id="txnId">-</strong></div>
+                                <div class="infoItem"><span>Uploaded on</span><strong id="uploadedOn">-</strong></div>
                             </div>
                             <div class="receipt">
                                 <div class="receiptPaper">
                                     <i class="fa-solid fa-receipt"></i>
-                                    <span>FAWRY RECEIPT</span>
-                                    <strong>EGP 12,450.00</strong>
-                                    <small>TXN-123</small>
+                                    <span>RECEIPT</span>
+                                    <small id="receiptTxn"></small>
                                 </div>
                                 <div class="receiptInfo">
                                     <span>Uploaded receipt</span>
-                                    <strong>payment_receipt_1024.jpg</strong>
-                                    <small>JPG · 1.2 MB · Uploaded May 24</small>
+                                    <strong id="receiptName">-</strong>
+                                    <small id="receiptMeta"></small>
                                 </div>
                                 <button class="secBtn"><i class="fa-regular fa-file-lines"></i> View receipt</button>
                             </div>
@@ -161,29 +163,14 @@
                                 </div>
                             </div>
 
-                            <label class="fieldLabel">
-                                Preview verification outcome
-                                <select id="caseSelect">
-                                    <option value="valid">Valid · Unused</option>
-                                    <option value="not-found">Transaction not found</option>
-                                    <option value="used">Already used</option>
-                                </select>
-                            </label>
-
-                            <button class="secBtn fullBtn" id="verifyBtn">
-                                <i class="fa-solid fa-magnifying-glass"></i> Verify transaction
-                            </button>
-
                             <div id="resultBox"></div>
 
-                            <button class="mainBtn fullBtn" id="confirmBtn">
-                                <i class="fa-regular fa-circle-check"></i> Confirm payment
-                            </button>
                             <button class="dangerBtn fullBtn" id="rejectBtn" hidden>
                                 <i class="fa-regular fa-circle-xmark"></i> Reject ticket
                             </button>
 
-                            <p class="auditNote"><i class="fa-solid fa-shield-halved"></i> All verification actions are logged for audit purposes.</p>
+                            <p class="auditNote"><i class="fa-solid fa-shield-halved"></i>
+                                 All verification actions are logged for audit purposes.</p>
                         </section>
                     </aside>
                 </div>

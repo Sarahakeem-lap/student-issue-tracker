@@ -1,8 +1,7 @@
-import { NotFoundException,BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Prisma, TicketStatus } from '@prisma/client';
 import { describe, expect, it, vi } from 'vitest';
 import { TicketsService } from './tickets.service.js';
-
 
 const dto = {
   nationalId: '29801011812345',
@@ -32,10 +31,10 @@ describe('TicketsService.create', () => {
     expect(prisma.ticket.create).not.toHaveBeenCalled();
   });
 
-  it('creates a ticket with the General category by default and a first history row', async () => {
+  it('creates a ticket with the General Inquiry category by default and a first history row', async () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7 });
-    prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General' });
+    prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General Inquiry' });
     prisma.ticket.create.mockResolvedValue({ trackingCode: 'TKT-123456', status: 'OPEN' });
 
     await service.create(dto);
@@ -50,7 +49,7 @@ describe('TicketsService.create', () => {
   it('retries with a new code when the generated code already exists', async () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7 });
-    prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General' });
+    prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General Inquiry' });
     prisma.ticket.create
       .mockRejectedValueOnce(
         new Prisma.PrismaClientKnownRequestError('duplicate', {
@@ -86,6 +85,7 @@ describe('TicketsService.track', () => {
     });
   });
 });
+
 describe('TicketsService.findAll', () => {
   const rows = [
     { id: 1, status: 'OPEN', category: { name: 'Financial' } },
@@ -127,6 +127,7 @@ describe('TicketsService.findAll', () => {
     expect(result.message).toBe('No tickets found in this category');
   });
 });
+
 describe('TicketsService.updateStatus', () => {
   function setup(current: TicketStatus) {
     const ctx = makeService();
@@ -168,6 +169,19 @@ describe('TicketsService.updateStatus', () => {
     });
   });
 
+  it('saves a comment on a non-resolving update as INTERNAL', async () => {
+    const { prisma, service } = setup(TicketStatus.OPEN);
+
+    await service.updateStatus(1, {
+      staffId: 2,
+      status: TicketStatus.IN_PROGRESS,
+      comment: 'Checking with finance',
+    });
+
+    const data = prisma.ticket.update.mock.calls[0][0].data;
+    expect(data.comments.create.commentType).toBe('INTERNAL');
+  });
+
   it('rejects RESOLVED without a comment', async () => {
     const { prisma, service } = setup(TicketStatus.IN_PROGRESS);
 
@@ -201,5 +215,24 @@ describe('TicketsService.updateStatus', () => {
     await expect(
       service.updateStatus(99, { staffId: 2, status: TicketStatus.IN_PROGRESS }),
     ).rejects.toBeInstanceOf(NotFoundException);
+  });
+});
+
+describe('TicketsService.findOne', () => {
+  it('returns the ticket with its details', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue({ id: 1, attachments: [] });
+
+    const res = await service.findOne(1);
+
+    expect(res.id).toBe(1);
+    expect(prisma.ticket.findUnique.mock.calls[0][0].where).toEqual({ id: 1 });
+  });
+
+  it('returns 404 for an unknown ticket', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(null);
+
+    await expect(service.findOne(99)).rejects.toBeInstanceOf(NotFoundException);
   });
 });

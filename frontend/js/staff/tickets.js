@@ -1,28 +1,58 @@
-const tickets = [
-  {id:"TKT-1024", student:"Ahmed Mohamed", studentId:"2021-10482", category:"Financial", subject:"Payment completed, registration locked", date:"May 24, 2025", iso:"2025-05-24", status:"In Progress", priority:"High"},
-  {id:"TKT-1023", student:"Mariam Hassan", studentId:"2022-11837", category:"Academic Registration", subject:"Unable to register required course", date:"May 24, 2025", iso:"2025-05-24", status:"Needs Clarification", priority:"Medium"},
-  {id:"TKT-1022", student:"Youssef Ali", studentId:"2020-09352", category:"Technical Support", subject:"Portal sign-in access issue", date:"May 23, 2025", iso:"2025-05-23", status:"Open", priority:"High"},
-  {id:"TKT-1021", student:"Nour Khaled", studentId:"2023-12641", category:"Academic Registration", subject:"Elective course approval request", date:"May 23, 2025", iso:"2025-05-23", status:"Resolved", priority:"Low"},
-  {id:"TKT-1020", student:"Omar Tarek", studentId:"2021-10774", category:"Financial", subject:"Duplicate semester fee charge", date:"May 22, 2025", iso:"2025-05-22", status:"Rejected", priority:"Medium"},
-  {id:"TKT-1019", student:"Salma Adel", studentId:"2022-11320", category:"Financial", subject:"Receipt not reflected in balance", date:"May 22, 2025", iso:"2025-05-22", status:"In Progress", priority:"Medium"}
-];
+// حالة التذكرة في الباك <-> الاسم اللي بيتعرض في الشاشة
+const STATUS_LABELS = {
+  OPEN: "Open",
+  IN_PROGRESS: "In Progress",
+  RESOLVED: "Resolved",
+  REJECTED: "Rejected"
+};
+const STATUS_VALUES = Object.fromEntries(
+  Object.entries(STATUS_LABELS).map(([value, label]) => [label, value])
+);
 
-function statusClass(s){ return s.toLowerCase().replaceAll(" ", "-"); }
+function statusLabel(s){ return STATUS_LABELS[s] || s; }
+function statusClass(label){ return label.toLowerCase().replaceAll(" ", "-"); }
+
+// الداتا جاية من الطلبة، فلازم نهرّب الـ HTML قبل ما نحطها في innerHTML
+function esc(v){
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+function formatDate(d){
+  return new Date(d).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+}
+
+// yyyy-mm-dd بتوقيت الجهاز (للفلتر بالتاريخ)
+function isoDate(d){
+  const x = new Date(d);
+  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+}
+
+// "Needs Clarification" مش status في الباك، ده flag على التذكرة
+function matchesStatus(t, value){
+  if (!value) return true;
+  if (value === "Needs Clarification") return t.needsClarification;
+  return statusLabel(t.status) === value;
+}
 
 function ticketRow(t, compact){
-  const initials = t.student.split(" ").map(p => p[0]).slice(0,2).join("");
+  const name = t.student?.name ?? "-";
+  const code = t.student?.studentProfile?.studentCode ?? "";
+  const initials = name.split(" ").filter(Boolean).map(p => p[0]).slice(0,2).join("");
   const link = "ticketDetails.html?id=" + t.id;
+  const label = statusLabel(t.status);
   return `<tr>
-    <td><a class="ticketLink" href="${link}">#${t.id}</a></td>
+    <td><a class="ticketLink" href="${link}">#${esc(t.trackingCode)}</a></td>
     <td><div class="studentCell">
-      <span class="Avatar small">${initials}</span>
-      <span><strong>${t.student}</strong><small>${t.studentId}</small></span>
+      <span class="Avatar small">${esc(initials)}</span>
+      <span><strong>${esc(name)}</strong><small>${esc(code)}</small></span>
     </div></td>
-    <td>${t.category}</td>
-    <td>${t.subject}</td>
-    <td class="muted">${t.date}</td>
-    <td><span class="badge ${statusClass(t.status)}">${t.status}</span></td>
-    ${compact ? "" : `<td><span class="priority ${t.priority.toLowerCase()}">${t.priority}</span></td>`}
+    <td>${esc(t.category.name)}</td>
+    <td>${esc(t.title)}</td>
+    <td class="muted">${formatDate(t.createdAt)}</td>
+    <td><span class="badge ${statusClass(label)}">${label}</span>${t.needsClarification ? ' <span class="badge needs-clarification">Needs Clarification</span>' : ""}</td>
+    ${compact ? "" : `<td class="muted">—</td>`}
     <td><a class="viewLink" href="${link}">View details</a></td>
   </tr>`;
 }
