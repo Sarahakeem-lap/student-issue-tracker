@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Affairs platform for managing student requests and services."/>
+    <title>Student Affairs | Student Issues Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="#" aria-label="Student Affairs home">
+                <span class="brand-mark"></span>
+                <span data-ar="نظام تتبع مشكلات الطلبة" data-en="Student Issues Tracker">Student Issues Tracker</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#services" data-ar="الخدمات" data-en="Services"> Services </a>
+                <a href="#about" data-ar="عن النظام" data-en="About"> About </a>
+            </nav>
+            <div class="nav-actions">
+                <button
+                    class="language-btn" id="languageToggle" type="button" aria-label="Switch to Arabic">AR</button>
+                <a class="btn btn-primary login-btn" href="login.html" data-ar="تسجيل الدخول" data-en="Log in"> Log in </a>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container" id="about">
+            <div class="hero-copy">
+                <span class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span
+                        data-ar="منصة الخدمات الطلابية الذكية"
+                        data-en="Smart Student Services Platform">
+                        Smart Student Services Platform
+                    </span>
+                </span>
+                <h1
+                    data-ar="كل خدماتك الطلابية<br>في مكان واحد"
+                     data-en="All Your Student Services<br>in One Place"> All Your Student Services <br> in One Place </h1>
+                <!-- Hero Description - Fixed -->
+                <p class="hero-description"
+                    data-ar="قدّم طلباتك إلكترونيًا، وارفع المستندات المطلوبة، وتابع التحديثات بسهولة. واستفد من المساعد الذكي للوصول للمعلومات والإجابة عن استفساراتك."
+                    data-en="Submit your requests online, upload the required documents, and easily track updates. Use the AI assistant to access information and get answers to your questions.">
+                    Submit your requests online, upload the required documents, and easily track updates. Use the AI assistant to access information and get answers to your questions.
+                </p>
+                <!-- Buttons -->
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="login.html" data-ar="ابدأ الآن" data-en="Get Started"> Get Started </a>
+                    <a class="btn btn-outline" href="#services" data-ar="اكتشف الخدمات" data-en="Explore Services">Explore Services</a>   
+                </div>
+                <!-- Trust Line -->
+                <div class="trust-line">
+                    <span class="trust-icon">✓</span>
+                    <span
+                        data-ar="تجربة أسهل، وخطوات أوضح، ومتابعة منظمة"
+                        data-en="A simpler experience, clearer steps, and organized updates">
+                        A simpler experience, clearer steps, and organized updates
+                    </span>
+                </div>
+            </div>
+            <!-- Hero Image -->
+            <div
+                class="hero-visual"
+                aria-label="Students on a university campus">
+                <div class="photo-frame">
+                    <img
+                        src="images/index.jpg"
+                        alt="University students celebrating on campus"
+                    />
+                    <div class="photo-shade"></div>
+                    <div class="image-caption">
+                        <span class="caption-icon">✦</span>
+                        <div>
+                            <strong data-ar="كل ما تحتاجه كطالب" data-en="Everything You Need as a Student">Everything You Need as a Student</strong>
+                            <small data-ar="خدمات جامعية في تجربة رقمية واحدة" data-en="Campus services in one digital experience">Campus services in one digital experience</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI Assistant Card -->
+                <div class="floating-card assistant-card">
+                    <span class="assistant-icon">✧</span>
+                    <div>
+                        <strong data-ar="المساعد الذكي" data-en="AI Assistant"> AI Assistant </strong>
+                        <small data-ar="إجابات ومعلومات على مدار الساعة" data-en="Answers and information, anytime"> Answers and information, anytime </small>
+                    </div>
+
+                    <span class="online-dot"></span>
+                </div>
+                <div class="decor decor-one"></div>
+                <div class="decor decor-two"></div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features container" id="services">
+            <!-- Feature 1 -->
+            <article class="feature">
+                <div class="feature-icon icon-request">↗</div>
+                <h2 data-ar="قدّم طلبك بسهولة" data-en="Submit Requests Easily"> Submit Requests Easily </h2>
+                <p
+                    data-ar="أنشئ طلباتك إلكترونيًا وأرفق المستندات المطلوبة من مكان واحد."
+                    data-en="Create service requests online and attach the required documents in one place.">
+                    Create service requests online and attach the required documents in one place.
+                </p>
+            </article>
+            <!-- Feature 2 -->
+            <article class="feature">
+                <div class="feature-icon icon-updates">◷</div>
+                <h2 data-ar="تابع كل تحديث" data-en="Stay Updated"> Stay Updated </h2>
+                <p
+                    data-ar="اطّلع على حالة طلباتك والردود والتحديثات، مع إشعارات بالبريد الإلكتروني."
+                    data-en="View request statuses, responses, and updates with email notifications.">
+                    View request statuses, responses, and updates with email notifications.
+                </p>
+            </article>
+            <!-- Feature 3 -->
+            <article class="feature">
+                <div class="feature-icon icon-ai">✧</div>
+                <h2 data-ar="مساعدة ذكية" data-en="Smart Assistance"> Smart Assistance </h2>
+                <p
+                    data-ar="اسأل المساعد الذكي واحصل على إجابات مستندة إلى معلومات ولوائح الكلية."
+                    data-en="Ask the AI assistant and get answers based on college information and regulations.">
+                    Ask the AI assistant and get answers based on college information and regulations.
+                </p>
+            </article>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span
+                data-ar="شؤون الطلاب — جميع الحقوق محفوظة"
+                data-en="Student Affairs — All Rights Reserved"> 
+                Student Affairs — All Rights Reserved 
+            </span>
+            <span
+                data-ar="بوابتك الرقمية للخدمات الطلابية"
+                data-en="Your Digital Gateway to Student Services">
+                Your Digital Gateway to Student Services
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
