@@ -28,17 +28,26 @@ describe('TicketsService.create', () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue(null);
 
-    await expect(service.create(dto)).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.create(dto,7)).rejects.toBeInstanceOf(NotFoundException);
     expect(prisma.ticket.create).not.toHaveBeenCalled();
   });
+  it('rejects if nationalId does not match the logged-in student', async () => {
+      const { prisma, service } = makeService();
+      prisma.studentProfile.findUnique.mockResolvedValue({
+        userId: 7,
+        nationalId: '99999999999999',
+      });
 
+      await expect(service.create(dto, 7)).rejects.toBeInstanceOf(BadRequestException);
+      expect(prisma.ticket.create).not.toHaveBeenCalled();
+    });
   it('creates a ticket with the General Inquiry category by default and a first history row', async () => {
     const { prisma, service } = makeService();
-    prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7 });
+    prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7, nationalId: dto.nationalId });
     prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General Inquiry' });
     prisma.ticket.create.mockResolvedValue({ trackingCode: 'TKT-123456', status: 'OPEN' });
 
-    await service.create(dto);
+    await service.create(dto, 7);
 
     expect(prisma.ticketCategory.findUnique).toHaveBeenCalledWith({ where: { name: 'General Inquiry' } });
     const data = prisma.ticket.create.mock.calls[0][0].data;
@@ -49,7 +58,7 @@ describe('TicketsService.create', () => {
 
   it('retries with a new code when the generated code already exists', async () => {
     const { prisma, service } = makeService();
-    prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7 });
+    prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7, nationalId: dto.nationalId });
     prisma.ticketCategory.findUnique.mockResolvedValue({ id: 3, name: 'General Inquiry' });
     prisma.ticket.create
       .mockRejectedValueOnce(
@@ -60,7 +69,7 @@ describe('TicketsService.create', () => {
       )
       .mockResolvedValueOnce({ trackingCode: 'TKT-654321', status: 'OPEN' });
 
-    const result = await service.create(dto);
+    const result = await service.create(dto,7);
 
     expect(prisma.ticket.create).toHaveBeenCalledTimes(2);
     expect(result.trackingCode).toBe('TKT-654321');
