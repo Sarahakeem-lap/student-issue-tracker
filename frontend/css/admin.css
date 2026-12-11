@@ -290,36 +290,13 @@ select:focus-visible {
   gap: 18px;
 }
 
-.notification-button {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #e2e8f0;
-  border-radius: 9px;
-  background: white;
-  color: #243447;
-}
-
-.notification-button > span {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #d6a64f;
-}
 
 .profile {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-left: 18px;
-  border-left: 1px solid #e2e8f0;
 }
+
 
 .avatar,
 .mini-avatar {
@@ -1558,7 +1535,7 @@ tbody tr:hover {
   }
 
   .profile {
-    padding-left: 8px;
+    padding-left: 0;
   }
 
   .avatar {

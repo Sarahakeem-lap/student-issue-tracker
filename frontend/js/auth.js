@@ -136,6 +136,7 @@ loginForm.addEventListener("submit", async (event) => {
         }
         // Login successful
         localStorage.setItem("accessToken", data.accessToken);
+        localStorage.setItem("currentUser", JSON.stringify(data.user));
 
         // Get user's role
         const userRole = data.user.role;

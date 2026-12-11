@@ -67,17 +67,55 @@ async function main() {
     },
   });
 
-  // Create test admin
-  const admin = await prisma.user.upsert({
+
+  // Create or update the main Admin account
+
+  const adminName = process.env.ADMIN_NAME;
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (!adminName || !adminEmail || !adminPassword) {
+    throw new Error('Admin environment variables are missing.');
+  }
+
+  const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
+
+  // Check whether the old test admin already exists
+  const existingAdmin = await prisma.user.findUnique({
     where: { email: 'admin@test.local' },
-    update: {},
-    create: {
-      name: 'Test Admin',
-      email: 'admin@test.local',
-      passwordHash,
-      role: Role.ADMIN,
-    },
   });
+
+  let admin;
+
+  if (existingAdmin) {
+    // Update the existing account and preserve its ID
+    admin = await prisma.user.update({
+      where: { id: existingAdmin.id },
+      data: {
+        name: adminName,
+        email: adminEmail,
+        passwordHash: adminPasswordHash,
+        role: Role.ADMIN,
+      },
+    });
+  } else {
+    // Create the admin if it does not exist
+    admin = await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: {
+        name: adminName,
+        passwordHash: adminPasswordHash,
+        role: Role.ADMIN,
+      },
+      create: {
+        name: adminName,
+        email: adminEmail,
+        passwordHash: adminPasswordHash,
+        role: Role.ADMIN,
+      },
+    });
+  }
+
 
   // 2.1) Import original regulation pages into Knowledge Base
   const pagesDir = path.resolve(process.cwd(), '..', 'agent', 'data', 'pages');
