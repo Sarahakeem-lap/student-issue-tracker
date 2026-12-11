@@ -1,5 +1,5 @@
 // ===================================================
-//  FOUNDATION (helpers, storage, seed data)
+//  FOUNDATION (helpers, storage)
 // ==========================================================
 'use strict';
 
@@ -33,7 +33,6 @@ const STORAGE_KEYS = {
   reportMonth: 'admin.reportMonth',
   toast: 'admin.pendingToast',
   language: 'admin.language',
-  notifications: 'admin.notifications'
 };
 
 function getCurrentLanguage() {
@@ -199,7 +198,7 @@ const TRANSLATIONS = {
     emailPlaceholder: 'name@northbridge.edu',
     createAccount: 'Create Account',
     administration: 'ADMINISTRATION',
-    settingsDescription: 'Manage your preferred language and notification settings.',
+    settingsDescription: 'Manage your preferred interface language.',
     workspacePreferences: 'Workspace preferences',
     workspacePreferencesDescription: 'These settings apply to your administrator account.',
     interfaceLanguage: 'Interface language',
@@ -209,6 +208,8 @@ const TRANSLATIONS = {
     none: 'None',
     saveSettings: 'Save Settings',
     settingsSaved: 'Settings saved successfully.',
+    dashboardDataTitle: 'Live Data',
+    dashboardDataNote: 'Ticket counts for {month}.',
       },
 
   ar: {
@@ -369,8 +370,7 @@ const TRANSLATIONS = {
     emailPlaceholder: 'name@northbridge.edu',
     createAccount: 'إنشاء الحساب',
     administration: 'الإدارة',
-    settingsDescription: 'إدارة اللغة المفضلة لديك وإعدادات الإشعارات.',
-    workspacePreferences: 'تفضيلات مساحة العمل',
+    settingsDescription: 'إدارة لغة واجهة الاستخدام المفضلة لديك.',    workspacePreferences: 'تفضيلات مساحة العمل',
     workspacePreferencesDescription: 'تنطبق هذه الإعدادات على حساب المسؤول الخاص بك.',
     interfaceLanguage: 'لغة الواجهة',
     emailNotifications: 'إشعارات البريد الإلكتروني',
@@ -379,6 +379,8 @@ const TRANSLATIONS = {
     none: 'لا شيء',
     saveSettings: 'حفظ الإعدادات',
     settingsSaved: 'تم حفظ الإعدادات بنجاح.',
+    dashboardDataTitle: 'بيانات مباشرة',
+   dashboardDataNote: 'أعداد التذاكر لشهر {month}.',
 
   }
 };
@@ -433,6 +435,83 @@ function removeStorage(key) {
         // Nothing to remove.
     }
 }
+
+// Dashboard====================//
+
+
+async function initDashboard() {
+  const openCount = $('#dashboardOpenCount');
+  const inProgressCount = $('#dashboardInProgressCount');
+  const resolvedCount = $('#dashboardResolvedCount');
+  const rejectedCount = $('#dashboardRejectedCount');
+
+  const titleElement = $('#dashboardDataTitle');
+  const noteElement = $('#dashboardDataNote');
+
+  if (
+    !openCount ||
+    !inProgressCount ||
+    !resolvedCount ||
+    !rejectedCount ||
+    !titleElement ||
+    !noteElement
+  ) {
+    return;
+  }
+
+  const now = new Date();
+
+  const month = `${now.getFullYear()}-${String(
+    now.getMonth() + 1
+  ).padStart(2, '0')}`;
+
+  const locale = getCurrentLanguage() === 'ar' ? 'ar-EG' : 'en-US';
+
+  const formattedMonth = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    1
+  ).toLocaleDateString(locale, {
+    month: 'long',
+    year: 'numeric'
+  });
+
+  titleElement.textContent = t('dashboardDataTitle');
+
+  noteElement.textContent = t('dashboardDataNote').replace(
+    '{month}',
+    formattedMonth
+  );
+
+  try {
+    const data = await apiRequest(
+      `/reports/performance?month=${encodeURIComponent(month)}`
+    );
+
+    const numberFormatter = new Intl.NumberFormat(locale);
+
+    openCount.textContent = numberFormatter.format(
+      data.statuses.OPEN ?? 0
+    );
+
+    inProgressCount.textContent = numberFormatter.format(
+      data.statuses.IN_PROGRESS ?? 0
+    );
+
+    resolvedCount.textContent = numberFormatter.format(
+      data.statuses.RESOLVED ?? 0
+    );
+
+    rejectedCount.textContent = numberFormatter.format(
+      data.statuses.REJECTED ?? 0
+    );
+  } catch (error) {
+    console.error('Dashboard data error:', error);
+    showToast(error.message);
+  }
+}
+
+
 
 // ==========================================================
 // KNOWLEDGE BASE API
@@ -524,10 +603,44 @@ function initLogout() {
     event.preventDefault();
 
     localStorage.removeItem('accessToken');
+    localStorage.removeItem('currentUser');
 
     window.location.href = '../login.html';
   });
 }
+
+// ==========================================================
+// ADMIN PROFILE
+// ==========================================================
+
+function initAdminProfile() {
+  const currentUser = readStorage('currentUser', null);
+
+  const userName =
+    typeof currentUser?.name === 'string' && currentUser.name.trim()
+      ? currentUser.name.trim()
+      : currentUser?.email || 'Admin';
+
+  const nameParts = userName.trim().split(/\s+/);
+
+  const initials = nameParts.length > 1
+    ? nameParts.slice(0, 2).map(part => Array.from(part)[0]).join('')
+    : Array.from(userName).slice(0, 2).join('');
+
+  $$('.profile').forEach(function (profile) {
+    const nameElement = $('strong', profile);
+    const avatarElement = $('.avatar', profile);
+
+    if (nameElement) {
+      nameElement.textContent = userName;
+    }
+
+    if (avatarElement) {
+      avatarElement.textContent = initials.toUpperCase();
+    }
+  });
+}
+
 
 // ==========================================================
 // MOBILE DRAWER
@@ -633,6 +746,8 @@ const CLEAR_SEARCH_BUTTON = `
   <button type="button" class="button button-outline" data-action="clear-search">
     <span>Clear search</span>
   </button>`;
+
+
 
 
 
@@ -1426,44 +1541,32 @@ async function initReports() {
 // ==========================================================
 // SETTINGS (settings.html)
 // ==========================================================
-
 function initSettings() {
   const saveButton = $('.settings-card .button');
   if (!saveButton) return;
 
   const languageSelect = $('#language-select');
-  const notificationSelect = $('#notification-select');
 
   if (languageSelect) {
     languageSelect.value = getCurrentLanguage();
   }
 
-  if (notificationSelect) {
-  notificationSelect.value =
-    readStorage(STORAGE_KEYS.notifications, 'important');
-  }
-
   saveButton.addEventListener('click', function () {
-   if (languageSelect) {
-       writeStorage(STORAGE_KEYS.language, languageSelect.value);
-       applyLanguage();
-  }
+    if (languageSelect) {
+      writeStorage(STORAGE_KEYS.language, languageSelect.value);
+      applyLanguage();
+    }
 
-   if (notificationSelect) {
-      writeStorage(STORAGE_KEYS.notifications, notificationSelect.value);
+    showToast(t('settingsSaved'));
+  });
 }
-
-  showToast(t('settingsSaved'));
-});
-}
-
-
 
 // ==========================================================
 //  PAGE ROUTER
 // ==========================================================
 
 const PAGE_INITIALIZERS = {
+  'dashboard.html': 'initDashboard',
   'knowledge-base.html': 'initKnowledgeBase',
   'article-form.html': 'initArticleForm',
   'staff-management.html': 'initStaffList',
@@ -1478,6 +1581,7 @@ function initAdmin() {
   showPendingToast();
   initLogout();
   initDrawer();
+  initAdminProfile();
 
   // Page behavior: only the code for the current file runs.
   const pageName = window.location.pathname.split('/').pop();

@@ -98,11 +98,6 @@
 
         <div class="topbar-actions">
 
-          <button type="button" class="notification-button" aria-label="Notifications">
-            <i class="icon fa-regular fa-bell" aria-hidden="true"></i>
-            <span></span>
-          </button>
-
           <div class="profile">
             <div class="avatar">NN</div>
             <div>
@@ -128,8 +123,8 @@
         <div class="sample-banner">
           <i class="icon icon-18 fa-regular fa-file-lines" aria-hidden="true"></i>
           <span>
-            <strong data-i18n="demonstrationData">Demonstration data</strong>
-            <span data-i18n="sampleDataNote">Ticket counts below are sample data for May 2025.</span>
+            <strong id="dashboardDataTitle" data-i18n="dashboardDataTitle">Live Data</strong>
+            <span id="dashboardDataNote" data-i18n="dashboardDataNote">Loading current month's ticket data...</span>
           </span>
         </div>
 
@@ -140,7 +135,7 @@
             <div class="summary-icon open"><span></span></div>
             <div>
               <span data-i18n="openTickets">Open tickets</span>
-              <strong  data-i18n="openTicketsNumber">42</strong>
+              <strong id="dashboardOpenCount" data-i18n="openTicketsNumber">--</strong>
               <small  data-i18n="awaitingStaffReview">Awaiting staff review</small>
             </div>
           </article>
@@ -149,7 +144,7 @@
             <div class="summary-icon progress"><span></span></div>
             <div>
               <span data-i18n="inProgressTickets">In Progress tickets</span>
-              <strong data-i18n="inProgressTicketsNumber">31</strong>
+              <strong id="dashboardInProgressCount" data-i18n="inProgressTicketsNumber">--</strong>
               <small data-i18n="currentlyBeingHandled">Currently being handled</small>
             </div>
           </article>
@@ -160,7 +155,7 @@
             <div class="summary-icon resolved"><span></span></div>
             <div>
               <span  data-i18n="resolvedTickets">Resolved tickets</span>
-              <strong  data-i18n="resolvedTicketsNumber">86</strong>
+              <strong id="dashboardResolvedCount" data-i18n="resolvedTicketsNumber">--</strong>
               <small data-i18n="completedThisMonth">Completed this month</small>
             </div>
           </article>
@@ -171,7 +166,7 @@
             <div class="summary-icon rejected"><span></span></div>
             <div>
               <span data-i18n="rejectedTickets">Rejected tickets</span>
-              <strong  data-i18n="rejectedTicketsNumber">12</strong>
+              <strong id="dashboardRejectedCount" data-i18n="rejectedTicketsNumber">--</strong>
               <small data-i18n="closedWithoutAction">Closed without action</small>
             </div>
           </article>
