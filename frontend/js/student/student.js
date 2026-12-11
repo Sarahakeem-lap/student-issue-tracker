@@ -308,13 +308,14 @@ function initProfile(){
 }
 
 /* ========== Router ========== */
+
 const pages = {
     dashboard: initDashboard,
-    assistant: initAssistant,
-    create: initCreate,
+    /*assistant: initAssistant,
+    create: initCreate,*/
     myTickets: initMyTickets,
     details: initDetails,
-    track: initTrack,
+    //track: initTrack,
     notifications: initNotifications,
     profile: initProfile
 };

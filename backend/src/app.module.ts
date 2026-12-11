@@ -9,6 +9,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { KnowledgeBaseModule } from './knowledge-base/knowledge-base.module.js';
 import { StaffManagementModule } from './staff-management/staff-management.module.js';
 import { ReportsModule } from './reports/reports.module.js';
+import { ChatModule } from './chat/chat.module.js';
+import { AttachmentsModule } from './attachments/attachments.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -19,6 +21,8 @@ import { ReportsModule } from './reports/reports.module.js';
     KnowledgeBaseModule,
     StaffManagementModule,
     ReportsModule,
+    ChatModule,
+    AttachmentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,21 +1,36 @@
-import { Body, Controller, Get, Param, ParseIntPipe,Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe,Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { TicketsService } from './tickets.service.js';
 import { FilterTicketsDto } from './dto/filter-tickets.dto.js';
 import { UpdateTicketStatusDto } from './dto/update-ticket-status.dto.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { RolesGuard } from '../auth/roles.guard.js';
 
+interface AuthenticatedRequest {
+  user: { userId: number; email: string; role: string };
+}
 @Controller('tickets')
 export class TicketsController {
   constructor(private readonly tickets: TicketsService) {}
 
+  
   @Post()
-  create(@Body() dto: CreateTicketDto) {
-    return this.tickets.create(dto);
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('STUDENT')
+  create(@Body() dto: CreateTicketDto, @Req() req: AuthenticatedRequest) {
+    return this.tickets.create(dto, req.user.userId);
   }
 
   @Get('track/:code')
   track(@Param('code') code: string) {
     return this.tickets.track(code);
+  }
+  @Get('my')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('STUDENT')
+  findMine(@Req() req: AuthenticatedRequest) {
+    return this.tickets.findMine(req.user.userId);
   }
     @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {

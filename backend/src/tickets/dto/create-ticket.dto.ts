@@ -1,6 +1,7 @@
 import { IsIn, IsOptional, IsString, Length, Matches } from 'class-validator';
 
 export class CreateTicketDto {
+  @IsOptional()
   @Matches(/^[23]\d{13}$/, { message: 'nationalId must be a valid 14-digit national ID' })
   nationalId!: string;
 
@@ -13,7 +14,7 @@ export class CreateTicketDto {
   description!: string;
 
   @IsOptional()
-
+  
   @IsIn(['Financial', 'Academic Registration', 'Technical Support', 'General Inquiry'])
   category?: 'Financial' | 'Academic Registration' | 'Technical Support' | 'General Inquiry';
 }

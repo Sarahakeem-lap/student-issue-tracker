@@ -29,11 +29,15 @@ export class TicketsService {
     return `TKT-${randomInt(100000, 1000000)}`;
   }
 
-  async create(dto: CreateTicketDto) {
-    const profile = await this.prisma.studentProfile.findUnique({
-      where: { nationalId: dto.nationalId },
-    });
-    if (!profile) throw new NotFoundException('Student not found');
+    async create(dto: CreateTicketDto, userId: number) {
+  const profile = await this.prisma.studentProfile.findUnique({
+    where: { userId },
+  });
+  if (!profile) throw new NotFoundException('Student profile not found');
+
+  if (dto.nationalId && profile.nationalId !== dto.nationalId) {
+    throw new BadRequestException('National ID does not match your account');
+  }
 
         const categoryName =
       dto.category ??
@@ -61,7 +65,7 @@ export class TicketsService {
               },
             },
           },
-          select: { trackingCode: true, status: true, createdAt: true },
+          select: {id: true, trackingCode: true, status: true, createdAt: true },
         });
       } catch (e) {
         // P2002 = the random code already exists, try another one
@@ -218,4 +222,19 @@ export class TicketsService {
     if (!ticket) throw new NotFoundException('Ticket not found');
     return ticket;
   }
+  async findMine(userId: number) {
+  return this.prisma.ticket.findMany({
+    where: { studentId: userId },
+    select: {
+      id: true,
+      trackingCode: true,
+      title: true,
+      status: true,
+      createdAt: true,
+      updatedAt: true,
+      category: { select: { name: true } },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
 }
