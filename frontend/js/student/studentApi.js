@@ -917,6 +917,106 @@
       window.location.href = '../login.html'; // عدّلي المسار لو صفحة اللوجين في فولدر تاني
     }, true);
   }
+  // جعل خانة البروفايل في الهيدر قابلة للضغط وتفتح profile.html
+document.querySelectorAll('.account').forEach((accountBox) => {
+  accountBox.style.cursor = 'pointer';
+  accountBox.title = 'Open Profile';
+
+  accountBox.addEventListener('click', (e) => {
+    // عشان لو المستخدم ضغط على زرار الخروج ما يروحش للبروفايل
+    if (e.target.closest('#logoutBtn')) return;
+
+    window.location.href = 'profile.html';
+  });
+});
+
+// تحديث صفحة البروفايل ببيانات الطالب المسجل دخول
+if (document.body.dataset.page === 'profile' || window.location.pathname.includes('profile.html')) {
+  const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+  if (user) {
+    const fullName = user.name || 'Student';
+    const initials = fullName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || '')
+      .join('');
+
+    const studentId = user.studentProfile?.studentCode || user.studentCode || user.id || '—';
+    const email = user.email || '—';
+    const faculty = user.studentProfile?.faculty || user.faculty || 'Faculty of Computing';
+    const department = user.studentProfile?.department || user.department || 'Computer Science';
+
+    // 1. تحديث الكارت العلوي (الأفاتار + الاسم)
+    const bigAvatar = document.querySelector('.description .Avatar, .profileAvatar, .profileCard .Avatar');
+    if (bigAvatar) bigAvatar.textContent = initials;
+
+    const profileHeading = document.querySelector('.description h2, .profileCard h2, .profileCard strong');
+    if (profileHeading && profileHeading.textContent.includes('Ahmed')) {
+      profileHeading.textContent = fullName;
+    }
+
+    // 2. تحديث خانات Student information حسب العنوان
+    const fieldMap = {
+      'FULL NAME': fullName,
+      'STUDENT ID': studentId,
+      'UNIVERSITY EMAIL': email,
+      'FACULTY': faculty,
+      'DEPARTMENT': department,
+    };
+
+    document.querySelectorAll('.description span, .description small, .description label').forEach((labelEl) => {
+      const key = labelEl.textContent.trim().toUpperCase();
+      if (fieldMap[key]) {
+        const valueEl = labelEl.nextElementSibling;
+        if (valueEl) valueEl.textContent = fieldMap[key];
+      }
+    });
+  }
+}
+
+// --- Profile page ---------------------------------------------------------
+  async function initProfile() {
+    requireLogin();
+    try {
+      const data = await apiFetch('/tickets/student-profile');
+      const profile = data.studentProfile || {};
+
+      const fullName = data.name || 'Student';
+      const initials = fullName
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((n) => n[0]?.toUpperCase() || '')
+        .join('');
+
+      const studentCode = profile.studentCode || data.id || '—';
+      const email = data.email || '—';
+      const faculty = profile.faculty || 'Faculty of Computers and Information';
+      const department = profile.department || 'Computer Science';
+
+      const largeAvatar = document.querySelector('.profileHero .largeAvatar');
+      const heroName = document.querySelector('.profileHero h2');
+      const heroDept = document.querySelector('.profileHero p');
+
+      if (largeAvatar) largeAvatar.textContent = initials;
+      if (heroName) heroName.textContent = fullName;
+      if (heroDept) heroDept.textContent = `${department} Student`;
+
+      const infoValues = document.querySelectorAll('.profileInfo > div strong');
+      const values = [fullName, studentCode, email, faculty, department];
+      infoValues.forEach((el, idx) => {
+        if (values[idx]) el.textContent = values[idx];
+      });
+    } catch (err) {
+      console.error('Failed to load student profile:', err);
+    }
+  }
+
+  if (document.body.dataset.page === 'profile') {
+    initProfile();
+  }
   const page = document.body.dataset.page;
   if (page === 'dashboard') initDashboard();
   if (page === 'assistant') initAssistant();

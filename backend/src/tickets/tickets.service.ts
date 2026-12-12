@@ -237,6 +237,23 @@ export class TicketsService {
     orderBy: { createdAt: 'desc' },
   });
 }
+
+async getStudentProfile(userId: number) {
+    return this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        studentProfile: {
+          select: {
+            studentCode: true,
+            faculty: true,
+            department: true,
+          },
+        },
+      },
+    });
   async requestClarification(id: number, message: string, staffId: number) {
     const text = message.trim();
     if (!text) throw new BadRequestException('A message is required');

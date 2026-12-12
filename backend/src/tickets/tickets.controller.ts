@@ -34,8 +34,13 @@ export class TicketsController {
   findMine(@Req() req: AuthenticatedRequest) {
     return this.tickets.findMine(req.user.userId);
   }
-
-  @Get(':id')
+  @Get('student-profile')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('STUDENT')
+  getStudentProfile(@Req() req: AuthenticatedRequest) {
+    return this.tickets.getStudentProfile(req.user.userId);
+  }
+    @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.tickets.findOne(id);
   }
