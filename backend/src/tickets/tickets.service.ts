@@ -237,4 +237,52 @@ export class TicketsService {
     orderBy: { createdAt: 'desc' },
   });
 }
+  async requestClarification(id: number, message: string, staffId: number) {
+    const text = message.trim();
+    if (!text) throw new BadRequestException('A message is required');
+
+    const ticket = await this.prisma.ticket.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        trackingCode: true,
+        student: { select: { id: true, email: true } },
+      },
+    });
+    if (!ticket) throw new NotFoundException('Ticket not found');
+
+    // التلاتة يتنفذوا مع بعض أو ولا واحد
+    await this.prisma.$transaction([
+      this.prisma.ticket.update({ where: { id }, data: { needsClarification: true } }),
+      this.prisma.ticketComment.create({
+        data: {
+          ticketId: id,
+          authorId: staffId,
+          content: `Clarification requested: ${text}`,
+          commentType: CommentType.INTERNAL,
+        },
+      }),
+      // UC-06: إشعار للطالب (بحالة PENDING لحد ما خدمة الإيميل تبعته)
+      this.prisma.emailNotification.create({
+        data: {
+          userId: ticket.student.id,
+          emailAddress: ticket.student.email,
+          ticketId: id,
+          message: text,
+        },
+      }),
+    ]);
+    return { ok: true };
+  }
+
+  async markClarified(id: number) {
+    const ticket = await this.prisma.ticket.findUnique({ where: { id } });
+    if (!ticket) throw new NotFoundException('Ticket not found');
+
+    return this.prisma.ticket.update({
+      where: { id },
+      data: { needsClarification: false },
+      select: { id: true, needsClarification: true },
+    });
+  }
 }

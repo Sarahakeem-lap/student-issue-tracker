@@ -244,7 +244,7 @@ body{
     flex-direction: column;
     gap:4px;
 }
-.headers h1{
+.headers h1 span ,.headers h1{
     color:#163B5C;
     font-size:28px;
     font-family: Inter, IBM Plex Sans Arabic, sans-serif;
@@ -1236,4 +1236,186 @@ body{
 [dir="rtl"] .field select,
 [dir="rtl"] .field textarea{
     text-align:right;
+}
+/* Part 9 - Knowledge Base */
+.filterBar.single{
+    grid-template-columns: 1fr;
+}
+.kbPreview{
+    max-width:520px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    color:#718096;
+}
+.dialog.wide{
+    width:720px;
+}
+.articleBody{
+    max-height:55vh;
+    overflow-y:auto;
+    margin-top:16px;
+    padding:14px 16px;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    background-color:#F8FAFC;
+    color:#243447;
+    font-size:12px;
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+/* Part 10 - Needs Clarification + Settings */
+.dialog .quote{
+    margin-top:14px;
+}
+.dialog .quote p{
+    max-height:140px;
+    overflow-y:auto;
+}
+.actionsCell{
+    white-space:nowrap;
+}
+.actionsCell .secBtn{
+    height:30px;
+    padding:0 10px;
+    font-size:10px;
+    margin-inline-end:4px;
+}
+.fieldLabel input{
+    width:100%;
+    box-sizing:border-box;
+    height:42px;
+    padding:0 12px;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    font-size:11px;
+    color:#243447;
+}
+.settingsGrid{
+    display:grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap:20px;
+    align-items:start;
+}
+.settingsCol{
+    display:grid;
+    gap:18px;
+}
+.formCard{
+    padding:20px;
+    font-family:Inter, IBM Plex Sans Arabic, sans-serif;
+}
+.profileTop{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:20px 20px 4px;
+}
+.Avatar.big{
+    width:56px;
+    height:56px;
+    font-size:15px;
+}
+.profileCard h2{
+    color:#163B5C;
+    font-size:16px;
+    margin:0;
+    font-family:Inter, IBM Plex Sans Arabic, sans-serif;
+}
+.profileCard p{
+    color:#718096;
+    font-size:11px;
+    margin:3px 0 0 0;
+    font-family:Inter, IBM Plex Sans Arabic, sans-serif;
+}
+.permBlock{
+    padding:4px 20px 20px;
+}
+.permBlock > span{
+    display:block;
+    margin-bottom:8px;
+    color:#718096;
+    font-size:10px;
+    font-weight:600;
+    font-family:Inter, IBM Plex Sans Arabic, sans-serif;
+}
+.chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+.settingRow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+}
+/* Part 11 - Profile picture */
+.avatarEditor{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-top:16px;
+}
+.avatarEditor .Avatar.big{
+    width:72px;
+    height:72px;
+    font-size:20px;
+}
+.avatarActions{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+}
+.avatarActions small{
+    flex-basis:100%;
+    color:#718096;
+    font-size:9px;
+}
+/* Part 12 - Notifications */
+#notifications{ position:relative; }
+.notifBadge{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+    min-width:16px;
+    height:16px;
+    padding:0 4px;
+    box-sizing:border-box;
+    border-radius:8px;
+    background-color:#C53030;
+    color:#FFFFFF;
+    font:700 9px Inter, sans-serif;
+    line-height:16px;
+    text-align:center;
+}
+.navbar button.notifNavBtn{ position:relative; }
+.navbar button.notifNavBtn .notifBadge{
+    top:50%;
+    right:10px;
+    transform:translateY(-50%);
+}
+.notifRow{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    padding:16px 20px;
+    border-bottom:1px solid #EDF1F5;
+    border-left:3px solid transparent;
+    cursor:pointer;
+    font-family:Inter, IBM Plex Sans Arabic, sans-serif;
+}
+.notifRow:hover{ background-color:#F9FBFC; }
+.notifRow.unread{
+    background-color:#F4FAFA;
+    border-left-color:#287A78;
+}
+.notifRow strong{ display:block; font-size:12px; color:#243447; }
+.notifRow small{ color:#93A1AF; font-size:10px; }
+.notifIcon{
+    width:34px; height:34px; flex-shrink:0;
+    display:grid; place-items:center;
+    border-radius:9px;
+    background-color:#EAF2F5; color:#287A78;
 }

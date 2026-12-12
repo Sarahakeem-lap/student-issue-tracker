@@ -9,13 +9,18 @@ const dto = {
   description: 'My payment receipt was rejected by the system',
 };
 
+// ===== جديد: ضفنا ticketComment و emailNotification و $transaction
 function makePrisma() {
-  return {
+  const prisma: any = {
     studentProfile: { findUnique: vi.fn() },
     ticketCategory: { findUnique: vi.fn() },
     ticket: { create: vi.fn(), findUnique: vi.fn(), findMany: vi.fn(), update: vi.fn() },
     user: { findUnique: vi.fn() },
+    ticketComment: { create: vi.fn() },
+    emailNotification: { create: vi.fn() },
   };
+  prisma.$transaction = vi.fn((ops: Promise<unknown>[]) => Promise.all(ops));
+  return prisma;
 }
 
 function makeService(prisma = makePrisma()) {
@@ -28,19 +33,21 @@ describe('TicketsService.create', () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue(null);
 
-    await expect(service.create(dto,7)).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.create(dto, 7)).rejects.toBeInstanceOf(NotFoundException);
     expect(prisma.ticket.create).not.toHaveBeenCalled();
   });
-  it('rejects if nationalId does not match the logged-in student', async () => {
-      const { prisma, service } = makeService();
-      prisma.studentProfile.findUnique.mockResolvedValue({
-        userId: 7,
-        nationalId: '99999999999999',
-      });
 
-      await expect(service.create(dto, 7)).rejects.toBeInstanceOf(BadRequestException);
-      expect(prisma.ticket.create).not.toHaveBeenCalled();
+  it('rejects if nationalId does not match the logged-in student', async () => {
+    const { prisma, service } = makeService();
+    prisma.studentProfile.findUnique.mockResolvedValue({
+      userId: 7,
+      nationalId: '99999999999999',
     });
+
+    await expect(service.create(dto, 7)).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.ticket.create).not.toHaveBeenCalled();
+  });
+
   it('creates a ticket with the General Inquiry category by default and a first history row', async () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7, nationalId: dto.nationalId });
@@ -56,6 +63,19 @@ describe('TicketsService.create', () => {
     expect(data.history.create.newStatus).toBe('OPEN');
   });
 
+  // ===== جديد: لو الطالب بعت category، الـ classifier مبيتندهش عليه
+  it('skips the classifier when the student sends a category', async () => {
+    const { prisma, classifier, service } = makeService();
+    prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7, nationalId: dto.nationalId });
+    prisma.ticketCategory.findUnique.mockResolvedValue({ id: 1, name: 'Financial' });
+    prisma.ticket.create.mockResolvedValue({ trackingCode: 'TKT-123456', status: 'OPEN' });
+
+    await service.create({ ...dto, category: 'Financial' }, 7);
+
+    expect(classifier.classify).not.toHaveBeenCalled();
+    expect(prisma.ticketCategory.findUnique).toHaveBeenCalledWith({ where: { name: 'Financial' } });
+  });
+
   it('retries with a new code when the generated code already exists', async () => {
     const { prisma, service } = makeService();
     prisma.studentProfile.findUnique.mockResolvedValue({ userId: 7, nationalId: dto.nationalId });
@@ -69,7 +89,7 @@ describe('TicketsService.create', () => {
       )
       .mockResolvedValueOnce({ trackingCode: 'TKT-654321', status: 'OPEN' });
 
-    const result = await service.create(dto,7);
+    const result = await service.create(dto, 7);
 
     expect(prisma.ticket.create).toHaveBeenCalledTimes(2);
     expect(result.trackingCode).toBe('TKT-654321');
@@ -244,5 +264,57 @@ describe('TicketsService.findOne', () => {
     prisma.ticket.findUnique.mockResolvedValue(null);
 
     await expect(service.findOne(99)).rejects.toBeInstanceOf(NotFoundException);
+  });
+});
+
+// ===== جديد: اختبارات Needs Clarification
+describe('TicketsService clarification', () => {
+  const ticket = { id: 1, trackingCode: 'TKT-0004', student: { id: 7, email: 'student@test.local' } };
+
+  it('flags the ticket, logs a comment and queues a notification for the student', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(ticket);
+
+    await service.requestClarification(1, '  Please attach your ID card  ', 2);
+
+    expect(prisma.ticket.update.mock.calls[0][0]).toMatchObject({
+      where: { id: 1 },
+      data: { needsClarification: true },
+    });
+    expect(prisma.ticketComment.create.mock.calls[0][0].data).toMatchObject({
+      ticketId: 1,
+      authorId: 2,
+      commentType: 'INTERNAL',
+    });
+    expect(prisma.emailNotification.create.mock.calls[0][0].data).toEqual({
+      userId: 7,
+      emailAddress: 'student@test.local',
+      ticketId: 1,
+      message: 'Please attach your ID card',
+    });
+  });
+
+  it('rejects an empty message', async () => {
+    const { prisma, service } = makeService();
+
+    await expect(service.requestClarification(1, '   ', 2)).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 for an unknown ticket', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(null);
+
+    await expect(service.requestClarification(99, 'x', 2)).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('marks a ticket as clarified', async () => {
+    const { prisma, service } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(ticket);
+    prisma.ticket.update.mockResolvedValue({ id: 1, needsClarification: false });
+
+    await service.markClarified(1);
+
+    expect(prisma.ticket.update.mock.calls[0][0].data).toEqual({ needsClarification: false });
   });
 });

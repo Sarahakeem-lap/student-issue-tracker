@@ -9,7 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../js/staff/lang.js" defer></script>    
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/session.js" defer></script>
+    <script src="../js/staff/notifications.js" defer></script>
+    <script src="../js/staff/lang.js" defer></script>   
 </head>
 <body>
     <div class="page">
@@ -91,11 +94,15 @@
                 <h1> Notifications </h1>
                 <p> Manage your university service operations from one unified workspace. </p>
             </div>
-            <div class="bodyContent">
-                <span> <i class="fa-regular fa-bell"></i> </span>
-                <h2> Notifications </h2>
-                <p> This workspace is ready to be connected to your university data. </p>
-                <button class="btn" onclick="location.href='Dashboard.html'"> Return to dashboard</button>
+            <div class="panel">
+                <div class="panelHeader">
+                    <div>
+                        <h2>Your notifications</h2>
+                        <p id="notifSummary">Loading...</p>
+                    </div>
+                    <button class="secBtn" id="markAllBtn">Mark all as read</button>
+                </div>
+                <div id="notifList"></div>
             </div>
         </div>  
         

@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/session.js" defer></script>
     <script src="../js/staff/api.js" defer></script>
     <script src="../js/staff/tickets.js" defer ></script> 
     <script src="../js/staff/dashboard.js" defer></script>
@@ -94,7 +95,7 @@
     <div class="ticket-details">
         <div class="headers">
             <span id="todayDate"> Monday, May 26 </span>
-            <h1> Good morning, Ahmed </h1>
+            <h1><span>Good morning,</span> <span id="greetName"></span></h1>
             <p> Here’s an overview of student requests and service tickets. </p>
         </div>
         <button class="mainBtn" onclick="location.href='allTickets.html'">

@@ -110,8 +110,20 @@ byId("saveBtn").addEventListener("click", async function(){
     }
 });
 
-byId("clarifyBtn").addEventListener("click", () => {
-    showToast("Clarification request sent to the student.", "success");
+byId("clarifyBtn").addEventListener("click", async function () {
+    if (!ticket) return;
+    const message = byId("commentBox").value.trim();
+    if (!message) { showToast("Write the clarification question in the comment box first.", "error"); return; }
+    this.disabled = true;
+    try {
+        await requestClarification(ticket.id, message);
+        byId("commentBox").value = "";
+        showToast("Clarification request sent to the student.", "success");
+    } catch (e) {
+        showToast(e.message, "error");
+    } finally {
+        this.disabled = false;
+    }
 });
 
 byId("rerunBtn").addEventListener("click", function(){

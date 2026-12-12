@@ -42,18 +42,26 @@ async function main() {
   const passwordHash = await bcrypt.hash('Test@12345', 10);
 
   const student = await prisma.user.upsert({
-    where: { email: 'student@test.local' },
-    update: {},
-    create: {
-      name: 'Test Student',
-      email: 'student@test.local',
-      passwordHash,
-      role: Role.STUDENT,
-      studentProfile: {
-        create: { nationalId: '29801011812345', studentCode: '20230001' },
+  where: { email: 'student@test.local' },
+  update: {
+    studentProfile: {
+      update: { level: 3 },
+    },
+  },
+  create: {
+    name: 'Test Student',
+    email: 'student@test.local',
+    passwordHash,
+    role: Role.STUDENT,
+    studentProfile: {
+      create: {
+        nationalId: '29801011812345',
+        studentCode: '20230001',
+        level: 3,
       },
     },
-  });
+  },
+});
   // Create test staff
   const staff = await prisma.user.upsert({
     where: { email: 'staff@test.local' },

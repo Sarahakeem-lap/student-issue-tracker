@@ -55,4 +55,5 @@ export class KnowledgeBaseController {
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.knowledgeBaseService.remove(id);
   }
+  
 }

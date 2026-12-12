@@ -9,6 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/session.js" defer></script>
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/tickets.js" defer></script>
+    <script src="../js/staff/needsClarification.js" defer></script>
     <script src="../js/staff/lang.js" defer></script>    
 </head>
 <body>
@@ -85,22 +89,60 @@
             </header>
             <hr class="line">
         <!--Part 5-->
-        <div class="description">
+                <div class="description">
             <div class="headers">
                 <span> student affairs ai </span>
-                <h1> needs clarification </h1>
-                <p> Manage your university service operations from one unified workspace. </p>
+                <h1> Needs Clarification </h1>
+                <p> Tickets waiting for more information from the student. </p>
             </div>
-            <div class="bodyContent">
-                <span> <i class="fa-solid fa-circle-question"></i> </span>
-                <h2> needs clarification </h2>
-                <p> This workspace is ready to be connected to your university data. </p>
-                <button class="btn" onclick="location.href='Dashboard.html'"> Return to dashboard</button>
-            </div>
-        </div>  
+
+            <section class="panel">
+                <div class="resultsMeta">
+                    <span><strong id="clarifyCount">0</strong> tickets need clarification</span>
+                    <button class="secBtn" id="refreshBtn">Refresh</button>
+                </div>
+                <div class="tableWrap" id="clarifyTable" hidden>
+                    <table class="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th><th>Student</th><th>Category</th><th>Subject</th>
+                                <th>Submitted</th><th>Status</th><th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="clarifyBody"></tbody>
+                    </table>
+                </div>
+                <div class="bodyContent" id="clarifyEmpty">
+                    <span><i class="fa-solid fa-circle-question"></i></span>
+                    <h2 id="clarifyEmptyTitle">Loading tickets...</h2>
+                    <p id="clarifyEmptyText"></p>
+                </div>
+            </section>
+        </div>
         
         
         </div>
     </div>
+        <div class="modalBackdrop" id="clarifyModal" hidden>
+        <div class="dialog wide">
+            <h2>Request information</h2>
+            <p id="clarifyMeta"></p>
+            <div class="quote">
+                <span>Student message</span>
+                <p id="clarifyMessage" dir="auto"></p>
+            </div>
+            <label class="fieldLabel">
+                Message to the student
+                <textarea id="clarifyText" placeholder="Tell the student what is missing..."></textarea>
+            </label>
+            <span class="validationError" id="clarifyError" hidden>Please write the message first.</span>
+            <div class="dialogActions">
+                <button class="secBtn" id="cancelClarify">Cancel</button>
+                <button class="mainBtn" id="sendClarify">Send request</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
 </body>
 </html>
