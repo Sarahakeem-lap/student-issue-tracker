@@ -9,7 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="../js/staff/lang.js" defer></script>    
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/session.js" defer></script>
+    <script src="../js/staff/studentRecords.js" defer></script>
+    <script src="../js/staff/lang.js" defer></script>   
 </head>
 <body>
     <div class="page">
@@ -91,12 +94,68 @@
                 <h1> student records </h1>
                 <p> Manage your university service operations from one unified workspace. </p>
             </div>
-            <div class="bodyContent">
-                <span> <i class="fa-solid fa-users"></i> </span>
-                <h2> student records </h2>
-                <p> This workspace is ready to be connected to your university data. </p>
-                <button class="btn" onclick="location.href='Dashboard.html'"> Return to dashboard</button>
+                <div class="panel">
+    <div class="filterBar single">
+        <div class="filterSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="studentSearch" placeholder="Search by name, student ID or email...">
+        </div>
+    </div>
+    <div class="resultsMeta">
+        <span id="resultsText">Loading...</span>
+    </div>
+    <div class="tableWrap">
+        <table class="dataTable">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Student ID</th>
+                    <th>Email</th>
+                    <th>Level</th>
+                    <th>Tickets</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+        </table>
+    </div>
+    <div class="pagination">
+        <span id="pageInfo"></span>
+        <div>
+            <button class="secBtn" id="prevPage">Previous</button>
+            <button class="secBtn" id="nextPage">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Student details dialog -->
+<div class="modalBackdrop" id="studentModal" hidden>
+    <div class="dialog wide">
+        <div class="studentSummary">
+            <span class="Avatar" id="mAvatar"></span>
+            <div>
+                <h2 id="mName"></h2>
+                <p id="mEmail"></p>
             </div>
+        </div>
+        <div class="payGrid twoCols" style="padding:16px 0 0;">
+            <div class="infoItem"><span>Student ID</span><strong id="mCode"></strong></div>
+            <div class="infoItem"><span>Level</span><strong id="mLevel"></strong></div>
+        </div>
+        <h2 style="font-size:14px;">Previous tickets</h2>
+        <div class="tableWrap">
+            <table class="dataTable" style="min-width:0;">
+                <thead>
+                    <tr><th>Ticket</th><th>Title</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody id="mTickets"></tbody>
+            </table>
+        </div>
+        <div class="dialogActions">
+            <button class="secBtn" id="closeModal">Close</button>
+        </div>
+    </div>
+</div>
         </div>  
         
         

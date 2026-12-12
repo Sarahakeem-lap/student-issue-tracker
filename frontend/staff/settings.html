@@ -9,6 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/staff/session.js" defer></script>
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/tickets.js" defer></script>
+    <script src="../js/staff/settings.js" defer></script>
     <script src="../js/staff/lang.js" defer></script>   
 </head>
 <body>
@@ -89,18 +93,61 @@
             <div class="headers">
                 <span> student affairs ai </span>
                 <h1> Settings </h1>
-                <p> Manage your university service operations from one unified workspace. </p>
+                <p> Manage your profile and language. </p>
             </div>
-            <div class="bodyContent">
-                <span> <i class="fa-solid fa-gear"></i> </span>
-                <h2> Settings </h2>
-                <p> This workspace is ready to be connected to your university data. </p>
-                <button class="btn" onclick="location.href='Dashboard.html'"> Return to dashboard</button>
+
+            <div class="settingsGrid">
+                <section class="panel profileCard">
+                    <div class="profileTop">
+                        <span class="Avatar big" id="pAvatar"></span>
+                        <div>
+                            <h2 id="pName">Loading...</h2>
+                            <p id="pRole"></p>
+                        </div>
+                    </div>
+                    <div class="payGrid twoCols">
+                        <div class="infoItem"><span>Department</span><strong id="pDept">-</strong></div>
+                        <div class="infoItem"><span>Member since</span><strong id="pSince">-</strong></div>
+                    </div>
+                    <div class="permBlock">
+                        <span>Permissions</span>
+                        <div class="chips" id="pPerms"></div>
+                    </div>
+                </section>
+
+                <div class="settingsCol">
+                    <section class="panel formCard">
+                        <h2 class="sideTitle">Profile</h2>
+                        <p class="sideSub">Update your name and profile picture.</p>
+                        <div class="avatarEditor">
+                            <span class="Avatar big" id="avatarPreview"></span>
+                            <div class="avatarActions">
+                                <button class="secBtn" type="button" id="pickPhoto">Choose photo</button>
+                                <button class="secBtn" type="button" id="removePhoto" hidden>Remove photo</button>
+                                <small>JPG, PNG or WebP. It is resized automatically.</small>
+                            </div>
+                            <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden>
+                        </div>
+                        <label class="fieldLabel">Full name <input type="text" id="fName" maxlength="100"></label>
+                        <span class="validationError" id="profileError" hidden></span>
+                        <button class="mainBtn fullBtn" id="saveProfile">Save changes</button>
+                    </section>
+
+                    <section class="panel formCard">
+                        <div class="settingRow">
+                            <div>
+                                <h2 class="sideTitle">Language</h2>
+                                <p class="sideSub">Switch between English and Arabic.</p>
+                            </div>
+                            <button class="secBtn" id="switchLang">Switch language</button>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>  
-        
-        
+            
         </div>
     </div>
+    <div class="toast" id="toast" hidden></div>
 </body>
 </html>

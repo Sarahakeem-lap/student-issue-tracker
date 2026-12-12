@@ -11,6 +11,9 @@ import { StaffManagementModule } from './staff-management/staff-management.modul
 import { ReportsModule } from './reports/reports.module.js';
 import { ChatModule } from './chat/chat.module.js';
 import { AttachmentsModule } from './attachments/attachments.module.js';
+import { AccountModule } from './account/account.module.js';
+import { StudentRecordsModule } from './student-records/student-records.module.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -23,6 +26,9 @@ import { AttachmentsModule } from './attachments/attachments.module.js';
     ReportsModule,
     ChatModule,
     AttachmentsModule,
+    NotificationsModule,
+    AccountModule,
+    StudentRecordsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -46,6 +46,11 @@ enum StaffPermission {
   VERIFY_PAYMENTS
 }
 
+enum NotificationType {
+  TICKET_ASSIGNED
+  CLARIFICATION_REPLIED
+}
+
 // ---------- Users ----------
 model User {
   id           Int      @id @default(autoincrement())
@@ -55,7 +60,7 @@ model User {
   role         Role     @default(STUDENT)
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
-
+  avatarUrl    String?
   studentProfile StudentProfile?
   staffProfile   StaffProfile?
 
@@ -66,9 +71,10 @@ model User {
   notifications   EmailNotification[]
   articles        KnowledgeArticle[]
   reports         PerformanceReport[]
-  verifications   PaymentVerification[]
+  verifications       PaymentVerification[]
+  inAppNotifications  Notification[] 
 }
-
+  
 model StudentProfile {
   id          Int    @id @default(autoincrement())
   nationalId  String @unique
@@ -77,6 +83,7 @@ model StudentProfile {
   userId      Int    @unique
   faculty    String?
   department String?
+  level Int?   // الفرقة (1,2,3,4)
 }
 
 model StaffProfile {
@@ -111,10 +118,11 @@ model Ticket {
   category   TicketCategory @relation(fields: [categoryId], references: [id])
   categoryId Int
 
-  attachments   Attachment[]
-  history       TicketHistory[]
-  comments      TicketComment[]
-  notifications EmailNotification[]
+  attachments        Attachment[]
+  history            TicketHistory[]
+  comments           TicketComment[]
+  notifications      EmailNotification[]
+  inAppNotifications Notification[]
 
   @@index([studentId])
   @@index([staffId])
@@ -235,4 +243,19 @@ model PerformanceReport {
 
   generatedBy   User @relation(fields: [generatedById], references: [id])
   generatedById Int
+}
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  type      NotificationType
+  message   String
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId   Int
+  ticket   Ticket? @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+  ticketId Int?
+
+  @@index([userId, isRead])
 }
