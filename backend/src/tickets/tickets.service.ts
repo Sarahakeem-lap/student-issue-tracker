@@ -254,6 +254,7 @@ async getStudentProfile(userId: number) {
         },
       },
     });
+  }
   async requestClarification(id: number, message: string, staffId: number) {
     const text = message.trim();
     if (!text) throw new BadRequestException('A message is required');
