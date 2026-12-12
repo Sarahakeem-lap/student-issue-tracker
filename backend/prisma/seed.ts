@@ -41,19 +41,79 @@ async function main() {
   // 2) Fake test users, until real auth exists. Not real national IDs.
   const passwordHash = await bcrypt.hash('Test@12345', 10);
 
-  const student = await prisma.user.upsert({
+const student = await prisma.user.upsert({
     where: { email: 'student@test.local' },
-    update: {},
+    update: {
+      studentProfile: {
+        update: {
+          faculty: 'Faculty of Computers and Information',
+          department: 'Computer Science (CS)',
+        },
+      },
+    },
     create: {
       name: 'Test Student',
       email: 'student@test.local',
       passwordHash,
       role: Role.STUDENT,
       studentProfile: {
-        create: { nationalId: '29801011812345', studentCode: '20230001' },
+        create: {
+          nationalId: '29801011812345',
+          studentCode: '20230001',
+          faculty: 'Faculty of Computers and Information',
+          department: 'Computer Science (CS)',
+        },
       },
     },
   });
+
+  // --- الطلاب الجداد بأقسام CS و IT و IS ---
+  const extraStudents = [
+    {
+      name: 'Sara Hakeem',
+      email: 'sara@university.edu.eg',
+      nationalId: '30305151801234',
+      studentCode: '20230002',
+      faculty: 'Faculty of Computers and Information',
+      department: 'Information Technology (IT)',
+    },
+    {
+      name: 'Omar Khaled',
+      email: 'omar@university.edu.eg',
+      nationalId: '30211201805678',
+      studentCode: '20230003',
+      faculty: 'Faculty of Computers and Information',
+      department: 'Information Systems (IS)',
+    },
+  ];
+
+  for (const s of extraStudents) {
+    await prisma.user.upsert({
+      where: { email: s.email },
+      update: {
+        studentProfile: {
+          update: {
+            faculty: s.faculty,
+            department: s.department,
+          },
+        },
+      },
+      create: {
+        name: s.name,
+        email: s.email,
+        passwordHash,
+        role: Role.STUDENT,
+        studentProfile: {
+          create: {
+            nationalId: s.nationalId,
+            studentCode: s.studentCode,
+            faculty: s.faculty,
+            department: s.department,
+          },
+        },
+      },
+    });
+  }
   // Create test staff
   const staff = await prisma.user.upsert({
     where: { email: 'staff@test.local' },

@@ -75,6 +75,8 @@ model StudentProfile {
   studentCode String @unique
   user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId      Int    @unique
+  faculty    String?
+  department String?
 }
 
 model StaffProfile {
