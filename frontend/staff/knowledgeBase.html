@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <script src="../js/staff/session.js" defer></script>
+    <script src="../js/staff/api.js" defer></script>
+    <script src="../js/staff/knowledgeBase.js" defer></script>
     <script src="../js/staff/lang.js" defer></script>    
 </head>
 <body>
@@ -89,17 +92,47 @@
             <div class="headers">
                 <span> student affairs ai </span>
                 <h1> Knowledge Base </h1>
-                <p> Manage your university service operations from one unified workspace. </p>
+                <p> Browse the college regulations and guidance articles used by the AI assistant. </p>
             </div>
-            <div class="bodyContent">
-                <span> <i class="fa-solid fa-book"></i> </span>
-                <h2> Knowledge Base </h2>
-                <p> This workspace is ready to be connected to your university data. </p>
-                <button class="btn" onclick="location.href='Dashboard.html'"> Return to dashboard</button>
-            </div>
-        </div>  
+
+            <section class="panel">
+                <div class="filterBar single">
+                    <div class="filterSearch">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="kbSearch" placeholder="Search articles by title or content...">
+                    </div>
+                </div>
+                <div class="resultsMeta">
+                    <span>Showing <strong id="shownCount">0</strong> of <strong id="totalCount">0</strong> articles</span>
+                </div>
+                <div class="tableWrap" id="kbTable" hidden>
+                    <table class="dataTable">
+                        <thead>
+                            <tr><th>Title</th><th>Preview</th><th>Last updated</th><th></th></tr>
+                        </thead>
+                        <tbody id="kbBody"></tbody>
+                    </table>
+                </div>
+                <div class="bodyContent" id="kbEmpty">
+                    <span><i class="fa-solid fa-book"></i></span>
+                    <h2 id="kbEmptyTitle">Loading articles...</h2>
+                    <p id="kbEmptyText"></p>
+                    <button class="btn" id="kbReset" hidden>Clear search</button>
+                </div>
+            </section>
+        </div> 
         
         
+        </div>
+    </div>
+        <div class="modalBackdrop" id="articleModal" hidden>
+        <div class="dialog wide">
+            <h2 id="articleTitle"></h2>
+            <p id="articleMeta"></p>
+            <div class="articleBody" id="articleContent" dir="auto"></div>
+            <div class="dialogActions">
+                <button class="secBtn" id="closeArticle">Close</button>
+            </div>
         </div>
     </div>
 </body>
