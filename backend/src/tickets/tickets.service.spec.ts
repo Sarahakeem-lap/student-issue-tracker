@@ -25,7 +25,9 @@ function makePrisma() {
 
 function makeService(prisma = makePrisma()) {
   const classifier = { classify: vi.fn().mockResolvedValue('General Inquiry') };
-  return { prisma, classifier, service: new TicketsService(prisma as any, classifier as any) };
+  const emailNotifications = { send: vi.fn() };
+  prisma.$transaction.mockResolvedValue([{}, {}, { id: 55 }]);
+  return { prisma, classifier,emailNotifications, service: new TicketsService(prisma as any, classifier as any, emailNotifications as any) };
 }
 
 describe('TicketsService.create', () => {
@@ -182,7 +184,10 @@ describe('TicketsService.updateStatus', () => {
   });
 
   it('resolves a ticket and saves the resolution comment', async () => {
-    const { prisma, service } = setup(TicketStatus.IN_PROGRESS);
+    const { prisma, service, emailNotifications } = setup(TicketStatus.IN_PROGRESS);
+    prisma.user.findUnique.mockResolvedValueOnce({ id: 2, role: 'STAFF' }) // 1. للموظف في أول الدالة
+    prisma.user.findUnique.mockResolvedValue({ id: 7, email: 'student@test.local' });
+    prisma.$transaction.mockResolvedValue([{ id: 1, status: 'RESOLVED' }, { id: 77 }]);
 
     await service.updateStatus(1, {
       staffId: 2,
@@ -197,6 +202,7 @@ describe('TicketsService.updateStatus', () => {
       commentType: 'RESOLUTION',
       authorId: 2,
     });
+    expect(emailNotifications.send).toHaveBeenCalledWith(77);
   });
 
   it('saves a comment on a non-resolving update as INTERNAL', async () => {
@@ -245,6 +251,60 @@ describe('TicketsService.updateStatus', () => {
     await expect(
       service.updateStatus(99, { staffId: 2, status: TicketStatus.IN_PROGRESS }),
     ).rejects.toBeInstanceOf(NotFoundException);
+  });
+  it('returns 404 for an unknown ticket', async () => {
+    const { prisma, service } = setup(TicketStatus.OPEN);
+    prisma.ticket.findUnique.mockResolvedValue(null);
+
+    await expect(
+      service.updateStatus(99, { staffId: 2, status: TicketStatus.IN_PROGRESS }),
+    ).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  // 🔽 ضيفي التلات اختبارات دول هنا قبل قفلة describe 🔽
+  it('creates the email record and sends it when a ticket is resolved', async () => {
+    const { prisma, service, emailNotifications } = setup(TicketStatus.IN_PROGRESS);
+    prisma.user.findUnique
+      .mockResolvedValueOnce({ id: 9, role: 'STAFF' })
+      .mockResolvedValueOnce({ id: 7, email: 'student@test.local' });
+    prisma.$transaction.mockResolvedValue([{ id: 1, status: 'RESOLVED' }, { id: 77 }]);
+
+    await service.updateStatus(1, {
+      staffId: 9,
+      status: TicketStatus.RESOLVED,
+      comment: 'Fixed it',
+    });
+
+    expect(prisma.emailNotification.create).toHaveBeenCalled();
+    expect(emailNotifications.send).toHaveBeenCalledWith(77);
+  });
+
+  it('does not send an email for other status changes', async () => {
+    const { service, emailNotifications } = setup(TicketStatus.OPEN);
+
+    await service.updateStatus(1, {
+      staffId: 9,
+      status: TicketStatus.IN_PROGRESS,
+    });
+
+    expect(emailNotifications.send).not.toHaveBeenCalled();
+  });
+
+  it('does not send when the transaction fails', async () => {
+    const { prisma, service, emailNotifications } = setup(TicketStatus.IN_PROGRESS);
+    prisma.user.findUnique
+      .mockResolvedValueOnce({ id: 9, role: 'STAFF' })
+      .mockResolvedValueOnce({ id: 7, email: 'student@test.local' });
+    prisma.$transaction.mockRejectedValue(new Error('db down'));
+
+    await expect(
+      service.updateStatus(1, {
+        staffId: 9,
+        status: TicketStatus.RESOLVED,
+        comment: 'Fixed',
+      }),
+    ).rejects.toThrow();
+    expect(emailNotifications.send).not.toHaveBeenCalled();
   });
 });
 
@@ -316,5 +376,21 @@ describe('TicketsService clarification', () => {
     await service.markClarified(1);
 
     expect(prisma.ticket.update.mock.calls[0][0].data).toEqual({ needsClarification: false });
+  });
+  it('sends the email only after the transaction succeeded', async () => {
+    const { prisma, service, emailNotifications } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(ticket);
+
+    await service.requestClarification(1, 'Please send a clearer photo', 9);
+    expect(emailNotifications.send).toHaveBeenCalledWith(55);
+  });
+
+  it('does not send an email when the transaction fails', async () => {
+    const { prisma, service, emailNotifications } = makeService();
+    prisma.ticket.findUnique.mockResolvedValue(ticket);
+    prisma.$transaction.mockRejectedValue(new Error('db down'));
+
+    await expect(service.requestClarification(1, 'text', 9)).rejects.toThrow();
+    expect(emailNotifications.send).not.toHaveBeenCalled();
   });
 });

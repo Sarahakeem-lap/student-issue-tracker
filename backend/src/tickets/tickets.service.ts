@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { ClassifierService } from './classifier.service.js';
 import { UpdateTicketStatusDto } from './dto/update-ticket-status.dto.js';
+import { EmailNotificationsService } from '../email/email-notifications.service.js';
 
 //allowed transitions (from the Ticket State Diagram)
 const ALLOWED_TRANSITIONS: Record<TicketStatus, TicketStatus[]> = {
@@ -22,6 +23,8 @@ const ALLOWED_TRANSITIONS: Record<TicketStatus, TicketStatus[]> = {
 export class TicketsService {
   constructor(private readonly prisma: PrismaService,
     private readonly classifier: ClassifierService,
+    private readonly emailNotifications: EmailNotificationsService,
+
   ) {}
 
   // Random, not sequential, so codes can't be guessed by counting.
@@ -145,7 +148,7 @@ export class TicketsService {
       throw new BadRequestException('A resolution comment is required');
     }
 
-    return this.prisma.ticket.update({
+    const update = this.prisma.ticket.update({
       where: { id },
       data: {
         status: dto.status,
@@ -172,6 +175,36 @@ export class TicketsService {
       },
       select: { id: true, trackingCode: true, status: true, updatedAt: true },
     });
+
+    // NEW: only a resolution sends an email; other status changes behave as before.
+    if (dto.status !== TicketStatus.RESOLVED) return update;
+
+    const student = await this.prisma.user.findUnique({
+      where: { id: ticket.studentId },
+      select: { id: true, email: true },
+    });
+    if (!student) return update;
+
+    // the status change and the email record are saved together or not at all
+    const [updated, emailRow] = await this.prisma.$transaction([
+      update,
+      this.prisma.emailNotification.create({
+        data: {
+          userId: student.id,
+          emailAddress: student.email,
+          ticketId: id,
+          message:
+            `تم حل تذكرتك ${ticket.trackingCode}.\n\nرد شؤون الطلاب:\n${comment ?? ''}\n\n` +
+            `---\nYour ticket ${ticket.trackingCode} has been resolved.\n\n` +
+            `Response from Student Affairs:\n${comment ?? ''}`,
+        },
+      }),
+    ]);
+
+    // send only after the commit; not awaited, and send() never throws
+    if (emailRow?.id) void this.emailNotifications.send(emailRow.id);
+    return updated;
+  
   }
     async findOne(id: number) {
     const ticket = await this.prisma.ticket.findUnique({
@@ -270,7 +303,7 @@ async getStudentProfile(userId: number) {
     if (!ticket) throw new NotFoundException('Ticket not found');
 
     // التلاتة يتنفذوا مع بعض أو ولا واحد
-    await this.prisma.$transaction([
+    const results = await this.prisma.$transaction([
       this.prisma.ticket.update({ where: { id }, data: { needsClarification: true } }),
       this.prisma.ticketComment.create({
         data: {
@@ -290,6 +323,10 @@ async getStudentProfile(userId: number) {
         },
       }),
     ]);
+    // NEW: send only after the transaction committed. Not awaited, so the staff
+    // member does not wait for SMTP; send() never throws.
+    const emailRow = results?.[2];
+    if (emailRow?.id) void this.emailNotifications.send(emailRow.id);
     return { ok: true };
   }
 
