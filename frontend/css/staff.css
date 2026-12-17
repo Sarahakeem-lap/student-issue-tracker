@@ -24,7 +24,7 @@ body{
     justify-content:left;
     gap:15px;
     font-family:Inter, IBM Plex Sans Arabic, sans-serif;
-    padding:18px,22px;
+    padding:18px 22px;
     margin-bottom:20px;
 }
 .hor-line{
@@ -1418,4 +1418,1924 @@ body{
     display:grid; place-items:center;
     border-radius:9px;
     background-color:#EAF2F5; color:#287A78;
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN - STAFF PAGES
+   ================================================== */
+
+/* DEFAULT MOBILE CONTROLS */
+
+.menu-button,
+.mobile-close,
+.nav-scrim {
+    display: none;
+}
+
+/* ==================================================
+   PART 1: MEDIUM SCREENS (1120px)
+   ================================================== */
+
+@media (max-width: 1120px) {
+
+    .nav-bar {
+        padding: 0 25px;
+        gap: 15px;
+    }
+
+    .nav-bar > .bar {
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: min(300px, 30vw);
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .payGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settingsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studentCard {
+        gap: 15px;
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==================================================
+   PART 2: TABLET AND SMALL SCREENS (860px)
+   ================================================== */
+
+@media (max-width: 860px) {
+
+    /* Sidebar Drawer */
+
+    .sideBar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1001;
+
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+
+        overflow-y: auto;
+
+        box-shadow: 12px 0 40px rgba(10, 31, 50, 0.2);
+    }
+
+    .sideBar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    /* Open Button */
+
+    .menu-button {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        width: 40px;
+        height: 40px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+
+        background-color: #FFFFFF;
+        color: #163B5C;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Close Button */
+
+    .mobile-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        left: auto;
+        z-index: 1002;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 35px;
+        height: 35px;
+
+        margin: 0;
+
+        border: none;
+        border-radius: 7px;
+
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #FFFFFF;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Overlay */
+
+    .nav-scrim.active {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        border: none;
+        background-color: rgba(16, 35, 53, 0.4);
+    }
+
+    /* Main Content */
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 15px 20px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .texts {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    /* Page Heading */
+
+    .page-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav-bar > .bar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        flex: 1 1 auto;
+        min-width: 0;
+
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: auto;
+        flex: 1 1 250px;
+        min-width: 100px;
+        max-width: 350px;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account {
+        flex-shrink: 0;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 25px 22px 35px;
+        min-width: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Tables */
+
+    .tableWrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dataTable {
+        min-width: 960px;
+    }
+}
+
+/* ==================================================
+   PART 3: MOBILE SCREENS (620px)
+   ================================================== */
+
+@media (max-width: 620px) {
+
+    .home {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .texts {
+        flex: 1 1 100%;
+    }
+
+    .nav-bar > .bar {
+        width: 100%;
+        flex: 1 1 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-bar > .bar .search {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-bar .account {
+        width: auto;
+        flex-shrink: 0;
+        gap: 7px;
+        padding: 0 7px;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account .staff-name {
+        display: none;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 20px 15px 30px;
+    }
+
+    .headers {
+        margin-bottom: 25px;
+    }
+
+    .headers h1,
+    .headers h1 span {
+        font-size: 22px;
+    }
+
+    .headers p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Dashboard */
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .statCard {
+        padding: 16px;
+    }
+
+    /* Panels */
+
+    .panelHeader {
+        padding: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Financial Verification */
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .receipt {
+        margin: 2px 15px 15px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Settings */
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .formCard,
+    .verifyCard {
+        padding: 15px;
+    }
+
+    .settingRow {
+        flex-wrap: wrap;
+    }
+
+    /* Classification */
+
+    .classification {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    /* Filters */
+
+    .filterBar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+
+    /* Ticket Details */
+
+    .ticket-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .topActions {
+        flex-wrap: wrap;
+    }
+
+    .titleBadges {
+        flex-wrap: wrap;
+    }
+
+    .headers h1#tSubject {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dialog */
+
+    .dialog {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    .dialogActions {
+        flex-wrap: wrap;
+    }
+
+    /* Notifications */
+
+    .notifRow {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .resultsMeta {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    /* Profile Picture */
+
+    .avatarEditor {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================================================
+   PART 4: EXTRA SMALL SCREENS (400px)
+   ================================================== */
+
+@media (max-width: 400px) {
+
+    .nav-bar {
+        padding: 12px;
+    }
+
+    .nav-bar > .bar {
+        gap: 6px;
+    }
+
+    .nav-bar > .bar .search {
+        padding: 9px;
+    }
+
+    .nav-bar > .bar .search input {
+        font-size: 11px;
+    }
+
+    .nav-bar .account {
+        padding: 0 5px;
+    }
+
+    .nav-bar .Avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .description {
+        padding: 15px 12px 25px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statCard {
+        padding: 13px;
+    }
+
+    .receiptPaper {
+        width: 75px;
+        height: 100px;
+    }
+
+    .mainBtn,
+    .secBtn {
+        max-width: 100%;
+    }
+}
+/* ==================================================
+   PART 3: MOBILE SCREENS (620px)
+   ================================================== */
+
+@media (max-width: 620px) {
+
+    .home {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .texts {
+        flex: 1 1 100%;
+    }
+
+    .nav-bar > .bar {
+        width: 100%;
+        flex: 1 1 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-bar > .bar .search {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-bar .account {
+        width: auto;
+        flex-shrink: 0;
+        gap: 7px;
+        padding: 0 7px;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account .staff-name {
+        display: none;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 20px 15px 30px;
+    }
+
+    .headers {
+        margin-bottom: 25px;
+    }
+
+    .headers h1,
+    .headers h1 span {
+        font-size: 22px;
+    }
+
+    .headers p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Dashboard */
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .statCard {
+        padding: 16px;
+    }
+
+    /* Panels */
+
+    .panelHeader {
+        padding: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Financial Verification */
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .receipt {
+        margin: 2px 15px 15px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Settings */
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .formCard,
+    .verifyCard {
+        padding: 15px;
+    }
+
+    .settingRow {
+        flex-wrap: wrap;
+    }
+
+    /* Classification */
+
+    .classification {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    /* Filters */
+
+    .filterBar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+
+    /* Ticket Details */
+
+    .ticket-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .topActions {
+        flex-wrap: wrap;
+    }
+
+    .titleBadges {
+        flex-wrap: wrap;
+    }
+
+    .headers h1#tSubject {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dialog */
+
+    .dialog {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    .dialogActions {
+        flex-wrap: wrap;
+    }
+
+    /* Notifications */
+
+    .notifRow {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .resultsMeta {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    /* Profile Picture */
+
+    .avatarEditor {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================================================
+   PART 4: EXTRA SMALL SCREENS (400px)
+   ================================================== */
+
+@media (max-width: 400px) {
+
+    .nav-bar {
+        padding: 12px;
+    }
+
+    .nav-bar > .bar {
+        gap: 6px;
+    }
+
+    .nav-bar > .bar .search {
+        padding: 9px;
+    }
+
+    .nav-bar > .bar .search input {
+        font-size: 11px;
+    }
+
+    .nav-bar .account {
+        padding: 0 5px;
+    }
+
+    .nav-bar .Avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .description {
+        padding: 15px 12px 25px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statCard {
+        padding: 13px;
+    }
+
+    .receiptPaper {
+        width: 75px;
+        height: 100px;
+    }
+
+    .mainBtn,
+    .secBtn {
+        max-width: 100%;
+    }
+}/* ==================================================
+   RESPONSIVE DESIGN
+   STAFF PAGES
+   ================================================== */
+
+/* DEFAULT MOBILE CONTROLS */
+
+.menu-button,
+.mobile-close,
+.nav-scrim {
+    display: none;
+}
+
+/* ==================================================
+   PART 1: MEDIUM SCREENS (1120px)
+   ================================================== */
+
+@media (max-width: 1120px) {
+
+    .nav-bar {
+        padding: 0 25px;
+        gap: 15px;
+    }
+
+    .nav-bar > .bar {
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: min(300px, 30vw);
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .payGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settingsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studentCard {
+        gap: 15px;
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==================================================
+   PART 2: TABLET AND SMALL SCREENS (860px)
+   ================================================== */
+
+@media (max-width: 860px) {
+
+    /* Sidebar Drawer - Preserve Original Design */
+
+    .sideBar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1001;
+
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+
+        overflow-y: auto;
+        box-shadow: 12px 0 40px rgba(10, 31, 50, 0.2);
+    }
+
+    .sideBar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    /* Open Button */
+
+    .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        height: 40px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+
+        background-color: #FFFFFF;
+        color: #163B5C;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Close Button - Right Side */
+
+    .mobile-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 35px;
+        height: 35px;
+
+        margin-left: auto;
+        margin-right: 0;
+
+        border: none;
+        border-radius: 7px;
+
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #FFFFFF;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Overlay */
+
+    .nav-scrim.active {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        border: none;
+        background-color: rgba(16, 35, 53, 0.4);
+    }
+
+    /* Main Content */
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 15px 20px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .texts {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .nav-bar > .bar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        flex: 1 1 auto;
+        min-width: 0;
+
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: auto;
+        flex: 1 1 250px;
+        min-width: 100px;
+        max-width: 350px;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account {
+        flex-shrink: 0;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 25px 22px 35px;
+        min-width: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Tables */
+
+    .tableWrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dataTable {
+        min-width: 960px;
+    }
+}
+
+/* ==================================================
+   PART 3: MOBILE SCREENS (620px)
+   ================================================== */
+
+@media (max-width: 620px) {
+
+    .home {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .texts {
+        flex: 1 1 100%;
+    }
+
+    .nav-bar > .bar {
+        width: 100%;
+        flex: 1 1 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-bar > .bar .search {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-bar .account {
+        width: auto;
+        flex-shrink: 0;
+        gap: 7px;
+        padding: 0 7px;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account .staff-name {
+        display: none;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 20px 15px 30px;
+    }
+
+    .headers {
+        margin-bottom: 25px;
+    }
+
+    .headers h1,
+    .headers h1 span {
+        font-size: 22px;
+    }
+
+    .headers p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Dashboard */
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .statCard {
+        padding: 16px;
+    }
+
+    /* Panels */
+
+    .panelHeader {
+        padding: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Financial Verification */
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .receipt {
+        margin: 2px 15px 15px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Settings */
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .formCard,
+    .verifyCard {
+        padding: 15px;
+    }
+
+    .settingRow {
+        flex-wrap: wrap;
+    }
+
+    /* Classification */
+
+    .classification {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    /* Filters */
+
+    .filterBar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+
+    /* Ticket Details */
+
+    .ticket-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .topActions {
+        flex-wrap: wrap;
+    }
+
+    .titleBadges {
+        flex-wrap: wrap;
+    }
+
+    .headers h1#tSubject {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dialog */
+
+    .dialog {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    .dialogActions {
+        flex-wrap: wrap;
+    }
+
+    /* Notifications */
+
+    .notifRow {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .resultsMeta {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    /* Profile Picture */
+
+    .avatarEditor {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================================================
+   PART 4: EXTRA SMALL SCREENS (400px)
+   ================================================== */
+
+@media (max-width: 400px) {
+
+    .nav-bar {
+        padding: 12px;
+    }
+
+    .nav-bar > .bar {
+        gap: 6px;
+    }
+
+    .nav-bar > .bar .search {
+        padding: 9px;
+    }
+
+    .nav-bar > .bar .search input {
+        font-size: 11px;
+    }
+
+    .nav-bar .account {
+        padding: 0 5px;
+    }
+
+    .nav-bar .Avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .description {
+        padding: 15px 12px 25px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statCard {
+        padding: 13px;
+    }
+
+    .receiptPaper {
+        width: 75px;
+        height: 100px;
+    }
+
+    .mainBtn,
+    .secBtn {
+        max-width: 100%;
+    }
+}/* ==================================================
+   RESPONSIVE DESIGN
+   STAFF PAGES
+   ================================================== */
+
+/* DEFAULT MOBILE CONTROLS */
+
+.menu-button,
+.mobile-close,
+.nav-scrim {
+    display: none;
+}
+
+/* ==================================================
+   PART 1: MEDIUM SCREENS (1120px)
+   ================================================== */
+
+@media (max-width: 1120px) {
+
+    .nav-bar {
+        padding: 0 25px;
+        gap: 15px;
+    }
+
+    .nav-bar > .bar {
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: min(300px, 30vw);
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .payGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settingsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studentCard {
+        gap: 15px;
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==================================================
+   PART 2: TABLET AND SMALL SCREENS (860px)
+   ================================================== */
+
+@media (max-width: 860px) {
+
+    /* Sidebar Drawer - Preserve Original Design */
+
+    .sideBar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1001;
+
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+
+        overflow-y: auto;
+        box-shadow: 12px 0 40px rgba(10, 31, 50, 0.2);
+    }
+
+    .sideBar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    /* Open Button */
+
+    .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        height: 40px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+
+        background-color: #FFFFFF;
+        color: #163B5C;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Close Button - Right Side */
+
+    .mobile-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 35px;
+        height: 35px;
+
+        margin-left: auto;
+        margin-right: 0;
+
+        border: none;
+        border-radius: 7px;
+
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #FFFFFF;
+
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    /* Overlay */
+
+    .nav-scrim.active {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        border: none;
+        background-color: rgba(16, 35, 53, 0.4);
+    }
+
+    /* Main Content */
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 15px 20px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .texts {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .nav-bar > .bar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        flex: 1 1 auto;
+        min-width: 0;
+
+        gap: 10px;
+    }
+
+    .nav-bar > .bar .search {
+        width: auto;
+        flex: 1 1 250px;
+        min-width: 100px;
+        max-width: 350px;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account {
+        flex-shrink: 0;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 25px 22px 35px;
+        min-width: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .classification {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filterBar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Tables */
+
+    .tableWrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dataTable {
+        min-width: 960px;
+    }
+
+
+    .sideBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+    position: fixed;
+}
+
+.mobile-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    left: auto;
+    margin: 0;
+    z-index: 1002;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-button {
+    position: static;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+}
+
+/* ==================================================
+   PART 3: MOBILE SCREENS (620px)
+   ================================================== */
+
+@media (max-width: 620px) {
+
+    .home {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Topbar */
+
+    .nav-bar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .texts {
+        flex: 1 1 100%;
+    }
+
+    .nav-bar > .bar {
+        width: 100%;
+        flex: 1 1 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-bar > .bar .search {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .nav-bar > .bar .search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-bar .account {
+        width: auto;
+        flex-shrink: 0;
+        gap: 7px;
+        padding: 0 7px;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account .staff-name {
+        display: none;
+    }
+
+    /* Page Content */
+
+    .description {
+        padding: 20px 15px 30px;
+    }
+
+    .headers {
+        margin-bottom: 25px;
+    }
+
+    .headers h1,
+    .headers h1 span {
+        font-size: 22px;
+    }
+
+    .headers p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Dashboard */
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .statCard {
+        padding: 16px;
+    }
+
+    /* Panels */
+
+    .panelHeader {
+        padding: 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* Financial Verification */
+
+    .financeLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .studentCard {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .receipt {
+        margin: 2px 15px 15px;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Settings */
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .formCard,
+    .verifyCard {
+        padding: 15px;
+    }
+
+    .settingRow {
+        flex-wrap: wrap;
+    }
+
+    /* Classification */
+
+    .classification {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    /* Filters */
+
+    .filterBar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px;
+    }
+
+    /* Ticket Details */
+
+    .ticket-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .topActions {
+        flex-wrap: wrap;
+    }
+
+    .titleBadges {
+        flex-wrap: wrap;
+    }
+
+    .headers h1#tSubject {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dialog */
+
+    .dialog {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    .dialogActions {
+        flex-wrap: wrap;
+    }
+
+    /* Notifications */
+
+    .notifRow {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .resultsMeta {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    /* Profile Picture */
+
+    .avatarEditor {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================================================
+   PART 4: EXTRA SMALL SCREENS (400px)
+   ================================================== */
+
+@media (max-width: 400px) {
+
+    .nav-bar {
+        padding: 12px;
+    }
+
+    .nav-bar > .bar {
+        gap: 6px;
+    }
+
+    .nav-bar > .bar .search {
+        padding: 9px;
+    }
+
+    .nav-bar > .bar .search input {
+        font-size: 11px;
+    }
+
+    .nav-bar .account {
+        padding: 0 5px;
+    }
+
+    .nav-bar .Avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .description {
+        padding: 15px 12px 25px;
+    }
+
+    .payGrid,
+    .payGrid.twoCols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .statCard {
+        padding: 13px;
+    }
+
+    .receiptPaper {
+        width: 75px;
+        height: 100px;
+    }
+
+    .mainBtn,
+    .secBtn {
+        max-width: 100%;
+    }
 }

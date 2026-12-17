@@ -10,11 +10,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="../js/staff/session.js" defer></script>
-    <script src="../js/staff/lang.js" defer></script>    
+    <script src="../js/staff/lang.js" defer></script>
+    <script src="../js/staff/responsive.js" defer></script>
 </head>
 <body>
     <div class="page">
         <aside class="sideBar">
+            <button class="mobile-close" id="closeSidebar" aria-label="Close sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
             <!--Part 1-->
             <div class="identity">
                 <img src="../images/Student Affairs.png" alt="Student-Effairs-Logo">
@@ -59,12 +63,18 @@
             </nav>
             
         </aside>
+        <div class="nav-scrim" id="sidebarScrim"></div>
         <!--Part 4-->
         <div class="home">
             <header class="nav-bar">
-                <div class="texts">
+                 <div class="texts">
                     <small> Affairs staff portal </small>
-                    <strong> My Assigned Tickets </strong>
+                    <div class="page-heading">
+                        <button class="menu-button" id="openSidebar" aria-label="Open sidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                       <strong> All Tickets</strong>
+                    </div>
                 </div>
                 <div class="bar">
                     <div class="search">

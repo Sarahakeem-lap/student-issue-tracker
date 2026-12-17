@@ -24,7 +24,7 @@ body{
     justify-content:left;
     gap:15px;
     font-family:Inter, IBM Plex Sans Arabic, sans-serif;
-    padding:18px,22px;
+    padding:18px 22px;
     margin-bottom:20px;
 }
 .hor-line{
@@ -1275,3 +1275,547 @@ button.helpOption{cursor:pointer;}
 [dir="rtl"] .field textarea{
     text-align:right;
 }
+
+
+   /*STUDENT RESPONSIVE DESIGN*/
+
+/* ==================================================
+   PART 0: MOBILE CONTROLS
+   ================================================== */
+
+.menu-button,
+.mobile-close,
+.nav-scrim {
+    display: none;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==================================================
+   PART 1: TABLET AND MEDIUM SCREENS (1120px)
+   ================================================== */
+
+@media (max-width: 1120px) {
+
+    .nav-bar {
+        padding: 0 30px;
+    }
+
+    .description {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .summaryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashCols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quickGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .helpGrid,
+    .contactGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detailsGrid,
+    .profileGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ==================================================
+   PART 2: SMALL TABLETS (860px)
+   ================================================== */
+
+@media (max-width: 860px) {
+
+    /* SIDEBAR DRAWER
+       Keep original sidebar width, padding and colors. */
+
+    .sideBar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1001;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        overflow-y: auto;
+    }
+
+    .page.sidebar-open .sideBar {
+        transform: translateX(0);
+    }
+
+    /* OPEN BUTTON */
+
+    .menu-button {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 8px;
+        background-color: #163B5C;
+        color: #FFFFFF;
+        cursor: pointer;
+    }
+
+    .page.sidebar-open .menu-button {
+        display: none;
+    }
+
+    /* CLOSE BUTTON */
+
+    .mobile-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        border: none;
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    /* OVERLAY */
+
+    .nav-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(16, 35, 53, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .page.sidebar-open .nav-scrim {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* MAIN CONTENT */
+
+    .home {
+        width: 100%;
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    .description {
+        padding: 20px;
+    }
+
+    /* TOPBAR - KEEP HORIZONTAL */
+
+    .nav-bar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .texts {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    .nav-bar > .bar {
+        display: flex;
+        flex: 0 1 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search {
+        display: flex;
+        flex: 1 1 350px;
+        align-items: center;
+        gap: 8px;
+        width: min(350px, 40vw);
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search input {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-bar .account {
+        flex: 0 0 auto;
+    }
+
+    .nav-bar .btn {
+        flex-shrink: 0;
+    }
+
+    /* PAGE HEADERS */
+
+    .headRow {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* GRIDS */
+
+    .summaryGrid,
+    .quickGrid,
+    .helpGrid,
+    .contactGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profileGrid,
+    .detailsGrid,
+    .formLayout,
+    .formGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* AI HERO */
+
+    .aiHero {
+        flex-wrap: wrap;
+    }
+
+    /* CHAT */
+
+    .description.chatPage {
+        padding: 15px !important;
+    }
+
+    .chatBox {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* ==================================================
+   PART 3: MOBILE SCREENS (620px)
+   ================================================== */
+
+@media (max-width: 620px) {
+
+    /* TOPBAR */
+
+    .nav-bar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .texts {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .texts small {
+        font-size: 9px;
+    }
+
+    .texts strong {
+        font-size: 14px;
+    }
+
+    .page-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-bar > .bar {
+        display: flex;
+        flex: 1 1 100%;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-bar > .bar .search {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        width: auto;
+        min-width: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .nav-bar > .bar .search input {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .nav-bar .btn {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+    }
+
+    .nav-bar .account {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        width: auto;
+        height: auto;
+        padding: 0;
+        border: none;
+        gap: 6px;
+    }
+
+    .nav-bar .staff-name {
+        display: none;
+    }
+
+    .Avatar {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    /* PAGE CONTENT */
+
+    .description {
+        padding: 15px;
+    }
+
+    .headers {
+        margin-bottom: 25px;
+    }
+
+    .headers h1 {
+        font-size: 21px;
+    }
+
+    .headers p {
+        font-size: 12px;
+    }
+
+    .headRow {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .headRow button {
+        max-width: 100%;
+    }
+
+    /* GRIDS */
+
+    .summaryGrid,
+    .quickGrid,
+    .helpGrid,
+    .contactGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .summaryCard {
+        min-width: 0;
+    }
+
+    /* AI HERO */
+
+    .aiHero {
+        padding: 18px;
+    }
+
+    .heroText h2 {
+        font-size: 18px;
+    }
+
+    /* TABLES */
+
+    .tableWrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .dataTable {
+        min-width: 600px;
+    }
+
+    .statsStrip {
+        flex-wrap: wrap;
+        gap: 12px;
+        height: auto;
+        padding: 12px;
+    }
+
+    /* FILTERS */
+
+    .filterCard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filterSearch {
+        width: auto;
+        min-width: 0;
+    }
+
+    /* FORMS */
+
+    .formLayout,
+    .formGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .formCard {
+        padding: 17px;
+    }
+
+    .formActions,
+    .successActions,
+    .contactActions {
+        flex-direction: column;
+    }
+
+    .formActions button,
+    .successActions button,
+    .contactActions button {
+        width: 100%;
+    }
+
+    .uploadZone {
+        padding: 20px 12px;
+    }
+
+    /* TICKET DETAILS */
+
+    .infoGrid,
+    .resultInfo,
+    .profileInfo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .banner {
+        flex-wrap: wrap;
+    }
+
+    .detailTop h1 {
+        font-size: 20px;
+    }
+
+    .resultHead {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* PROFILE */
+
+    .profileHero {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .prefRow {
+        gap: 10px;
+    }
+
+    /* NOTIFICATIONS */
+
+    .tabs {
+        gap: 12px;
+        overflow-x: auto;
+    }
+
+    .notifRow {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .notifActions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    /* TRACK TICKET */
+
+    .trackPage {
+        padding-top: 20px;
+    }
+
+    .trackIntro h1 {
+        font-size: 23px;
+    }
+
+    .trackInput {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .trackInput input {
+        min-width: 0;
+        height: 45px;
+    }
+
+    .trackInput .primaryBtn {
+        margin: 5px;
+    }
+
+    /* AI ASSISTANT */
+
+    .description.chatPage {
+        padding: 10px !important;
+    }
+
+    .chatHead {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .conversation {
+        padding: 12px;
+    }
+
+    .msgStack {
+        max-width: 90%;
+    }
+
+    .composer {
+        padding: 12px;
+    }
+
+    .composerRow {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================================================
+   END STUDENT RESPONSIVE DESIGN
+   ================================================== */
