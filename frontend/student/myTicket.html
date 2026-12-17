@@ -12,12 +12,16 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="../js/student/studentApi.js" defer></script>
     <script src="../js/student/student.js" defer></script>
+    <script src="../js/student/responsive.js" defer></script>
     
 </head>
 
 <body data-page="myTickets">
     <div class="page">
         <aside class="sideBar">
+            <button type="button" class="mobile-close" id="closeSidebar" aria-label="Close sidebar">
+                &times;
+            </button>
             <!--Part 1-->
             <div class="identity">
                 <img src="../images/AI Student.jpeg" alt="Student-Effairs-Logo">
@@ -55,12 +59,18 @@
                 <button class="mainBtn" onclick="location.href='contactSupport.html'">Contact Support > </button>
             </div>
         </aside>
+        <div class="nav-scrim" id="sidebarScrim"></div>
         <!--Part 4-->
         <div class="home">
             <header class="nav-bar">
-                <div class="texts">
-                    <small> Student Portal </small>
-                    <strong> Dashboard </strong>
+                 <div class="texts">
+                    <small>Student Portal </small>
+                     <div class="page-heading">
+                        <button type="button" class="menu-button" id="openSidebar" aria-label="Open sidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <strong> Dashboard </strong>
+                     </div>
                 </div>
                 <div class="bar">
                     <div class="search">
