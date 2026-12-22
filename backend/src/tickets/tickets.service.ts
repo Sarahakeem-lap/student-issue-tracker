@@ -32,17 +32,17 @@ export class TicketsService {
     return `TKT-${randomInt(100000, 1000000)}`;
   }
 
-    async create(dto: CreateTicketDto, userId: number) {
-  const profile = await this.prisma.studentProfile.findUnique({
-    where: { userId },
-  });
-  if (!profile) throw new NotFoundException('Student profile not found');
+  async create(dto: CreateTicketDto, userId: number) {
+    const profile = await this.prisma.studentProfile.findUnique({
+      where: { userId },
+    });
+    if (!profile) throw new NotFoundException('Student profile not found');
 
-  if (dto.nationalId && profile.nationalId !== dto.nationalId) {
-    throw new BadRequestException('National ID does not match your account');
-  }
+    if (dto.nationalId && profile.nationalId !== dto.nationalId) {
+      throw new BadRequestException('National ID does not match your account');
+    }
 
-        const categoryName =
+    const categoryName =
       dto.category ??
       (await this.classifier.classify(`${dto.title}\n${dto.description}`));
 
@@ -53,7 +53,7 @@ export class TicketsService {
 
     for (let attempt = 0; attempt < 5; attempt++) {
       try {
-        return await this.prisma.ticket.create({
+        const ticket = await this.prisma.ticket.create({
           data: {
             trackingCode: this.generateCode(),
             title: dto.title,
@@ -70,6 +70,9 @@ export class TicketsService {
           },
           select: {id: true, trackingCode: true, status: true, createdAt: true },
         });
+
+        await this.notifyStaff(ticket.id, ticket.trackingCode);
+        return ticket;
       } catch (e) {
         // P2002 = the random code already exists, try another one
         if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') continue;
@@ -78,7 +81,36 @@ export class TicketsService {
     }
     throw new InternalServerErrorException('Could not generate a ticket code');
   }
-    async findAll(category?: string) {
+
+  // In-app notification for admins and staff who can view tickets
+  private async notifyStaff(ticketId: number, code: string) {
+    try {
+      const users = await this.prisma.user.findMany({
+        where: {
+          isActive: true,
+          OR: [
+            { role: Role.ADMIN },
+            { role: Role.STAFF, staffProfile: { is: { permissions: { has: 'VIEW_TICKETS' } } } },
+          ],
+        },
+        select: { id: true },
+      });
+
+      await this.prisma.notification.createMany({
+        data: users.map((u) => ({
+          userId: u.id,
+          type: 'TICKET_CREATED' as const,
+          message: `New ticket ${code}`,
+          ticketId,
+        })),
+      });
+    } catch (e) {
+      // the ticket is still created even if the notification fails
+      console.error('Ticket notification failed', e);
+    }
+  }
+
+  async findAll(category?: string) {
     const tickets = await this.prisma.ticket.findMany({
       where: category ? { category: { name: category } } : undefined,
       select: {
@@ -104,6 +136,7 @@ export class TicketsService {
           : null,
     };
   }
+
   async track(code: string) {
     const ticket = await this.prisma.ticket.findUnique({
       where: { trackingCode: code.trim().toUpperCase() },
@@ -128,7 +161,8 @@ export class TicketsService {
     if (!ticket) throw new NotFoundException('الكود غير صحيح');
     return ticket;
   }
-    async updateStatus(id: number, dto: UpdateTicketStatusDto) {
+
+  async updateStatus(id: number, dto: UpdateTicketStatusDto) {
     const ticket = await this.prisma.ticket.findUnique({ where: { id } });
     if (!ticket) throw new NotFoundException('Ticket not found');
 
@@ -204,9 +238,9 @@ export class TicketsService {
     // send only after the commit; not awaited, and send() never throws
     if (emailRow?.id) void this.emailNotifications.send(emailRow.id);
     return updated;
-  
   }
-    async findOne(id: number) {
+
+  async findOne(id: number) {
     const ticket = await this.prisma.ticket.findUnique({
       where: { id },
       select: {
@@ -219,7 +253,7 @@ export class TicketsService {
         createdAt: true,
         updatedAt: true,
         category: { select: { name: true } },
-                student: {
+        student: {
           select: { name: true, email: true, studentProfile: { select: { studentCode: true } } },
         },
         history: {
@@ -230,7 +264,7 @@ export class TicketsService {
           select: { content: true, commentType: true, createdAt: true },
           orderBy: { createdAt: 'asc' },
         },
-         attachments: {
+        attachments: {
           select: {
             id: true,
             fileName: true,
@@ -255,23 +289,24 @@ export class TicketsService {
     if (!ticket) throw new NotFoundException('Ticket not found');
     return ticket;
   }
-  async findMine(userId: number) {
-  return this.prisma.ticket.findMany({
-    where: { studentId: userId },
-    select: {
-      id: true,
-      trackingCode: true,
-      title: true,
-      status: true,
-      createdAt: true,
-      updatedAt: true,
-      category: { select: { name: true } },
-    },
-    orderBy: { createdAt: 'desc' },
-  });
-}
 
-async getStudentProfile(userId: number) {
+  async findMine(userId: number) {
+    return this.prisma.ticket.findMany({
+      where: { studentId: userId },
+      select: {
+        id: true,
+        trackingCode: true,
+        title: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
+        category: { select: { name: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async getStudentProfile(userId: number) {
     return this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -288,6 +323,7 @@ async getStudentProfile(userId: number) {
       },
     });
   }
+
   async requestClarification(id: number, message: string, staffId: number) {
     const text = message.trim();
     if (!text) throw new BadRequestException('A message is required');

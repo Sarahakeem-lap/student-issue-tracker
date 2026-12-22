@@ -40,6 +40,7 @@ export class KnowledgeBaseController {
 
   // Get all articles
   @Get()
+  @Roles('ADMIN', 'STAFF')
   findAll() {
     return this.knowledgeBaseService.findAll();
   }

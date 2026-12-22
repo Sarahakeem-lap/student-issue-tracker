@@ -352,8 +352,12 @@ h1 {
   gap: 15px;
 }
 
-body[dir="ltr"] h1 { letter-spacing: -1.5px; }
-body[dir="ltr"] .hero-copy,
-body[dir="ltr"] .feature { text-align: left; }
-body[dir="ltr"] .trust-line { justify-content: flex-start; }
-
+body[dir="ltr"] h1 {
+  letter-spacing: -1.5px; 
+  }
+body[dir="ltr"] .hero-copy,body[dir="ltr"] .feature { 
+  text-align: left; 
+}
+body[dir="ltr"] .trust-line { 
+  justify-content: flex-start;
+}
