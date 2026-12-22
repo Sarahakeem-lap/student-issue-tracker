@@ -53,8 +53,8 @@ def classify_ticket(text: str) -> ClassifyResponse:
         if result is None:
             raise ValueError("empty classification")
         if result.needs_clarification:
-            result.category = "General"
+            result.category = "General Inquiry"
         return result
     except Exception as e:
         log.warning("classification failed: %s", e)
-        return ClassifyResponse(category="General", needs_clarification=True)
+        return ClassifyResponse(category="General Inquiry", needs_clarification=True)
