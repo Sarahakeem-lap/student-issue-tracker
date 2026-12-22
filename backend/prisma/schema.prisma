@@ -49,6 +49,7 @@ enum StaffPermission {
 enum NotificationType {
   TICKET_ASSIGNED
   CLARIFICATION_REPLIED
+  TICKET_CREATED
 }
 
 // ---------- Users ----------
