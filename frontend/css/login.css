@@ -79,6 +79,8 @@ button:focus-visible {
   justify-content: center;
   padding: 40px;
   background: #f3f7fa;
+  flex-direction: column;
+
 }
 
 .login-card {
@@ -370,4 +372,23 @@ button:focus-visible {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-bottom: 20px;
+
+  color: #163b5c;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.back-home:hover {
+  color: #287a78;
 }

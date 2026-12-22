@@ -601,7 +601,7 @@ The frontend communicates with the backend through HTTP requests using the nativ
 ### Backend API Base URL
 
 ```javascript
-http://localhost:3000/api
+//http://localhost:3000/api
 ```
 
 The frontend uses API integration to retrieve and update application data.
