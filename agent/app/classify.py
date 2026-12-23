@@ -3,6 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
+
 from app.extract import mask_sensitive
 from app.schemas import ClassifyResponse
 

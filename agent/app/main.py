@@ -1,14 +1,25 @@
-import re
-import uuid
 import hmac
 import os
-from fastapi import FastAPI,Depends, Header, HTTPException
-from app.knowledge import remove_article, upsert_article
+import re
+import uuid
+
+from fastapi import Depends, FastAPI, Header, HTTPException
 
 from app.agent import chatbot
-from app.schemas import ChatRequest, ChatResponse, ExtractRequest, ExtractResponse,ClassifyRequest, ClassifyResponse, ArticleSource, IngestRequest, IngestResponse
-from app.extract import extract_info, mask_sensitive
 from app.classify import classify_ticket
+from app.extract import extract_info, mask_sensitive
+from app.knowledge import remove_article, upsert_article
+from app.schemas import (
+    ArticleSource,
+    ChatRequest,
+    ChatResponse,
+    ClassifyRequest,
+    ClassifyResponse,
+    ExtractRequest,
+    ExtractResponse,
+    IngestRequest,
+    IngestResponse,
+)
 
 app = FastAPI(title="Student Affairs Agent")
 
